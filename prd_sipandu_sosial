@@ -1,0 +1,1109 @@
+# PRODUCT REQUIREMENTS DOCUMENT (PRD)
+## SIPANDU SOSIAL
+### Sistem Pelayanan dan Pendataan Sosial Terpadu
+
+**Produk:** Aplikasi Pelayanan JAMKESDA Kabupaten Cirebon  
+**Ruang Lingkup:** Landing Page, Portal Masyarakat, Admin Puskesos, Admin Dinas Sosial, dan Super Admin  
+**Program:** JAMKESDA (Jaminan Kesehatan Daerah)
+
+---
+
+# 1. GAMBARAN UMUM APLIKASI
+
+## 1.1 Deskripsi Produk
+
+SIPANDU SOSIAL merupakan aplikasi pelayanan JAMKESDA yang dirancang untuk mempermudah masyarakat dalam memperoleh informasi, mengajukan permohonan bantuan JAMKESDA, mengunggah dokumen persyaratan, serta memantau perkembangan pengajuan secara daring.
+
+Aplikasi menghubungkan masyarakat, Pusat Kesejahteraan Sosial (Puskesos) di tingkat desa/kelurahan, dan Dinas Sosial Kabupaten Cirebon dalam satu alur pelayanan digital.
+
+Aplikasi terdiri atas halaman informasi publik, portal autentikasi, halaman pelayanan masyarakat, dashboard Admin Puskesos, dashboard Admin Dinas Sosial, dan dashboard Super Admin.
+
+## 1.2 Tujuan Aplikasi
+
+1. Menyediakan informasi JAMKESDA yang mudah diakses masyarakat.
+2. Mempermudah masyarakat melakukan pengajuan JAMKESDA secara daring.
+3. Mempermudah masyarakat mengunggah dan melengkapi dokumen persyaratan.
+4. Membantu Admin Puskesos memeriksa pengajuan dan kelengkapan dokumen masyarakat.
+5. Memfasilitasi pembuatan surat administrasi desa/kelurahan secara otomatis.
+6. Mempermudah penerusan pengajuan dari Puskesos ke Dinas Sosial.
+7. Membantu Admin Dinas Sosial melakukan pemeriksaan dan verifikasi lanjutan.
+8. Memfasilitasi pembuatan surat rekomendasi Dinas Sosial.
+9. Menyediakan pemantauan status dan riwayat pengajuan secara transparan.
+
+## 1.3 Pengguna Aplikasi
+
+Aplikasi memiliki empat jenis pengguna utama:
+
+1. Masyarakat.
+2. Admin Puskesos.
+3. Admin Dinas Sosial.
+4. Super Admin.
+
+Setiap pengguna memiliki halaman, menu, dan hak akses yang berbeda sesuai tanggung jawabnya.
+
+---
+
+# 2. STRUKTUR UTAMA APLIKASI
+
+Aplikasi dibagi menjadi dua bagian utama.
+
+## 2.1 Halaman Publik
+
+Halaman publik dapat diakses tanpa harus login. Bagian ini berfungsi sebagai pusat informasi JAMKESDA.
+
+Halaman publik meliputi:
+- Landing page.
+- Informasi mengenai JAMKESDA.
+- Persyaratan pengajuan.
+- Alur pelayanan.
+- Informasi ketentuan DTSEN Desil 1–5 dan Desil 6–10.
+- Pertanyaan yang sering diajukan (FAQ).
+- Informasi kontak layanan.
+- Tombol masuk dan pendaftaran akun.
+
+## 2.2 Portal Pengguna
+
+Portal pengguna hanya dapat diakses setelah pengguna melakukan login.
+
+Portal terdiri atas:
+- Halaman Masyarakat.
+- Dashboard Admin Puskesos.
+- Dashboard Admin Dinas Sosial.
+- Dashboard Super Admin.
+
+Setiap pengguna hanya dapat mengakses fitur sesuai dengan peran dan kewenangannya.
+
+---
+
+# 3. LANDING PAGE — HALAMAN INFORMASI JAMKESDA
+
+## 3.1 Tujuan
+
+Landing page merupakan halaman pertama yang dikunjungi masyarakat. Halaman ini bertujuan memberikan informasi lengkap mengenai JAMKESDA sebelum masyarakat melakukan pengajuan.
+
+Landing page harus mengutamakan pendekatan mobile-first karena sebagian besar masyarakat diperkirakan mengakses informasi dan mengajukan permohonan melalui telepon genggam.
+
+## 3.2 Struktur dan Konten Landing Page
+
+### A. Navigasi Utama
+
+Menampilkan:
+- Logo atau identitas aplikasi.
+- Beranda.
+- Tentang JAMKESDA.
+- Persyaratan.
+- Alur Pengajuan.
+- FAQ.
+- Kontak.
+- Tombol Login.
+- Tombol Daftar.
+
+Navigasi harus mudah digunakan pada layar ponsel.
+
+### B. Bagian Pembuka (Hero Section)
+
+Menampilkan:
+- Nama program JAMKESDA.
+- Penjelasan singkat mengenai layanan.
+- Informasi bahwa JAMKESDA diperuntukkan bagi masyarakat yang memenuhi ketentuan.
+- Tombol Ajukan JAMKESDA.
+- Tombol Pelajari Persyaratan.
+
+Tombol Ajukan JAMKESDA mengarahkan pengguna ke halaman login atau pendaftaran.
+
+### C. Tentang JAMKESDA
+
+Menjelaskan:
+- Pengertian JAMKESDA.
+- Tujuan program.
+- Sasaran penerima.
+- Gambaran umum pelayanan bantuan biaya kesehatan daerah.
+
+### D. Informasi Kriteria Pemohon
+
+Menampilkan ketentuan calon pemohon berdasarkan panduan JAMKESDA:
+
+1. Pasien sedang menjalani rawat inap di rumah sakit yang bekerja sama dalam program JAMKESDA.
+2. Tidak terdaftar sebagai peserta JKN atau jaminan kesehatan lainnya yang masih aktif.
+3. Terdaftar dalam DTSEN Desil 1–5.
+
+Pemohon DTSEN Desil 6–10 masih dapat mengajukan permohonan apabila benar-benar berada dalam kondisi ekonomi tidak mampu dengan melampirkan persyaratan tambahan dan mengikuti proses verifikasi sesuai ketentuan.
+
+### E. Persyaratan Pengajuan JAMKESDA
+
+Menampilkan daftar dokumen secara jelas dan mudah dibaca.
+
+**Persyaratan utama:**
+
+1. Surat Permohonan dari Desa/Kelurahan kepada Dinas Sosial.
+2. Surat Keterangan Rawat Inap dari Rumah Sakit.
+3. Surat Keterangan Tidak Mampu (SKTM) dari Desa/Kelurahan.
+4. Surat Pernyataan Tanggung Jawab Mutlak (SPTJM) dari Kuwu/Lurah dengan materai.
+5. Fotokopi KTP pasien.
+6. Foto Kartu Keluarga (KK).
+7. Foto kondisi pasien.
+8. Foto rumah pasien.
+9. Bukti data DTSEN.
+10. Bukti belum terdaftar sebagai peserta JKN/BPJS Kesehatan aktif.
+
+**Persyaratan tambahan DTSEN Desil 6–10:**
+
+- Surat Pernyataan Tidak Mampu Pribadi yang ditandatangani dan bermaterai.
+
+Landing page harus memberikan penjelasan bahwa Surat Permohonan Desa/Kelurahan, SKTM, dan SPTJM akan diproses melalui Admin Puskesos dalam aplikasi. Masyarakat tidak perlu mengunggah ketiga surat tersebut pada tahap pengajuan awal.
+
+### F. Alur Pelayanan JAMKESDA
+
+Menampilkan alur pelayanan secara berurutan:
+
+1. Pasien menjalani rawat inap di rumah sakit.
+2. Masyarakat atau keluarga mengurus persyaratan melalui Desa/Kelurahan atau Puskesos.
+3. Puskesos memeriksa data dan kelengkapan dokumen.
+4. Pengajuan diteruskan ke Dinas Sosial.
+5. Dinas Sosial melakukan pemeriksaan dan menerbitkan rekomendasi apabila disetujui.
+6. Rekomendasi diteruskan ke Dinas Kesehatan untuk proses selanjutnya.
+7. Proses pelayanan dan pembiayaan dilanjutkan sesuai ketentuan yang berlaku.
+
+Berikan penanda yang membedakan proses yang difasilitasi aplikasi dengan proses lanjutan di luar aplikasi.
+
+### G. Pertanyaan yang Sering Diajukan (FAQ)
+
+Memuat pertanyaan dan jawaban, antara lain:
+
+- Apa itu JAMKESDA?
+- Siapa yang dapat mengajukan JAMKESDA?
+- Apakah pemohon Desil 6–10 dapat mengajukan?
+- Apakah pengajuan harus dilakukan oleh pasien?
+- Apakah pengajuan dapat dilakukan oleh anggota keluarga?
+- Bagaimana jika dokumen belum lengkap?
+- Bagaimana cara mengetahui status pengajuan?
+- Apakah pengajuan dapat dilakukan setelah pasien pulang dari rumah sakit?
+
+Jawaban harus mengikuti panduan resmi dan tidak menjanjikan bahwa semua pengajuan pasti disetujui.
+
+### H. Kontak Layanan
+
+Menampilkan informasi kontak berdasarkan panduan:
+
+- Dinas Sosial Kabupaten Cirebon.
+- Bidang Perlindungan dan Jaminan Sosial.
+- Instagram: @linjamsoscirebon.
+- Telepon: (0231) 321053.
+
+### I. Footer
+
+Menampilkan:
+- Identitas aplikasi.
+- Informasi singkat JAMKESDA.
+- Navigasi halaman.
+- Kontak layanan.
+- Keterangan hak cipta.
+
+## 3.3 Ketentuan Landing Page
+
+- Dapat diakses tanpa login.
+- Mengutamakan tampilan mobile-first.
+- Informasi mudah dipahami masyarakat umum.
+- Tombol login dan daftar mudah ditemukan.
+- Informasi persyaratan dan alur harus konsisten dengan panduan JAMKESDA.
+- Konten tidak boleh menjanjikan persetujuan atau pencairan bantuan secara otomatis.
+
+---
+
+# 4. AUTENTIKASI DAN PENDAFTARAN PENGGUNA
+
+## 4.1 Halaman Login
+
+Aplikasi menyediakan satu halaman login untuk seluruh pengguna.
+
+Pengguna dapat masuk menggunakan:
+- NIK atau username.
+- Password.
+
+Sistem mengidentifikasi jenis akun dan mengarahkan pengguna ke halaman sesuai perannya.
+
+Setelah login:
+- Masyarakat diarahkan ke dashboard masyarakat.
+- Admin Puskesos diarahkan ke dashboard Puskesos.
+- Admin Dinas Sosial diarahkan ke dashboard Dinas Sosial.
+- Super Admin diarahkan ke dashboard Super Admin.
+
+Fitur login:
+1. Input NIK atau username.
+2. Input password.
+3. Tampilkan/sembunyikan password.
+4. Tombol login.
+5. Validasi data login.
+6. Pesan kesalahan apabila login gagal.
+7. Fitur lupa password atau mekanisme pemulihan akun.
+8. Pengelolaan sesi login dan logout.
+
+## 4.2 Halaman Registrasi Masyarakat
+
+Masyarakat yang belum memiliki akun dapat melakukan pendaftaran.
+
+Data pendaftaran:
+- NIK.
+- Nama lengkap.
+- Username.
+- Nomor telepon.
+- Email (jika tersedia).
+- Password.
+- Konfirmasi password.
+
+Ketentuan:
+- NIK harus unik untuk setiap akun.
+- Username harus unik.
+- Password harus memenuhi ketentuan keamanan.
+- Akun yang berhasil didaftarkan dapat digunakan untuk login.
+- Pendaftaran akun masyarakat tidak otomatis membuat pengajuan JAMKESDA.
+
+Akun masyarakat dapat digunakan oleh anggota keluarga yang membantu mengurus permohonan pasien. Oleh karena itu, identitas pemilik akun harus dibedakan dari identitas pasien.
+
+---
+
+# 5. DASHBOARD MASYARAKAT
+
+## 5.1 Tujuan
+
+Dashboard masyarakat digunakan untuk melakukan pengajuan JAMKESDA, mengunggah persyaratan, memperbaiki dokumen apabila dikembalikan, dan memantau perkembangan pengajuan.
+
+Seluruh halaman masyarakat wajib mengutamakan mobile-first karena proses pengajuan diperkirakan lebih banyak dilakukan melalui telepon genggam.
+
+## 5.2 Struktur Menu Masyarakat
+
+1. Dashboard.
+2. Ajukan JAMKESDA.
+3. Pengajuan Saya.
+4. Detail Pengajuan.
+5. Profil Saya.
+6. Bantuan/Informasi.
+7. Logout.
+
+## 5.3 Dashboard
+
+Menampilkan:
+- Sambutan pengguna.
+- Informasi singkat JAMKESDA.
+- Tombol Ajukan JAMKESDA.
+- Jumlah pengajuan.
+- Pengajuan yang sedang diproses.
+- Pengajuan yang perlu diperbaiki.
+- Pengajuan yang telah selesai.
+- Daftar pengajuan terbaru.
+- Status pengajuan masing-masing.
+
+Masyarakat hanya dapat melihat data pengajuan miliknya sendiri.
+
+## 5.4 Formulir Pengajuan JAMKESDA
+
+Formulir dibagi menjadi beberapa tahap agar mudah digunakan melalui ponsel.
+
+### Tahap 1 — Data Pemohon
+
+Data orang yang mengurus pengajuan:
+- NIK pemohon.
+- Nama lengkap pemohon.
+- Hubungan dengan pasien.
+- Nomor telepon.
+- Alamat pemohon.
+
+Hubungan dengan pasien dapat berupa diri sendiri, orang tua, anak, pasangan, saudara, atau keluarga lainnya.
+
+### Tahap 2 — Data Pasien
+
+Data orang yang menjalani rawat inap:
+- NIK pasien.
+- Nama lengkap pasien.
+- Jenis kelamin.
+- Tempat dan tanggal lahir.
+- Alamat pasien.
+- Nomor telepon (jika tersedia).
+- Nama rumah sakit.
+- Tanggal mulai rawat inap.
+- Informasi ruang atau kelas perawatan jika diperlukan.
+
+Data pasien tidak boleh otomatis disamakan dengan data pemilik akun karena pemohon dapat merupakan anggota keluarga.
+
+### Tahap 3 — Informasi Sosial dan DTSEN
+
+Memuat:
+- Status DTSEN.
+- Kategori desil.
+- Informasi kondisi ekonomi apabila diperlukan.
+- Keterangan tambahan pemohon.
+
+Pilihan desil:
+- Desil 1.
+- Desil 2.
+- Desil 3.
+- Desil 4.
+- Desil 5.
+- Desil 6.
+- Desil 7.
+- Desil 8.
+- Desil 9.
+- Desil 10.
+- Belum mengetahui/tidak memiliki informasi.
+
+Jika pemohon memilih Desil 6–10, sistem menampilkan kewajiban mengunggah Surat Pernyataan Tidak Mampu Pribadi.
+
+Jika memilih belum mengetahui/tidak memiliki informasi, pengajuan tetap dapat disimpan sesuai kebijakan pemeriksaan yang ditetapkan.
+
+### Tahap 4 — Unggah Dokumen
+
+Masyarakat mengunggah dokumen berikut:
+
+| No. | Dokumen | Ketentuan |
+|---|---|---|
+| 1 | Fotokopi KTP Pasien | Wajib |
+| 2 | Foto Kartu Keluarga | Wajib |
+| 3 | Surat Keterangan Rawat Inap | Wajib |
+| 4 | Foto Kondisi Pasien | Wajib |
+| 5 | Foto Rumah Pasien | Wajib |
+| 6 | Bukti Data DTSEN | Wajib |
+| 7 | Bukti Belum Terdaftar sebagai Peserta JKN/BPJS Kesehatan Aktif | Wajib |
+| 8 | Surat Pernyataan Tidak Mampu Pribadi | Wajib khusus Desil 6–10 |
+
+Surat Permohonan Desa/Kelurahan, SKTM, dan SPTJM tidak termasuk unggahan awal masyarakat. Ketiga surat tersebut dibuat dan dilengkapi oleh Admin Puskesos.
+
+Ketentuan unggah:
+- Menerima dokumen berupa foto atau PDF.
+- Menampilkan nama file yang telah dipilih.
+- Menampilkan pratinjau dokumen jika memungkinkan.
+- Memungkinkan pengguna mengganti dokumen sebelum dikirim.
+- Memberikan informasi apabila dokumen belum diunggah.
+- Memberikan keterangan singkat mengenai dokumen yang harus diunggah.
+- Memvalidasi jenis dan ukuran file.
+- Menampilkan tanda bahwa dokumen berhasil diunggah.
+
+### Tahap 5 — Pemeriksaan dan Pengiriman
+
+Sebelum mengirim pengajuan, masyarakat dapat melihat ringkasan:
+- Data pemohon.
+- Data pasien.
+- Informasi DTSEN.
+- Daftar dokumen yang diunggah.
+
+Masyarakat harus menyetujui pernyataan bahwa data dan dokumen yang diberikan adalah benar.
+
+Setelah dikirim:
+- Sistem menyimpan data pengajuan.
+- Sistem memberikan nomor pengajuan.
+- Status berubah menjadi Menunggu Pemeriksaan Puskesos.
+- Pengajuan masuk ke dashboard Admin Puskesos sesuai desa/kelurahan yang dipilih atau ditetapkan.
+
+## 5.5 Pengajuan Saya
+
+Menampilkan seluruh pengajuan milik masyarakat.
+
+Informasi:
+- Nomor pengajuan.
+- Nama pasien.
+- Tanggal pengajuan.
+- Desa/kelurahan tujuan.
+- Status pengajuan.
+- Tombol lihat detail.
+
+Masyarakat dapat membuka detail pengajuan untuk melihat data, dokumen, catatan pemeriksaan, dan riwayat status.
+
+## 5.6 Perbaikan Pengajuan
+
+Jika Admin Puskesos atau Admin Dinas Sosial mengembalikan pengajuan:
+- Masyarakat menerima informasi bahwa pengajuan perlu diperbaiki.
+- Sistem menampilkan catatan perbaikan.
+- Dokumen yang perlu diperbaiki diberi penanda.
+- Masyarakat dapat mengganti dokumen yang diminta.
+- Masyarakat dapat memperbarui data jika diperlukan.
+- Masyarakat mengirimkan kembali hasil perbaikan.
+
+Perbaikan harus tetap terhubung dengan nomor pengajuan sebelumnya, bukan membuat pengajuan baru.
+
+## 5.7 Riwayat dan Pemantauan
+
+Masyarakat dapat melihat:
+- Tanggal pengajuan.
+- Perubahan status.
+- Catatan dari Puskesos.
+- Catatan dari Dinas Sosial.
+- Tanggal pengembalian dokumen.
+- Tanggal pengajuan diteruskan.
+- Hasil akhir pemeriksaan.
+
+Masyarakat tidak dapat mengubah pengajuan yang sudah diproses, kecuali ketika pengajuan dikembalikan untuk perbaikan.
+
+---
+
+# 6. DASHBOARD ADMIN PUSKESOS
+
+## 6.1 Tujuan
+
+Dashboard Admin Puskesos digunakan untuk mengelola pengajuan JAMKESDA masyarakat di wilayah desa/kelurahan yang menjadi tanggung jawabnya.
+
+Admin Puskesos merupakan pemeriksa awal dokumen dan penghubung antara masyarakat dengan Dinas Sosial.
+
+## 6.2 Struktur Menu
+
+1. Dashboard.
+2. Data Pengajuan.
+3. Pemeriksaan Dokumen.
+4. Perlu Perbaikan.
+5. Pembuatan Surat.
+6. Pengajuan Siap Diteruskan.
+7. Pengajuan Terkirim ke Dinsos.
+8. Riwayat Pengajuan.
+9. Profil Puskesos.
+10. Logout.
+
+## 6.3 Dashboard Puskesos
+
+Menampilkan:
+- Total pengajuan masyarakat.
+- Pengajuan baru.
+- Pengajuan sedang diperiksa.
+- Pengajuan perlu perbaikan.
+- Pengajuan siap diteruskan.
+- Pengajuan sudah diteruskan ke Dinas Sosial.
+- Daftar pengajuan terbaru.
+- Pemberitahuan pengajuan baru.
+
+Admin Puskesos hanya dapat melihat pengajuan dari desa/kelurahan yang menjadi kewenangannya.
+
+## 6.4 Daftar Pengajuan
+
+Menampilkan daftar pengajuan yang masuk dari masyarakat.
+
+Informasi:
+- Nomor pengajuan.
+- Nama pemohon.
+- Nama pasien.
+- NIK pasien.
+- Tanggal pengajuan.
+- Status.
+- Tanggal terakhir diperbarui.
+- Tombol detail.
+
+Fitur:
+- Pencarian berdasarkan nama atau nomor pengajuan.
+- Filter berdasarkan status.
+- Filter berdasarkan tanggal.
+- Pengurutan data.
+- Pagination.
+
+## 6.5 Detail dan Pemeriksaan Pengajuan
+
+Admin dapat melihat:
+- Data pemohon.
+- Data pasien.
+- Informasi DTSEN.
+- Informasi rumah sakit.
+- Seluruh dokumen yang diunggah masyarakat.
+- Riwayat pengajuan.
+
+Admin dapat membuka dan memeriksa dokumen satu per satu.
+
+Setiap dokumen dapat diberikan hasil pemeriksaan:
+- Sesuai.
+- Tidak sesuai.
+- Tidak terbaca.
+- Belum tersedia.
+- Perlu diperbaiki.
+
+Admin dapat memberikan catatan pemeriksaan untuk menjelaskan kekurangan dokumen.
+
+## 6.6 Pengembalian Pengajuan
+
+Jika terdapat kekurangan:
+- Admin memilih dokumen atau data yang perlu diperbaiki.
+- Admin menuliskan alasan pengembalian.
+- Sistem mengubah status menjadi Perlu Perbaikan.
+- Masyarakat dapat melihat catatan dan memperbaiki pengajuan.
+- Setelah masyarakat mengirim ulang, pengajuan kembali masuk ke proses pemeriksaan Puskesos.
+
+## 6.7 Pembuatan Surat Otomatis
+
+Admin Puskesos memiliki fitur untuk membuat tiga jenis surat administrasi:
+
+1. Surat Permohonan dari Desa/Kelurahan kepada Dinas Sosial.
+2. Surat Keterangan Tidak Mampu (SKTM).
+3. Surat Pernyataan Tanggung Jawab Mutlak (SPTJM).
+
+Pembuatan surat dilakukan berdasarkan:
+- Data pemohon.
+- Data pasien.
+- Data pengajuan.
+- Profil desa/kelurahan.
+- Identitas pejabat yang berwenang.
+- Nomor surat dan informasi administrasi lainnya.
+
+Fitur pembuatan surat:
+- Memilih jenis surat.
+- Mengambil data pengajuan secara otomatis.
+- Mengisi bagian surat sesuai template.
+- Menampilkan pratinjau surat.
+- Menghasilkan dokumen yang dapat diunduh atau dicetak.
+- Memungkinkan pemeriksaan ulang sebelum surat difinalisasi.
+- Menyimpan dokumen surat ke dalam pengajuan.
+
+Setelah surat dibuat, Admin Puskesos harus memastikan dokumen telah ditandatangani pejabat yang berwenang dan dilengkapi materai apabila diwajibkan.
+
+Dokumen yang sudah ditandatangani kemudian diunggah kembali ke aplikasi sebagai dokumen final.
+
+Template surat dapat berbeda untuk setiap desa/kelurahan. Karena itu, setiap desa harus memiliki profil dan template surat masing-masing.
+
+## 6.8 Pemeriksaan Akhir dan Penerusan ke Dinas Sosial
+
+Sebelum meneruskan pengajuan, sistem harus memeriksa apakah:
+- Data pemohon lengkap.
+- Data pasien lengkap.
+- Dokumen utama tersedia.
+- Dokumen tambahan tersedia apabila diwajibkan.
+- Surat Permohonan tersedia.
+- SKTM tersedia.
+- SPTJM tersedia.
+- Dokumen surat yang membutuhkan tanda tangan telah dilengkapi.
+
+Jika seluruh persyaratan terpenuhi, Admin dapat memilih tombol Teruskan ke Dinas Sosial.
+
+Setelah diteruskan:
+- Data dan dokumen dapat diakses Admin Dinas Sosial.
+- Status berubah menjadi Telah Diteruskan ke Dinsos.
+- Riwayat penerusan disimpan.
+- Masyarakat dapat melihat perubahan status.
+
+Admin Puskesos tidak memiliki kewenangan menerbitkan Surat Rekomendasi Dinas Sosial.
+
+## 6.9 Pemantauan Pengajuan
+
+Admin dapat memantau status pengajuan yang telah diteruskan ke Dinas Sosial.
+
+Jika Dinas Sosial mengembalikan pengajuan, Admin Puskesos dapat melihat catatan dan membantu masyarakat melakukan perbaikan.
+
+---
+
+# 7. DASHBOARD ADMIN DINAS SOSIAL
+
+## 7.1 Tujuan
+
+Dashboard Admin Dinas Sosial digunakan untuk menerima pengajuan yang telah diperiksa oleh Puskesos, melakukan verifikasi lanjutan, menentukan hasil pemeriksaan, serta menerbitkan surat rekomendasi JAMKESDA.
+
+## 7.2 Struktur Menu
+
+1. Dashboard.
+2. Pengajuan Masuk.
+3. Pemeriksaan dan Verifikasi.
+4. Perlu Perbaikan.
+5. Pengajuan Disetujui.
+6. Pengajuan Ditolak.
+7. Pembuatan Surat Rekomendasi.
+8. Riwayat Pengajuan.
+9. Laporan.
+10. Logout.
+
+## 7.3 Dashboard Dinas Sosial
+
+Menampilkan:
+- Total pengajuan yang diterima.
+- Pengajuan baru.
+- Pengajuan sedang diverifikasi.
+- Pengajuan perlu perbaikan.
+- Pengajuan disetujui.
+- Pengajuan ditolak.
+- Rekomendasi yang telah diterbitkan.
+- Statistik pengajuan berdasarkan desa/kelurahan.
+- Daftar pengajuan terbaru.
+
+## 7.4 Pengajuan Masuk
+
+Admin Dinas Sosial dapat melihat seluruh pengajuan yang telah diteruskan oleh Puskesos dari berbagai desa/kelurahan.
+
+Informasi:
+- Nomor pengajuan.
+- Nama pasien.
+- Nama pemohon.
+- Desa/kelurahan asal.
+- Tanggal diteruskan.
+- Status pengajuan.
+- Tombol detail.
+
+Fitur pencarian dan penyaringan berdasarkan:
+- Nomor pengajuan.
+- Nama pasien.
+- NIK pasien.
+- Desa/kelurahan.
+- Status.
+- Rentang tanggal.
+
+## 7.5 Pemeriksaan dan Verifikasi Lanjutan
+
+Admin Dinas Sosial dapat memeriksa:
+- Data pemohon dan pasien.
+- Dokumen persyaratan utama.
+- Dokumen tambahan Desil 6–10.
+- Surat Permohonan Desa/Kelurahan.
+- SKTM.
+- SPTJM.
+- Riwayat pemeriksaan Puskesos.
+
+Admin Dinas Sosial dapat memberikan hasil pemeriksaan dan catatan.
+
+Jika masih terdapat kekurangan, pengajuan dapat dikembalikan kepada Puskesos disertai catatan perbaikan.
+
+## 7.6 Keputusan Pengajuan
+
+Admin Dinas Sosial memiliki kewenangan untuk:
+- Menyetujui pengajuan.
+- Menolak pengajuan.
+- Mengembalikan pengajuan untuk perbaikan.
+
+Jika ditolak, alasan penolakan wajib dicatat.
+
+Keputusan persetujuan atau penolakan harus memiliki riwayat dan identitas petugas yang melakukan tindakan.
+
+## 7.7 Pembuatan Surat Rekomendasi
+
+Jika pengajuan disetujui, Admin Dinas Sosial dapat membuat Surat Rekomendasi JAMKESDA secara otomatis.
+
+Data surat diambil dari:
+- Data pasien.
+- Data pemohon.
+- Data pengajuan.
+- Data desa/kelurahan.
+- Hasil verifikasi Dinas Sosial.
+- Informasi administrasi yang diperlukan.
+
+Fitur:
+- Membuat surat berdasarkan template.
+- Mengisi data secara otomatis.
+- Menampilkan pratinjau.
+- Menghasilkan dokumen untuk diunduh atau dicetak.
+- Menyimpan surat pada detail pengajuan.
+- Mencatat nomor dan tanggal surat.
+- Memperbarui status menjadi Rekomendasi Dinsos Terbit setelah surat difinalisasi.
+
+## 7.8 Laporan
+
+Admin Dinas Sosial dapat melihat dan menghasilkan laporan:
+- Jumlah pengajuan berdasarkan periode.
+- Jumlah pengajuan berdasarkan desa/kelurahan.
+- Jumlah pengajuan berdasarkan status.
+- Jumlah pengajuan disetujui.
+- Jumlah pengajuan ditolak.
+- Jumlah rekomendasi yang diterbitkan.
+
+Laporan dapat dicetak atau diunduh sesuai kebutuhan.
+
+---
+
+# 8. DASHBOARD SUPER ADMIN
+
+## 8.1 Tujuan
+
+Super Admin bertanggung jawab mengelola keseluruhan aplikasi, akun pengguna, data desa/kelurahan, pengaturan akses, serta konfigurasi umum.
+
+Super Admin memiliki akses pengelolaan tertinggi dan tidak menjalankan pemeriksaan rutin pengajuan sebagai tugas utamanya.
+
+## 8.2 Struktur Menu
+
+1. Dashboard.
+2. Manajemen Pengguna.
+3. Manajemen Masyarakat.
+4. Manajemen Admin Puskesos.
+5. Manajemen Admin Dinas Sosial.
+6. Manajemen Desa/Kelurahan.
+7. Profil dan Data Pejabat Desa.
+8. Template Surat.
+9. Seluruh Pengajuan.
+10. Riwayat Aktivitas.
+11. Pengaturan Aplikasi.
+12. Logout.
+
+## 8.3 Dashboard Super Admin
+
+Menampilkan:
+- Total pengguna.
+- Total akun masyarakat.
+- Total Admin Puskesos.
+- Total Admin Dinas Sosial.
+- Total desa/kelurahan terdaftar.
+- Total pengajuan.
+- Statistik pengajuan berdasarkan status.
+- Aktivitas terbaru.
+
+## 8.4 Manajemen Pengguna
+
+Super Admin dapat:
+- Melihat seluruh akun pengguna.
+- Membuat akun Admin Puskesos.
+- Membuat akun Admin Dinas Sosial.
+- Mengubah data pengguna.
+- Mengaktifkan atau menonaktifkan akun.
+- Mengatur ulang akses akun.
+- Mengelola penempatan Admin Puskesos berdasarkan desa/kelurahan.
+
+Super Admin tidak perlu membuat akun masyarakat secara manual karena masyarakat dapat mendaftar sendiri.
+
+## 8.5 Manajemen Desa/Kelurahan
+
+Super Admin dapat:
+- Menambahkan desa/kelurahan.
+- Mengubah informasi desa/kelurahan.
+- Menonaktifkan data desa jika diperlukan.
+- Mengatur Admin Puskesos untuk setiap desa.
+- Melihat daftar pengajuan berdasarkan desa.
+
+## 8.6 Profil Desa/Kelurahan
+
+Setiap desa/kelurahan memiliki profil yang berisi:
+- Nama desa/kelurahan.
+- Kecamatan.
+- Kabupaten.
+- Alamat kantor.
+- Nama Kuwu/Lurah.
+- Jabatan pejabat.
+- Informasi identitas administrasi.
+- Informasi nomor surat atau format penomoran jika diperlukan.
+
+Data ini digunakan sebagai sumber informasi dalam pembuatan surat otomatis.
+
+## 8.7 Manajemen Template Surat
+
+Super Admin dapat mengelola:
+- Template Surat Permohonan Desa/Kelurahan.
+- Template SKTM.
+- Template SPTJM.
+- Template Surat Rekomendasi Dinas Sosial.
+
+Setiap template harus dapat dihubungkan dengan jenis surat dan pihak yang berwenang menggunakannya.
+
+Template surat desa/kelurahan dapat disesuaikan berdasarkan profil masing-masing desa. Template rekomendasi dikelola untuk kebutuhan Dinas Sosial.
+
+Perubahan template tidak boleh mengubah surat yang sudah diterbitkan tanpa proses revisi yang tercatat.
+
+## 8.8 Manajemen Data dan Riwayat
+
+Super Admin dapat:
+- Melihat seluruh pengajuan.
+- Melihat detail pengajuan.
+- Melihat riwayat perubahan status.
+- Melihat aktivitas pengguna.
+- Mengelola konfigurasi umum aplikasi.
+- Memantau aktivitas seluruh role.
+
+Akses Super Admin harus tercatat dalam riwayat aktivitas.
+
+---
+
+# 9. ALUR UTAMA PENGAJUAN JAMKESDA
+
+Bagian ini merupakan alur inti aplikasi yang harus berjalan dari awal sampai akhir.
+
+## 9.1 Tahap 1 — Masyarakat
+
+1. Masyarakat membuka landing page.
+2. Masyarakat membaca informasi dan persyaratan JAMKESDA.
+3. Masyarakat memilih tombol Ajukan JAMKESDA.
+4. Masyarakat login atau melakukan registrasi.
+5. Masyarakat mengisi data pemohon.
+6. Masyarakat mengisi data pasien.
+7. Masyarakat mengisi informasi DTSEN.
+8. Masyarakat mengunggah dokumen persyaratan.
+9. Sistem menampilkan ringkasan pengajuan.
+10. Masyarakat mengirim pengajuan.
+11. Sistem menghasilkan nomor pengajuan.
+
+## 9.2 Tahap 2 — Admin Puskesos
+
+1. Admin Puskesos menerima pengajuan baru.
+2. Admin memeriksa data pemohon dan pasien.
+3. Admin memeriksa seluruh dokumen.
+4. Jika tidak lengkap, pengajuan dikembalikan kepada masyarakat.
+5. Masyarakat melakukan perbaikan.
+6. Admin memeriksa kembali hasil perbaikan.
+7. Admin membuat Surat Permohonan, SKTM, dan SPTJM.
+8. Admin memastikan surat telah ditandatangani dan dilengkapi sesuai ketentuan.
+9. Admin mengunggah surat final.
+10. Admin melakukan pemeriksaan akhir.
+11. Admin meneruskan pengajuan ke Dinas Sosial.
+
+## 9.3 Tahap 3 — Admin Dinas Sosial
+
+1. Admin Dinas Sosial menerima pengajuan.
+2. Admin memeriksa seluruh data dan dokumen.
+3. Admin melakukan verifikasi lanjutan.
+4. Jika terdapat kekurangan, pengajuan dikembalikan kepada Puskesos.
+5. Puskesos berkoordinasi dengan masyarakat untuk melakukan perbaikan.
+6. Dinas Sosial memeriksa kembali hasil perbaikan.
+7. Dinas Sosial memberikan keputusan.
+8. Jika disetujui, Admin membuat Surat Rekomendasi JAMKESDA.
+9. Surat rekomendasi disimpan dalam aplikasi.
+10. Masyarakat dan Puskesos dapat melihat hasil akhir pengajuan.
+
+## 9.4 Tahap 4 — Proses di Luar Aplikasi
+
+Setelah rekomendasi Dinas Sosial diterbitkan, proses dilanjutkan sesuai alur program JAMKESDA, termasuk penerusan rekomendasi kepada Dinas Kesehatan dan proses selanjutnya dengan rumah sakit.
+
+Proses verifikasi Dinas Kesehatan, pembiayaan rumah sakit, dan pencairan atau pembayaran bantuan tidak termasuk dalam cakupan aplikasi ini.
+
+---
+
+# 10. STATUS PENGAJUAN
+
+Setiap pengajuan memiliki status yang menggambarkan posisinya dalam proses pelayanan.
+
+| No. | Status | Keterangan |
+|---|---|---|
+| 1 | Menunggu Pemeriksaan Puskesos | Pengajuan baru dikirim masyarakat |
+| 2 | Sedang Diperiksa Puskesos | Admin Puskesos sedang memeriksa |
+| 3 | Perlu Perbaikan | Pengajuan dikembalikan kepada masyarakat |
+| 4 | Siap Diteruskan ke Dinsos | Pemeriksaan awal dan surat Puskesos selesai |
+| 5 | Telah Diteruskan ke Dinsos | Pengajuan telah diterima untuk pemeriksaan Dinsos |
+| 6 | Sedang Diverifikasi Dinsos | Admin Dinsos melakukan pemeriksaan |
+| 7 | Perlu Perbaikan dari Puskesos | Dinsos mengembalikan pengajuan kepada Puskesos |
+| 8 | Disetujui Dinsos | Pengajuan disetujui |
+| 9 | Ditolak Dinsos | Pengajuan ditolak dengan alasan |
+| 10 | Rekomendasi Dinsos Terbit | Surat rekomendasi telah diterbitkan |
+
+Setiap perubahan status harus menyimpan:
+- Status sebelumnya.
+- Status terbaru.
+- Tanggal dan waktu perubahan.
+- Pengguna yang melakukan perubahan.
+- Catatan atau alasan perubahan.
+
+Status harus ditampilkan secara jelas pada dashboard masing-masing pengguna.
+
+---
+
+# 11. HAK AKSES DAN PEMBATASAN PENGGUNA
+
+| Fitur | Masyarakat | Puskesos | Dinsos | Super Admin |
+|---|---|---|---|---|
+| Melihat landing page | Ya | Ya | Ya | Ya |
+| Registrasi akun | Ya | Tidak | Tidak | Tidak |
+| Login | Ya | Ya | Ya | Ya |
+| Mengajukan JAMKESDA | Ya | Tidak | Tidak | Tidak |
+| Melihat pengajuan sendiri | Ya | Tidak | Tidak | Tidak |
+| Melihat pengajuan desa | Tidak | Ya | Ya | Ya |
+| Memeriksa dokumen awal | Tidak | Ya | Tidak | Tidak |
+| Membuat surat desa | Tidak | Ya | Tidak | Tidak |
+| Meneruskan ke Dinsos | Tidak | Ya | Tidak | Tidak |
+| Verifikasi lanjutan | Tidak | Tidak | Ya | Tidak |
+| Membuat surat rekomendasi | Tidak | Tidak | Ya | Tidak |
+| Mengelola akun | Tidak | Tidak | Tidak | Ya |
+| Mengelola desa | Tidak | Tidak | Tidak | Ya |
+| Mengelola template surat | Tidak | Tidak | Tidak | Ya |
+| Melihat seluruh pengajuan | Tidak | Tidak | Ya | Ya |
+| Melihat laporan keseluruhan | Tidak | Terbatas | Ya | Ya |
+
+**Ketentuan pembatasan:**
+- Masyarakat hanya dapat melihat dan mengelola pengajuan miliknya sendiri.
+- Admin Puskesos hanya dapat mengakses pengajuan dari desa/kelurahan yang menjadi tanggung jawabnya.
+- Admin Dinas Sosial dapat mengakses seluruh pengajuan yang diteruskan dari Puskesos.
+- Super Admin memiliki akses pengelolaan keseluruhan aplikasi.
+- Pengguna tidak boleh dapat mengakses halaman atau data milik role lain hanya dengan mengubah alamat halaman.
+
+---
+
+# 12. NOTIFIKASI DAN INFORMASI STATUS
+
+Aplikasi harus menyediakan pemberitahuan untuk setiap perubahan penting.
+
+Contoh notifikasi:
+
+**Untuk Masyarakat:**
+- Pengajuan berhasil dikirim.
+- Pengajuan sedang diperiksa Puskesos.
+- Pengajuan perlu diperbaiki.
+- Pengajuan telah diteruskan ke Dinas Sosial.
+- Pengajuan sedang diverifikasi Dinas Sosial.
+- Pengajuan disetujui atau ditolak.
+- Surat rekomendasi telah diterbitkan.
+
+**Untuk Admin Puskesos:**
+- Pengajuan masyarakat baru masuk.
+- Masyarakat telah mengirim perbaikan.
+- Pengajuan dikembalikan oleh Dinas Sosial.
+
+**Untuk Admin Dinas Sosial:**
+- Pengajuan baru diteruskan Puskesos.
+- Puskesos telah mengirim perbaikan.
+
+Notifikasi minimal tersedia di dalam aplikasi. Pengiriman melalui WhatsApp, email, atau SMS dapat menjadi pengembangan berikutnya dan tidak wajib pada versi awal.
+
+---
+
+# 13. KEBUTUHAN FUNGSIONAL
+
+Aplikasi harus memenuhi kebutuhan berikut:
+
+1. Sistem dapat menampilkan landing page informasi JAMKESDA.
+2. Sistem dapat melakukan registrasi masyarakat.
+3. Sistem dapat melakukan login berdasarkan NIK atau username dan password.
+4. Sistem dapat membedakan hak akses berdasarkan role.
+5. Sistem dapat menerima pengajuan JAMKESDA dari masyarakat.
+6. Sistem dapat menyimpan data pemohon dan pasien secara terpisah.
+7. Sistem dapat menerima unggahan dokumen persyaratan.
+8. Sistem dapat menampilkan status pengajuan.
+9. Sistem dapat menerima perbaikan pengajuan.
+10. Sistem dapat menampilkan detail dan riwayat pengajuan.
+11. Sistem dapat membatasi akses Admin Puskesos berdasarkan desa.
+12. Sistem dapat memeriksa kelengkapan dokumen.
+13. Sistem dapat membuat surat administrasi Puskesos secara otomatis.
+14. Sistem dapat menyimpan surat final yang telah ditandatangani.
+15. Sistem dapat meneruskan pengajuan ke Dinas Sosial.
+16. Sistem dapat melakukan verifikasi lanjutan oleh Dinas Sosial.
+17. Sistem dapat mengembalikan pengajuan untuk perbaikan.
+18. Sistem dapat menyimpan keputusan persetujuan atau penolakan.
+19. Sistem dapat membuat Surat Rekomendasi Dinas Sosial.
+20. Sistem dapat mengelola akun dan data desa oleh Super Admin.
+21. Sistem dapat mengelola template surat.
+22. Sistem dapat menyimpan riwayat aktivitas dan perubahan status.
+23. Sistem dapat menampilkan laporan pengajuan.
+
+---
+
+# 14. KEBUTUHAN NONFUNGSIONAL
+
+## 14.1 Kemudahan Penggunaan
+
+- Antarmuka mudah dipahami masyarakat umum.
+- Formulir pengajuan disusun bertahap.
+- Petunjuk pengisian dan unggah dokumen jelas.
+- Pesan kesalahan mudah dipahami.
+
+## 14.2 Responsivitas
+
+- Landing page, login, registrasi, dan seluruh halaman masyarakat mengutamakan mobile-first.
+- Formulir dan unggahan dokumen harus nyaman digunakan melalui ponsel.
+- Dashboard admin tetap dapat digunakan melalui desktop maupun perangkat seluler.
+- Tabel data harus tetap mudah diakses pada layar kecil.
+
+## 14.3 Keamanan
+
+- Password pengguna harus terlindungi.
+- Setiap role memiliki pembatasan akses.
+- Dokumen pribadi tidak boleh dapat diakses publik.
+- Masyarakat tidak dapat melihat pengajuan pengguna lain.
+- Admin Puskesos tidak dapat mengakses data desa lain.
+- Aktivitas penting harus tercatat.
+- Sesi pengguna harus dikelola dengan aman.
+
+## 14.4 Keandalan Data
+
+- Data pengajuan tidak boleh hilang ketika status berubah.
+- Setiap dokumen harus terhubung dengan pengajuan yang tepat.
+- Riwayat perubahan harus tersimpan.
+- Surat yang telah diterbitkan harus dapat ditelusuri.
+
+---
+
+# 15. BATASAN APLIKASI
+
+Untuk menjaga ruang lingkup pengembangan tetap terarah, aplikasi memiliki batasan berikut:
+
+1. Aplikasi berfokus pada pelayanan dan pengelolaan pengajuan JAMKESDA.
+2. Proses digital dimulai dari masyarakat dan Puskesos hingga penerbitan rekomendasi Dinas Sosial.
+3. Aplikasi tidak menggantikan kewenangan verifikasi kebijakan oleh instansi terkait.
+4. Aplikasi tidak menentukan kelayakan medis pasien.
+5. Aplikasi tidak menangani proses pembiayaan rumah sakit.
+6. Aplikasi tidak menangani pencairan atau pembayaran bantuan.
+7. Dinas Kesehatan dan rumah sakit tidak memiliki dashboard pengguna dalam versi awal.
+8. Pembuatan surat otomatis mengikuti template dan data resmi yang telah disediakan.
+9. Keputusan akhir tetap mengikuti pemeriksaan dan ketentuan instansi yang berwenang.
+
+---
+
+# 16. KRITERIA KEBERHASILAN APLIKASI
+
+Aplikasi dinyatakan memenuhi kebutuhan utama apabila:
+
+1. Pengunjung dapat membaca seluruh informasi JAMKESDA tanpa login.
+2. Masyarakat dapat mendaftar dan login.
+3. Masyarakat dapat membuat pengajuan dan mengunggah dokumen.
+4. Sistem dapat membedakan data pemohon dengan data pasien.
+5. Masyarakat dapat memantau status pengajuan.
+6. Masyarakat dapat memperbaiki pengajuan yang dikembalikan.
+7. Admin Puskesos dapat memeriksa pengajuan dari wilayahnya.
+8. Admin Puskesos dapat membuat dan menyimpan tiga jenis surat administrasi.
+9. Admin Puskesos dapat meneruskan pengajuan ke Dinas Sosial.
+10. Admin Dinas Sosial dapat menerima dan memeriksa pengajuan.
+11. Admin Dinas Sosial dapat menyetujui, menolak, atau mengembalikan pengajuan.
+12. Admin Dinas Sosial dapat membuat Surat Rekomendasi.
+13. Super Admin dapat mengelola akun, desa, profil desa, dan template surat.
+14. Hak akses setiap role berjalan sesuai ketentuan.
+15. Seluruh perubahan status dan aktivitas penting memiliki riwayat.
+16. Halaman publik dan masyarakat dapat digunakan dengan nyaman melalui ponsel.
+
+---
+
+# 17. PRIORITAS PENGEMBANGAN
+
+Pengembangan dilakukan secara bertahap agar seluruh fungsi utama dapat berjalan sebelum penyempurnaan tampilan.
+
+**Tahap 1 — Kerangka dan Autentikasi**
+- Struktur halaman aplikasi.
+- Landing page.
+- Registrasi dan login.
+- Pembagian role.
+- Pembatasan akses setiap role.
+
+**Tahap 2 — Portal Masyarakat**
+- Dashboard masyarakat.
+- Formulir pengajuan.
+- Unggah dokumen.
+- Pengajuan Saya.
+- Detail dan riwayat.
+- Perbaikan dokumen.
+
+**Tahap 3 — Portal Puskesos**
+- Dashboard Puskesos.
+- Daftar dan detail pengajuan.
+- Pemeriksaan dokumen.
+- Pengembalian pengajuan.
+- Pembuatan tiga jenis surat.
+- Penerusan ke Dinas Sosial.
+
+**Tahap 4 — Portal Dinas Sosial**
+- Dashboard Dinas Sosial.
+- Daftar pengajuan masuk.
+- Verifikasi lanjutan.
+- Pengembalian pengajuan.
+- Persetujuan dan penolakan.
+- Pembuatan Surat Rekomendasi.
+- Laporan.
+
+**Tahap 5 — Portal Super Admin**
+- Manajemen pengguna.
+- Manajemen desa/kelurahan.
+- Pengaturan Admin Puskesos.
+- Profil desa.
+- Template surat.
+- Riwayat aktivitas.
+- Pengaturan aplikasi.
+
+**Tahap 6 — Pengujian dan Penyempurnaan**
+- Pengujian seluruh fungsi.
+- Pengujian pembatasan akses.
+- Pengujian alur pengajuan dari awal hingga akhir.
+- Pengujian unggah dan unduh dokumen.
+- Pengujian pembuatan surat.
+- Pengujian tampilan pada perangkat seluler dan desktop.
+- Perbaikan kesalahan dan penyempurnaan pengalaman pengguna.
+
+---
+
+# 18. CATATAN PENTING PENGEMBANGAN
+
+1. Bangun aplikasi berdasarkan alur dan kebutuhan yang tertulis dalam PRD ini.
+2. Utamakan seluruh fungsi berjalan dengan benar sebelum melakukan penyempurnaan visual.
+3. Jangan menghilangkan fitur hanya karena belum tersedia pada tampilan awal.
+4. Jangan membuat fitur yang berada di luar ruang lingkup tanpa persetujuan.
+5. Gunakan data contoh untuk pengujian, bukan data pribadi masyarakat sebenarnya.
+6. Pastikan setiap role memiliki alur kerja yang dapat diuji secara terpisah.
+7. Pastikan proses pengajuan dapat diuji secara menyeluruh dari registrasi masyarakat hingga penerbitan rekomendasi Dinas Sosial.
+8. Detail desain visual, warna, tipografi, ikon, dan gaya antarmuka akan ditentukan pada tahap berikutnya.
+9. Detail template surat akan disesuaikan setelah contoh surat resmi dari desa/kelurahan dan Dinas Sosial tersedia.
+10. Mekanisme pertukaran data dengan aplikasi Dinas Sosial yang sudah ada perlu ditentukan kemudian. PRD ini menetapkan kebutuhan alur penerusan data dan dokumen, bukan memaksakan metode integrasi tertentu.
+
+**Akhir Dokumen PRD**
