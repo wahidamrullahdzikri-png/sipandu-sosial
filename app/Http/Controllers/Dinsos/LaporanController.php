@@ -25,7 +25,9 @@ class LaporanController extends Controller
 
         $summary = [
             'total_permohonan' => (clone $baseQuery)->count(),
-            'total_rekomendasi' => (clone $baseQuery)->whereIn('status', ['disetujui', 'selesai'])->count(),
+            'total_rekomendasi' => (clone $baseQuery)->whereHas('suratRekomendasi', function ($q) {
+                $q->where('status', 'terbit');
+            })->count(),
             'total_urgent' => (clone $baseQuery)->where('is_urgent', true)->count(),
             'total_ditolak' => (clone $baseQuery)->where('status', 'ditolak')->count(),
             'total_perbaikan' => (clone $baseQuery)->where('status', 'perbaikan_dinsos')->count(),
@@ -35,11 +37,14 @@ class LaporanController extends Controller
         // Rekapitulasi per Kecamatan
         $rekapKecamatan = Pengajuan::select(
             'desa_kelurahans.kecamatan',
-            DB::raw('count(*) as total'),
-            DB::raw('sum(case when pengajuans.status in ("disetujui", "selesai") then 1 else 0 end) as terbit'),
-            DB::raw('sum(case when pengajuans.status in ("disetujui", "selesai") then 1 else 0 end) as disetujui')
+            DB::raw('count(distinct pengajuans.id) as total'),
+            DB::raw('count(distinct case when surat_rekomendasis.id is not null then pengajuans.id end) as terbit')
         )
             ->join('desa_kelurahans', 'pengajuans.desa_kelurahan_id', '=', 'desa_kelurahans.id')
+            ->leftJoin('surat_rekomendasis', function ($join) {
+                $join->on('pengajuans.id', '=', 'surat_rekomendasis.pengajuan_id')
+                    ->where('surat_rekomendasis.status', '=', 'terbit');
+            })
             ->whereBetween('pengajuans.created_at', [$dateRange['start'], $dateRange['end']])
             ->whereNotIn('pengajuans.status', ['draft'])
             ->groupBy('desa_kelurahans.kecamatan')
@@ -49,21 +54,21 @@ class LaporanController extends Controller
         // Rekapitulasi per Rumah Sakit
         $rekapRs = Pengajuan::select(
             'data_pasiens.nama_rumah_sakit',
-            DB::raw('count(*) as total'),
-            DB::raw('sum(case when pengajuans.status in ("disetujui", "selesai") then 1 else 0 end) as terbit'),
-            DB::raw('sum(case when pengajuans.is_urgent = 1 then 1 else 0 end) as urgent')
+            DB::raw('count(distinct pengajuans.id) as total'),
+            DB::raw('count(distinct case when surat_rekomendasis.id is not null then pengajuans.id end) as terbit')
         )
             ->join('data_pasiens', 'pengajuans.id', '=', 'data_pasiens.pengajuan_id')
+            ->leftJoin('surat_rekomendasis', function ($join) {
+                $join->on('pengajuans.id', '=', 'surat_rekomendasis.pengajuan_id')
+                    ->where('surat_rekomendasis.status', '=', 'terbit');
+            })
             ->whereBetween('pengajuans.created_at', [$dateRange['start'], $dateRange['end']])
             ->whereNotIn('pengajuans.status', ['draft'])
             ->groupBy('data_pasiens.nama_rumah_sakit')
             ->orderByDesc('total')
             ->get();
 
-        $sebaranKecamatan = $rekapKecamatan;
-        $sebaranRs = $rekapRs;
-
-        return view('dinsos.laporan.index', compact('summary', 'rekapKecamatan', 'sebaranKecamatan', 'rekapRs', 'sebaranRs', 'periode', 'dateRange'));
+        return view('dinsos.laporan.index', compact('summary', 'rekapKecamatan', 'rekapRs', 'periode', 'dateRange'));
     }
 
     /**
@@ -71,14 +76,22 @@ class LaporanController extends Controller
      */
     public function exportCsv(Request $request): StreamedResponse
     {
-        $periode = $request->query('periode', 'bulan_ini');
-        $dateRange = $this->resolveDateRange($periode, $request);
+        $hasPengajuanFilters = $request->hasAny([
+            'q', 'kecamatan', 'desa_id', 'rumah_sakit', 'desil',
+            'status', 'urgent_only', 'tanggal_mulai', 'tanggal_akhir',
+        ]);
 
-        $pengajuans = Pengajuan::with(['dataPasien', 'dataPemohon', 'desaKelurahan', 'infoSosial', 'suratRekomendasi'])
-            ->whereBetween('created_at', [$dateRange['start'], $dateRange['end']])
+        $query = Pengajuan::with(['dataPasien', 'dataPemohon', 'desaKelurahan', 'infoSosial', 'suratRekomendasi'])
             ->whereNotIn('status', ['draft'])
-            ->orderBy('created_at', 'asc')
-            ->get();
+            ->filterDinsos($request);
+
+        if ($request->filled('periode') || ! $hasPengajuanFilters) {
+            $periode = $request->query('periode', 'bulan_ini');
+            $dateRange = $this->resolveDateRange($periode, $request);
+            $query->whereBetween('created_at', [$dateRange['start'], $dateRange['end']]);
+        }
+
+        $pengajuans = $query->orderBy('created_at', 'asc')->get();
 
         $fileName = 'Laporan_Rekapitulasi_JAMKESDA_'.date('Ymd_His').'.csv';
 

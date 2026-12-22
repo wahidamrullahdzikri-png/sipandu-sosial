@@ -8,12 +8,12 @@
 <style>
     .editorial-split-view {
         display: grid;
-        grid-template-columns: 1.2fr 1fr;
-        gap: 28px;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 26px;
         align-items: start;
     }
 
-    @media (max-width: 1080px) {
+    @media (max-width: 1024px) {
         .editorial-split-view {
             grid-template-columns: 1fr;
         }
@@ -22,340 +22,134 @@
     /* Tab switcher berkas */
     .doc-tabs-nav {
         display: flex;
-        border-bottom: 2.5px solid var(--border-neo);
-        background: rgba(241, 245, 249, 0.9);
-        overflow-x: auto;
+        border-bottom: 2px solid var(--paper-border);
+        background: var(--paper-subtle);
     }
 
     .doc-tab-btn {
-        padding: 13px 22px;
+        padding: 10px 18px;
         font-family: var(--font-mono);
-        font-size: 0.76rem;
-        font-weight: 800;
+        font-size: 0.74rem;
+        font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
         background: transparent;
         border: none;
-        border-right: 2px solid var(--border-neo);
+        border-right: 1px solid var(--paper-rule);
         cursor: pointer;
         color: var(--ink-muted);
         transition: all 0.15s ease;
-        white-space: nowrap;
-    }
-
-    .doc-tab-btn:hover {
-        background: rgba(255, 255, 255, 0.6);
-        color: var(--dinsos-blue);
     }
 
     .doc-tab-btn.active {
-        background: #ffffff;
-        color: var(--dinsos-blue);
-        border-bottom: 3.5px solid var(--dinsos-blue);
-        margin-bottom: -2.5px;
+        background: var(--paper-surface);
+        color: var(--ink-black);
+        border-bottom: 2px solid var(--masthead-red);
+        margin-bottom: -2px;
     }
 
     .doc-item-row {
-        padding: 16px 20px;
-        border-bottom: 1.5px solid rgba(15, 23, 42, 0.12);
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--paper-rule);
         display: flex;
         justify-content: space-between;
         align-items: center;
-        background: rgba(255, 255, 255, 0.5);
-        transition: background 0.15s ease;
+        background: #ffffff;
     }
 
     .doc-item-row:hover {
-        background: rgba(255, 255, 255, 0.95);
+        background: var(--paper-subtle);
     }
 
     .doc-audit-title {
-        font-size: 0.94rem;
-        font-weight: 800;
+        font-family: var(--font-serif);
+        font-size: 0.95rem;
+        font-weight: 700;
         color: var(--ink-black);
     }
 
     .doc-audit-sub {
-        font-size: 0.76rem;
+        font-size: 0.72rem;
         color: var(--ink-muted);
         font-family: var(--font-mono);
-        margin-top: 3px;
-        font-weight: 600;
     }
 
     /* Audit Silang Data List */
     .cross-audit-table {
         width: 100%;
-        border-collapse: separate;
-        border-spacing: 0;
-        font-size: 0.84rem;
-        margin-bottom: 18px;
-        border: 2px solid var(--border-neo);
-        border-radius: 12px;
-        overflow: hidden;
+        border-collapse: collapse;
+        font-size: 0.82rem;
+        margin-bottom: 16px;
     }
 
     .cross-audit-table th {
         width: 38%;
-        padding: 10px 14px;
-        background: rgba(241, 245, 249, 0.9);
-        border-bottom: 1.5px solid var(--border-neo);
-        border-right: 1.5px solid var(--border-neo);
-        color: var(--ink-black);
+        padding: 6px 10px;
+        background: var(--paper-subtle);
+        border: 1px solid var(--paper-rule);
+        color: var(--ink-muted);
         font-family: var(--font-mono);
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         text-transform: uppercase;
         text-align: left;
-        font-weight: 800;
     }
 
     .cross-audit-table td {
-        padding: 10px 14px;
-        border-bottom: 1.5px solid var(--border-neo);
+        padding: 6px 10px;
+        border: 1px solid var(--paper-rule);
         color: var(--ink-black);
-        font-weight: 700;
-        background: rgba(255, 255, 255, 0.7);
-    }
-
-    .cross-audit-table tr:last-child th,
-    .cross-audit-table tr:last-child td {
-        border-bottom: none;
+        font-weight: 600;
+        background: #ffffff;
     }
 
     /* Sidang Option Cards */
     .decision-radio-box {
-        border: 2px solid var(--border-neo);
-        border-radius: 12px;
-        padding: 16px;
-        margin-bottom: 14px;
-        background: rgba(255, 255, 255, 0.85);
-        box-shadow: 2.5px 2.5px 0 var(--border-neo);
+        border: 1.5px solid var(--paper-border);
+        padding: 14px;
+        margin-bottom: 12px;
+        background: #ffffff;
         cursor: pointer;
         transition: all 0.15s ease;
     }
 
     .decision-radio-box:hover {
-        transform: translate(-1.5px, -1.5px);
-        box-shadow: 4px 4px 0 var(--border-neo);
-        background: #ffffff;
+        background: var(--paper-subtle);
     }
 
     .decision-radio-header {
         display: flex;
         align-items: center;
-        gap: 12px;
-        font-size: 0.95rem;
-        font-weight: 800;
-        letter-spacing: -0.2px;
+        gap: 8px;
+        font-family: var(--font-serif);
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--ink-black);
     }
-
-    .decision-radio-header input[type="radio"] {
-        accent-color: var(--dinsos-blue);
-        width: 17px;
-        height: 17px;
-        cursor: pointer;
-    }
-
-    /* Neo-Glass Document Preview Modal */
-    .doc-modal-backdrop {
-        display: none;
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        background: rgba(15, 23, 42, 0.75);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-    }
-
-    .doc-modal-backdrop.active {
-        display: flex;
-    }
-
-    .doc-modal-window {
-        background: #ffffff;
-        border: 2.5px solid var(--border-neo);
-        box-shadow: 8px 8px 0px var(--border-neo);
-        border-radius: 16px;
-        width: 100%;
-        max-width: 960px;
-        max-height: 90vh;
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-        animation: modalPopIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @keyframes modalPopIn {
-        from { transform: scale(0.96); opacity: 0; }
-        to { transform: scale(1); opacity: 1; }
-    }
-
-    .doc-modal-header {
-        padding: 16px 22px;
-        background: rgba(241, 245, 249, 0.95);
-        border-bottom: 2.5px solid var(--border-neo);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 14px;
-    }
-
-    .doc-modal-body {
-        padding: 20px;
-        overflow: auto;
-        flex: 1;
-        background: #f8fafc;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 380px;
-    }
-
-    .doc-modal-footer {
-        padding: 14px 22px;
-        background: rgba(255, 255, 255, 0.95);
-        border-top: 2px solid var(--border-neo);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-    }
-
-    /* ── Compact Decision Grid ── */
-    .putusan-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        margin-bottom: 12px;
-    }
-
-    .putusan-card {
-        position: relative;
-        cursor: pointer;
-        user-select: none;
-    }
-
-    .putusan-card input[type="radio"] {
-        position: absolute;
-        opacity: 0;
-        pointer-events: none;
-    }
-
-    .putusan-card-inner {
-        padding: 10px 8px;
-        border: 2px solid var(--border-neo);
-        border-radius: 12px;
-        text-align: center;
-        background: #ffffff;
-        box-shadow: 2px 2px 0 var(--border-neo);
-        transition: all 0.15s ease;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .putusan-card:hover .putusan-card-inner {
-        transform: translate(-1px, -1px);
-        box-shadow: 3px 3px 0 var(--border-neo);
-    }
-
-    .putusan-card-setuju input:checked + .putusan-card-inner {
-        background: #ecfdf5;
-        border-color: #059669;
-        box-shadow: 3px 3px 0 #059669;
-    }
-    .putusan-card-setuju input:checked + .putusan-card-inner .putusan-title { color: #047857; }
-    .putusan-card-setuju input:checked + .putusan-card-inner .putusan-icon { background: #059669; color: #fff; }
-
-    .putusan-card-perbaikan input:checked + .putusan-card-inner {
-        background: #fffbeb;
-        border-color: #d97706;
-        box-shadow: 3px 3px 0 #d97706;
-    }
-    .putusan-card-perbaikan input:checked + .putusan-card-inner .putusan-title { color: #b45309; }
-    .putusan-card-perbaikan input:checked + .putusan-card-inner .putusan-icon { background: #d97706; color: #fff; }
-
-    .putusan-card-tolak input:checked + .putusan-card-inner {
-        background: #fef2f2;
-        border-color: #dc2626;
-        box-shadow: 3px 3px 0 #dc2626;
-    }
-    .putusan-card-tolak input:checked + .putusan-card-inner .putusan-title { color: #b91c1c; }
-    .putusan-card-tolak input:checked + .putusan-card-inner .putusan-icon { background: #dc2626; color: #fff; }
-
-    .putusan-icon {
-        width: 26px;
-        height: 26px;
-        border-radius: 50%;
-        border: 1.5px solid var(--border-neo);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 4px;
-        font-weight: 800;
-        font-size: 0.82rem;
-        background: #f1f5f9;
-        color: var(--ink-charcoal);
-    }
-
-    .putusan-title {
-        font-family: var(--font-display);
-        font-size: 0.8rem;
-        font-weight: 800;
-        letter-spacing: -0.2px;
-        line-height: 1.2;
-    }
-
-    .putusan-sub {
-        font-size: 0.68rem;
-        color: var(--ink-muted);
-        font-weight: 600;
-        margin-top: 2px;
-        line-height: 1.2;
-    }
-
-    .putusan-hint {
-        padding: 9px 12px;
-        border-radius: 10px;
-        font-size: 0.76rem;
-        font-weight: 600;
-        border: 1.5px solid;
-        margin-bottom: 12px;
-        line-height: 1.4;
-    }
-    .putusan-hint-setuju { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
-    .putusan-hint-perbaikan { background: #fffbeb; border-color: #fde68a; color: #92400e; }
 </style>
 @endpush
 
 @section('content')
     <!-- Masthead Info Bar Berkas -->
-    <div class="editorial-box" style="margin-bottom: 26px;">
-        <div style="padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-            <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+    <div class="editorial-box" style="margin-bottom: 22px;">
+        <div style="padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; background: var(--paper-surface);">
+            <div style="display: flex; align-items: center; gap: 14px;">
                 <a href="{{ route('dinsos.pengajuan.index') }}" class="btn-editorial btn-editorial-default btn-editorial-sm">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                    <span>Meja Berkas</span>
+                    <span>&larr; Meja Berkas</span>
                 </a>
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); text-transform: uppercase; font-weight: 800;">STATUS BERKAS:</span>
-                    <span class="stamp-badge {{ in_array($pengajuan->status, ['selesai', 'disetujui']) ? 'stamp-badge-green' : ($pengajuan->status === 'ditolak' ? 'stamp-badge-red' : ($pengajuan->status === 'perbaikan_dinsos' ? 'stamp-badge-amber' : 'stamp-badge-navy')) }}" style="font-size: 0.78rem;">
+                <div>
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); text-transform: uppercase;">STATUS BERKAS:</span>
+                    <span class="stamp-badge {{ in_array($pengajuan->status, ['selesai', 'disetujui']) ? 'stamp-badge-green' : ($pengajuan->status === 'ditolak' ? 'stamp-badge-red' : ($pengajuan->status === 'perbaikan_dinsos' ? 'stamp-badge-amber' : 'stamp-badge-navy')) }}" style="margin-left: 6px;">
                         {{ $pengajuan->status_label }}
                     </span>
                     @if ($pengajuan->is_urgent)
-                        <span class="stamp-badge stamp-badge-red" style="font-size: 0.72rem;">KASUS KEDARURATAN (URGENT)</span>
+                        <span class="urgent-flag-stamp" style="font-size: 0.72rem;">KASUS KEDARURATAN (URGENT)</span>
                     @endif
                 </div>
             </div>
 
             <div>
                 @if ($pengajuan->status === 'selesai' && $pengajuan->suratRekomendasi)
-                    <a href="{{ route('dinsos.rekomendasi.preview', $pengajuan->suratRekomendasi->id) }}" target="_blank" class="btn-editorial btn-editorial-success">
+                    <a href="{{ route('dinsos.rekomendasi.preview', $pengajuan->suratRekomendasi->id) }}" target="_blank" class="btn-editorial btn-editorial-primary">
                         <span>Lihat Surat Rekomendasi Terbit &rarr;</span>
                     </a>
                 @elseif ($pengajuan->status === 'disetujui')
@@ -371,9 +165,9 @@
     <div class="editorial-split-view">
         <!-- ── KOLOM KIRI: Berkas Dokumen Terlampir (Tab Pemohon & Tab Desa) ── -->
         <div class="editorial-box">
-            <div class="editorial-box-header" style="border-top-color: var(--dinsos-blue);">
+            <div class="editorial-box-header">
                 <div class="editorial-box-title">
-                    <span>BERKAS DOKUMEN BUKTI & LEGALITAS</span>
+                    <span>§ BERKAS DOKUMEN BUKTI & LEGALITAS</span>
                 </div>
             </div>
 
@@ -383,7 +177,7 @@
                     Tab 1: Berkas Warga Pemohon ({{ $pengajuan->dokumenPengajuans->count() }})
                 </button>
                 <button type="button" class="doc-tab-btn" id="tabBtnDesa" onclick="switchDocTab('desa')">
-                    Tab 2: Legalitas Desa (3 Surat Kuwu)
+                    Tab 2: Berkas Legalitas Desa ({{ $pengajuan->suratAdministrasis->count() }})
                 </button>
             </div>
 
@@ -397,22 +191,19 @@
                                 {{ $doc->nama_file_asli }} &bull; {{ number_format($doc->ukuran_file / 1024, 1) }} KB
                             </div>
                             @if ($doc->catatan_dokumen)
-                                <div style="font-size: 0.74rem; color: #b91c1c; margin-top: 3px; font-weight: 700;">
+                                <div style="font-size: 0.72rem; color: var(--masthead-red); margin-top: 2px;">
                                     Catatan Puskesos: {{ $doc->catatan_dokumen }}
                                 </div>
                             @endif
                         </div>
                         <div>
-                            <button type="button" 
-                                    onclick="previewDokumen('{{ route('masyarakat.dokumen.show', $doc->id) }}', '{{ addslashes($doc->nama_jenis) }}', '{{ addslashes($doc->nama_file_asli) }}', '{{ strtolower(pathinfo($doc->nama_file_asli, PATHINFO_EXTENSION)) }}')" 
-                                    class="btn-editorial btn-editorial-default btn-editorial-sm">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                                <span>Lihat Dokumen</span>
-                            </button>
+                            <a href="{{ route('masyarakat.dokumen.show', $doc->id) }}" target="_blank" class="btn-editorial btn-editorial-default btn-editorial-sm">
+                                <span>Buka Lampiran</span>
+                            </a>
                         </div>
                     </div>
                 @empty
-                    <div style="padding: 36px; text-align: center; color: var(--ink-muted); font-size: 0.88rem;">
+                    <div style="padding: 30px; text-align: center; color: var(--ink-muted); font-size: 0.85rem;">
                         Tidak ada dokumen pemohon yang terlampir.
                     </div>
                 @endforelse
@@ -435,16 +226,15 @@
                             <div class="doc-audit-title">{{ $labelSurat }}</div>
                             <div class="doc-audit-sub">
                                 @if ($sDesa)
-                                    Nomor: <strong style="color: var(--ink-black);">{{ $sDesa->nomor_surat }}</strong> &bull; Tgl: {{ $sDesa->tanggal_surat?->format('d/m/Y') ?? '-' }}
+                                    Nomor: <strong>{{ $sDesa->nomor_surat }}</strong> &bull; Tgl: {{ $sDesa->tanggal_surat?->format('d/m/Y') ?? '-' }}
                                 @else
-                                    <span style="color: var(--dinsos-rose);">Belum ada register surat desa</span>
+                                    <span style="color: var(--masthead-red);">Belum ada register surat desa</span>
                                 @endif
                             </div>
                         </div>
                         <div>
                             @if ($sDesa)
-                                <a href="{{ route('puskesos.surat.preview', ['id' => $pengajuan->id, 'jenis' => $k]) }}" target="_blank" class="btn-editorial btn-editorial-default btn-editorial-sm">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                                <a href="{{ route('dinsos.surat-desa.preview', ['id' => $pengajuan->id, 'jenis' => $k]) }}" target="_blank" class="btn-editorial btn-editorial-default btn-editorial-sm">
                                     <span>Lihat Lembaran</span>
                                 </a>
                             @else
@@ -460,9 +250,9 @@
         <div>
             <!-- Audit Silang Identitas -->
             <div class="editorial-box">
-                <div class="editorial-box-header" style="border-top-color: var(--dinsos-blue);">
+                <div class="editorial-box-header">
                     <div class="editorial-box-title">
-                        <span>AUDIT SILANG IDENTITAS & STATUS DTSEN</span>
+                        <span>§ AUDIT SILANG IDENTITAS & STATUS DTSEN</span>
                     </div>
                 </div>
 
@@ -470,11 +260,11 @@
                     <table class="cross-audit-table">
                         <tr>
                             <th>Nama Pasien</th>
-                            <td style="color: var(--ink-black); font-size: 0.94rem;">{{ $pengajuan->dataPasien->nama_pasien ?? '-' }}</td>
+                            <td>{{ $pengajuan->dataPasien->nama_pasien ?? '-' }}</td>
                         </tr>
                         <tr>
                             <th>NIK Pasien</th>
-                            <td style="font-family: var(--font-mono);">{{ $pengajuan->dataPasien->nik_pasien ?? '-' }}</td>
+                            <td>{{ $pengajuan->dataPasien->nik_pasien ?? '-' }}</td>
                         </tr>
                         <tr>
                             <th>Tempat / Tgl Lahir</th>
@@ -490,205 +280,189 @@
                         </tr>
                         <tr>
                             <th>Rumah Sakit</th>
-                            <td style="color: var(--dinsos-blue);">{{ $pengajuan->dataPasien->nama_rumah_sakit ?? '-' }} (Tgl: {{ $pengajuan->dataPasien->tanggal_rawat_inap?->format('d/m/Y') ?? '-' }})</td>
+                            <td>{{ $pengajuan->dataPasien->nama_rumah_sakit ?? '-' }} (Tgl Rawat: {{ $pengajuan->dataPasien->tanggal_rawat_inap?->format('d/m/Y') ?? '-' }})</td>
                         </tr>
                         <tr>
                             <th>Status DTSEN</th>
-                            <td style="color: var(--ink-black); font-weight: 800;">{{ $pengajuan->infoSosial?->desil_label ?? '-' }}</td>
+                            <td style="color: var(--editorial-navy); font-weight: 700;">{{ $pengajuan->infoSosial?->desil_label ?? '-' }}</td>
                         </tr>
                         <tr>
                             <th>Keterangan Ekonomi</th>
-                            <td style="font-weight: 500; font-size: 0.8rem; line-height: 1.5;">{{ $pengajuan->infoSosial?->keterangan_ekonomi ?: 'Tidak ada catatan tambahan.' }}</td>
+                            <td style="font-weight: normal; font-size: 0.78rem;">{{ $pengajuan->infoSosial?->keterangan_ekonomi ?: 'Tidak ada catatan tambahan.' }}</td>
                         </tr>
                     </table>
 
                     @if ($pengajuan->catatan_desa)
-                        <div style="padding: 12px 16px; background: rgba(239, 246, 255, 0.85); border: 2px solid var(--border-neo); border-radius: 10px; font-size: 0.8rem; margin-top: 10px; line-height: 1.5; box-shadow: 2px 2px 0 var(--border-neo);">
-                            <strong style="color: var(--dinsos-blue); font-weight: 800;">Catatan dari Puskesos Desa:</strong><br>
-                            <span style="color: var(--ink-charcoal); font-weight: 600;">{{ $pengajuan->catatan_desa }}</span>
+                        <div style="padding: 10px 12px; background: var(--editorial-navy-subtle); border-left: 3px solid var(--editorial-navy); font-size: 0.76rem; margin-top: 10px;">
+                            <strong>Catatan dari Puskesos Desa:</strong><br>
+                            {{ $pengajuan->catatan_desa }}
                         </div>
                     @endif
                 </div>
             </div>
 
-            <!-- Panel Keputusan Sidang Verifikasi (Ringkas & Efisien) -->
+            <!-- Panel Keputusan Sidang Verifikasi -->
             <div class="editorial-box">
-                <div class="editorial-box-header" style="border-top-color: var(--dinsos-emerald);">
-                    <div class="editorial-box-title">
-                        <span>PUTUSAN SIDANG VERIFIKASI KABUPATEN</span>
+                <div class="editorial-box-header" style="background: var(--ink-black); color: #ffffff;">
+                    <div class="editorial-box-title" style="color: #ffffff;">
+                        <span>¶ SIDANG PUTUSAN VERIFIKASI KABUPATEN</span>
                     </div>
                 </div>
 
                 <div class="editorial-box-body">
-                    <form method="POST" action="{{ route('dinsos.pengajuan.putusan', $pengajuan->id) }}">
-                        @csrf
+                    @if ($pengajuan->status === 'selesai')
+                        <div style="padding: 16px; background: var(--stamp-green-subtle); border: 1.5px solid var(--stamp-green); color: var(--stamp-green);">
+                            <div style="font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;">
+                                Keputusan Final Telah Ditetapkan
+                            </div>
+                            <p style="font-size: 0.82rem; line-height: 1.5; margin-bottom: 10px;">
+                                Pengajuan ini sudah berstatus <strong>Selesai (Rekomendasi Terbit)</strong> sehingga formulir sidang putusan dikunci dan tidak dapat diproses ulang.
+                            </p>
+                            @if ($pengajuan->suratRekomendasi)
+                                <div style="font-family: var(--font-mono); font-size: 0.76rem; margin-bottom: 4px;">
+                                    No. Rekomendasi: <strong>{{ $pengajuan->suratRekomendasi->nomor_surat }}</strong>
+                                </div>
+                            @endif
+                            @if ($pengajuan->tanggal_selesai)
+                                <div style="font-family: var(--font-mono); font-size: 0.76rem; margin-bottom: 10px;">
+                                    Tanggal Selesai: <strong>{{ $pengajuan->tanggal_selesai->translatedFormat('d F Y H:i') }}</strong>
+                                </div>
+                            @endif
+                            @if ($pengajuan->catatan_dinsos)
+                                <div style="font-size: 0.78rem; padding: 8px 10px; background: #ffffff; border-left: 3px solid var(--stamp-green); color: var(--ink-black); margin-bottom: 12px;">
+                                    <strong>Catatan Akhir Dinsos:</strong> {{ $pengajuan->catatan_dinsos }}
+                                </div>
+                            @endif
+                            @if ($pengajuan->suratRekomendasi)
+                                <a href="{{ route('dinsos.rekomendasi.preview', $pengajuan->suratRekomendasi->id) }}" target="_blank" class="btn-editorial btn-editorial-primary btn-editorial-sm">
+                                    <span>Lihat Surat Rekomendasi Terbit &rarr;</span>
+                                </a>
+                            @endif
+                        </div>
+                    @else
+                        @php
+                            $selectedPutusan = old('putusan', 'setuju');
+                        @endphp
+                        <form method="POST" action="{{ route('dinsos.pengajuan.putusan', $pengajuan->id) }}">
+                            @csrf
 
-                        <!-- 3 Pilihan Putusan dalam Grid Kompak -->
-                        <div class="putusan-grid">
-                            <!-- Pilihan 1: Setuju -->
-                            <label class="putusan-card putusan-card-setuju">
-                                <input type="radio" name="putusan" value="setuju" checked onclick="togglePutusanForm('setuju')">
-                                <div class="putusan-card-inner">
-                                    <div class="putusan-icon">✓</div>
-                                    <div class="putusan-title">SETUJUI</div>
-                                    <div class="putusan-sub">Terbitkan Surat Rekomendasi</div>
+                            @error('putusan')
+                                <div style="margin-bottom: 12px; padding: 8px 10px; background: var(--masthead-red-subtle); border-left: 3px solid var(--masthead-red); color: var(--masthead-red); font-size: 0.78rem; font-weight: 700;">
+                                    {{ $message }}
+                                </div>
+                            @enderror
+
+                            <!-- Pilihan 1: Terbitkan Rekomendasi -->
+                            <label class="decision-radio-box" style="display: block; border-left: 4px solid var(--stamp-green);">
+                                <div class="decision-radio-header">
+                                    <input type="radio" name="putusan" value="setuju" {{ $selectedPutusan === 'setuju' ? 'checked' : '' }} onclick="togglePutusanForm('setuju')">
+                                    <span style="color: var(--stamp-green);">PILIHAN 1: SETUJUI & TERBITKAN REKOMENDASI</span>
+                                </div>
+                                <div style="font-size: 0.76rem; color: var(--ink-muted); margin-left: 24px; margin-top: 2px;">
+                                    Syarat administratif terpenuhi dan kelaikan jaminan dinyatakan sah. Lanjut ke proses penomoran surat resmi.
                                 </div>
                             </label>
 
-                            <!-- Pilihan 2: Kembalikan -->
-                            <label class="putusan-card putusan-card-perbaikan">
-                                <input type="radio" name="putusan" value="perbaikan" onclick="togglePutusanForm('perbaikan')">
-                                <div class="putusan-card-inner">
-                                    <div class="putusan-icon">↺</div>
-                                    <div class="putusan-title">KEMBALIKAN</div>
-                                    <div class="putusan-sub">Minta Perbaikan ke Desa</div>
+                            <!-- Pilihan 2: Kembalikan ke Desa -->
+                            <label class="decision-radio-box" style="display: block; border-left: 4px solid var(--stamp-amber);">
+                                <div class="decision-radio-header">
+                                    <input type="radio" name="putusan" value="perbaikan" {{ $selectedPutusan === 'perbaikan' ? 'checked' : '' }} onclick="togglePutusanForm('perbaikan')">
+                                    <span style="color: var(--stamp-amber);">PILIHAN 2: KEMBALIKAN KE DESA (PERBAIKAN)</span>
+                                </div>
+                                <div style="font-size: 0.76rem; color: var(--ink-muted); margin-left: 24px; margin-top: 2px;">
+                                    Ditemukan ketidaksesuaian berkas/surat desa yang membutuhkan klarifikasi atau perbaikan oleh pihak Puskesos.
                                 </div>
                             </label>
 
-                            <!-- Pilihan 3: Tolak -->
-                            <label class="putusan-card putusan-card-tolak">
-                                <input type="radio" name="putusan" value="tolak" onclick="togglePutusanForm('tolak')">
-                                <div class="putusan-card-inner">
-                                    <div class="putusan-icon">✕</div>
-                                    <div class="putusan-title">TOLAK</div>
-                                    <div class="putusan-sub">Tidak Memenuhi Syarat</div>
+                            <!-- Pilihan 3: Tolak Permohonan -->
+                            <label class="decision-radio-box" style="display: block; border-left: 4px solid var(--masthead-red);">
+                                <div class="decision-radio-header">
+                                    <input type="radio" name="putusan" value="tolak" {{ $selectedPutusan === 'tolak' ? 'checked' : '' }} onclick="togglePutusanForm('tolak')">
+                                    <span style="color: var(--masthead-red);">PILIHAN 3: TOLAK PERMOHONAN (TIDAK MEMENUHI SYARAT)</span>
+                                </div>
+                                <div style="font-size: 0.76rem; color: var(--ink-muted); margin-left: 24px; margin-top: 2px;">
+                                    Pemohon tergolong mampu, memiliki asuransi aktif, atau tidak memenuhi dasar hukum Perbup JAMKESDA.
                                 </div>
                             </label>
-                        </div>
 
-                        <!-- Keterangan Dinamis Singkat Sesuai Pilihan -->
-                        <div id="msgSetuju" class="putusan-hint putusan-hint-setuju">
-                            <strong>Status:</strong> Syarat administratif terpenuhi dan kelayakan jaminan dinyatakan sah. Lanjut ke proses penomoran surat rekomendasi.
-                        </div>
+                            <!-- Form Input Alasan Penolakan (Kondisional) -->
+                            <div id="fieldAlasanPenolakan" style="display: {{ $selectedPutusan === 'tolak' ? 'block' : 'none' }}; margin-top: 14px; padding: 12px; background: var(--masthead-red-subtle); border: 1.5px solid var(--masthead-red);">
+                                <label style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--masthead-red); text-transform: uppercase; display: block; margin-bottom: 4px;">
+                                    Dasar Hukum & Berita Acara Alasan Penolakan: <span style="color: var(--masthead-red);">*</span>
+                                </label>
+                                <textarea name="alasan_penolakan" rows="2" class="editorial-textarea" placeholder="Contoh: Pasien terbukti memiliki kepesertaan aktif BPJS Kesehatan PPU Mandiri...">{{ old('alasan_penolakan') }}</textarea>
+                                @error('alasan_penolakan')
+                                    <div style="margin-top: 6px; color: var(--masthead-red); font-size: 0.75rem; font-weight: 700;">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
 
-                        <div id="msgPerbaikan" class="putusan-hint putusan-hint-perbaikan" style="display: none;">
-                            <strong>Status:</strong> Berkas akan dikembalikan ke Puskesos Desa untuk klarifikasi atau perbaikan dokumen yang kurang.
-                        </div>
+                            <!-- Catatan Verifikator Dinsos -->
+                            <div style="margin-top: 14px;">
+                                <label style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; display: block; margin-bottom: 4px;">
+                                    Catatan Telaah Verifikator Linjamsos:
+                                </label>
+                                <textarea name="catatan_dinsos" rows="2" class="editorial-textarea" placeholder="Catatan resmi dinas...">{{ old('catatan_dinsos', $pengajuan->catatan_dinsos) }}</textarea>
+                            </div>
 
-                        <!-- Form Input Alasan Penolakan (Kondisional) -->
-                        <div id="fieldAlasanPenolakan" style="display: none; margin-bottom: 12px; padding: 12px; background: rgba(254, 226, 226, 0.7); border: 2px solid var(--border-neo); border-radius: 10px; box-shadow: 2px 2px 0 var(--border-neo);">
-                            <label style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; color: #991b1b; text-transform: uppercase; display: block; margin-bottom: 4px;">
-                                Dasar Hukum & Alasan Penolakan: <span style="color: #dc2626;">*</span>
-                            </label>
-                            <textarea name="alasan_penolakan" rows="2" class="editorial-textarea" placeholder="Contoh: Pasien terbukti memiliki kepesertaan aktif BPJS Kesehatan PPU Mandiri..."></textarea>
-                        </div>
-
-                        <!-- Catatan Verifikator Dinsos -->
-                        <div style="margin-top: 10px;">
-                            <label style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; color: var(--ink-muted); text-transform: uppercase; display: block; margin-bottom: 4px;">
-                                Catatan Telaah Verifikator Linjamsos (Opsional):
-                            </label>
-                            <textarea name="catatan_dinsos" rows="2" class="editorial-textarea" placeholder="Catatan resmi dinas...">{{ $pengajuan->catatan_dinsos }}</textarea>
-                        </div>
-
-                        <div style="margin-top: 14px;">
-                            <button type="submit" class="btn-editorial btn-editorial-primary" style="width: 100%; padding: 11px; font-size: 0.88rem; justify-content: center;">
-                                <span>Tetapkan Putusan Sidang Verifikasi &rarr;</span>
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ── Neo-Glass In-Page Document Preview Modal ── -->
-    <div id="docPreviewModal" class="doc-modal-backdrop" onclick="closeDocPreviewOnBackdrop(event)">
-        <div class="doc-modal-window">
-            <div class="doc-modal-header">
-                <div>
-                    <h3 id="docModalTitle" style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0;">Pratinjau Dokumen</h3>
-                    <div id="docModalSub" style="font-size: 0.78rem; color: #64748b; font-family: 'JetBrains Mono', monospace; margin-top: 3px; font-weight: 600;"></div>
-                </div>
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <a id="docModalExternalBtn" href="#" target="_blank" class="btn-editorial btn-editorial-default btn-editorial-sm" title="Buka di tab terpisah">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                        <span>Tab Baru</span>
-                    </a>
-                    <button type="button" onclick="closeDocPreview()" class="btn-editorial btn-editorial-danger btn-editorial-sm" style="padding: 6px 12px; font-weight: 800;">
-                        ✕
-                    </button>
+                            <div style="margin-top: 16px;">
+                                <button type="submit" class="btn-editorial btn-editorial-primary" style="width: 100%; padding: 10px;">
+                                    <span>Tetapkan Putusan Sidang Verifikasi &rarr;</span>
+                                </button>
+                            </div>
+                        </form>
+                    @endif
                 </div>
             </div>
 
-            <div class="doc-modal-body">
-                <!-- Image Container -->
-                <div id="docImageWrapper" style="display: none; width: 100%; text-align: center;">
-                    <img id="docModalImg" src="" alt="Pratinjau Dokumen" style="max-width: 100%; max-height: 65vh; border: 2.5px solid #0f172a; border-radius: 12px; box-shadow: 4px 4px 0 #0f172a; object-fit: contain;">
+            <!-- Riwayat Perubahan Status (Timeline) -->
+            <div class="editorial-box">
+                <div class="editorial-box-header">
+                    <div class="editorial-box-title">
+                        <span>§ RIWAYAT PERUBAHAN STATUS (TIMELINE)</span>
+                    </div>
                 </div>
-
-                <!-- PDF / Iframe Container -->
-                <div id="docIframeWrapper" style="display: none; width: 100%; height: 68vh;">
-                    <iframe id="docModalIframe" src="" style="width: 100%; height: 100%; border: 2.5px solid #0f172a; border-radius: 12px; background: #fff;"></iframe>
+                <div class="editorial-box-body">
+                    @php
+                        $timelineHistories = $pengajuan->statusHistories
+                            ->unique('id')
+                            ->sortBy([['created_at', 'asc'], ['id', 'asc']]);
+                    @endphp
+                    @if ($timelineHistories->isEmpty())
+                        <div style="font-size: 0.8rem; color: var(--ink-muted);">
+                            Belum ada riwayat perubahan status tercatat.
+                        </div>
+                    @else
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            @foreach ($timelineHistories as $history)
+                                <div style="padding: 10px 12px; border-left: 3px solid var(--editorial-navy); background: var(--paper-subtle);">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                        <strong style="font-size: 0.82rem; color: var(--ink-black);">
+                                            {{ $history->getStatusLabel($history->status_baru) }}
+                                        </strong>
+                                        <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-muted);">
+                                            {{ $history->created_at?->format('d/m/Y H:i') ?? '-' }}
+                                        </span>
+                                    </div>
+                                    @if ($history->catatan)
+                                        <div style="font-size: 0.78rem; color: var(--ink-charcoal); margin-top: 4px; line-height: 1.45;">
+                                            {{ $history->catatan }}
+                                        </div>
+                                    @endif
+                                    <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--editorial-navy); margin-top: 4px;">
+                                        Oleh: {{ $history->user->name ?? 'Sistem' }}
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
-            </div>
-
-            <div class="doc-modal-footer">
-                <div style="font-size: 0.8rem; color: #475569; font-weight: 600;">
-                    💡 Tips: Gunakan tombol ESC pada keyboard atau klik di luar kotak untuk menutup pratinjau.
-                </div>
-                <button type="button" onclick="closeDocPreview()" class="btn-editorial btn-editorial-default btn-editorial-sm">
-                    <span>Tutup Pratinjau</span>
-                </button>
             </div>
         </div>
     </div>
 
     <script>
-        function previewDokumen(url, title, filename, ext) {
-            const modal = document.getElementById('docPreviewModal');
-            const modalTitle = document.getElementById('docModalTitle');
-            const modalSub = document.getElementById('docModalSub');
-            const externalBtn = document.getElementById('docModalExternalBtn');
-            const imgWrapper = document.getElementById('docImageWrapper');
-            const iframeWrapper = document.getElementById('docIframeWrapper');
-            const imgEl = document.getElementById('docModalImg');
-            const iframeEl = document.getElementById('docModalIframe');
-
-            modalTitle.textContent = title;
-            modalSub.textContent = filename;
-            externalBtn.href = url;
-
-            const imageExtensions = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp'];
-            if (imageExtensions.includes(ext.toLowerCase())) {
-                imgEl.src = url;
-                imgWrapper.style.display = 'block';
-                iframeWrapper.style.display = 'none';
-                iframeEl.src = '';
-            } else {
-                iframeEl.src = url;
-                iframeWrapper.style.display = 'block';
-                imgWrapper.style.display = 'none';
-                imgEl.src = '';
-            }
-
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeDocPreview() {
-            const modal = document.getElementById('docPreviewModal');
-            const imgEl = document.getElementById('docModalImg');
-            const iframeEl = document.getElementById('docModalIframe');
-
-            modal.classList.remove('active');
-            imgEl.src = '';
-            iframeEl.src = '';
-            document.body.style.overflow = '';
-        }
-
-        function closeDocPreviewOnBackdrop(e) {
-            if (e.target.id === 'docPreviewModal') {
-                closeDocPreview();
-            }
-        }
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeDocPreview();
-            }
-        });
-
         function switchDocTab(tabName) {
             const tabPemohon = document.getElementById('tabContentPemohon');
             const tabDesa = document.getElementById('tabContentDesa');
@@ -710,12 +484,12 @@
 
         function togglePutusanForm(putusanValue) {
             const fieldTolak = document.getElementById('fieldAlasanPenolakan');
-            const msgSetuju = document.getElementById('msgSetuju');
-            const msgPerbaikan = document.getElementById('msgPerbaikan');
-
-            if (msgSetuju) msgSetuju.style.display = (putusanValue === 'setuju') ? 'block' : 'none';
-            if (msgPerbaikan) msgPerbaikan.style.display = (putusanValue === 'perbaikan') ? 'block' : 'none';
-            if (fieldTolak) fieldTolak.style.display = (putusanValue === 'tolak') ? 'block' : 'none';
+            if (putusanValue === 'tolak') {
+                fieldTolak.style.display = 'block';
+            } else {
+                fieldTolak.style.display = 'none';
+            }
         }
     </script>
 @endsection
+

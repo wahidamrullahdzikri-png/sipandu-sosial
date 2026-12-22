@@ -5,14 +5,12 @@
 @section('page-subtitle', 'Warta Data dan Distribusi Penyerapan Rekomendasi JAMKESDA Se-Kabupaten Cirebon')
 
 @section('header-actions')
-    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-        <a href="{{ route('dinsos.laporan.export-csv', ['periode' => $periode]) }}" class="btn-editorial btn-editorial-default btn-editorial-sm">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            <span>Ekspor CSV</span>
+    <div style="display: flex; gap: 10px;">
+        <a href="{{ route('dinsos.laporan.export-csv', ['periode' => $periode]) }}" class="btn-editorial btn-editorial-default">
+            <span>Ekspor File CSV Data</span>
         </a>
-        <a href="{{ route('dinsos.laporan.cetak', ['periode' => $periode]) }}" target="_blank" class="btn-editorial btn-editorial-primary btn-editorial-sm">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-            <span>Cetak Lembaran (A4)</span>
+        <a href="{{ route('dinsos.laporan.cetak', ['periode' => $periode]) }}" target="_blank" class="btn-editorial btn-editorial-primary">
+            <span>Cetak Lembaran Broadsheet (A4)</span>
         </a>
     </div>
 @endsection
@@ -21,91 +19,68 @@
 <style>
     .periode-tabs {
         display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-bottom: 26px;
-        align-items: center;
+        gap: 6px;
+        margin-bottom: 22px;
+        border-bottom: 2px solid var(--paper-border);
+        padding-bottom: 8px;
     }
 
     .periode-pill {
-        padding: 8px 18px;
+        padding: 6px 14px;
         font-family: var(--font-mono);
-        font-size: 0.76rem;
-        font-weight: 800;
+        font-size: 0.74rem;
+        font-weight: 700;
         text-transform: uppercase;
-        border: 2px solid var(--border-neo);
-        background: rgba(255, 255, 255, 0.85);
-        color: var(--ink-charcoal);
-        text-decoration: none;
-        border-radius: 10px;
-        box-shadow: 2.5px 2.5px 0 var(--border-neo);
-        transition: all 0.15s ease;
-    }
-
-    .periode-pill:hover {
+        border: 1px solid var(--paper-border);
         background: #ffffff;
-        transform: translate(-1.5px, -1.5px);
-        box-shadow: 4px 4px 0 var(--border-neo);
-        color: var(--dinsos-blue);
+        color: var(--ink-muted);
+        text-decoration: none;
+        box-shadow: 1.5px 1.5px 0 var(--paper-border);
     }
 
     .periode-pill.active {
-        background: var(--dinsos-blue);
+        background: var(--ink-black);
         color: #ffffff;
-        border-color: var(--border-neo);
-        box-shadow: 2.5px 2.5px 0 var(--border-neo);
-        transform: translate(0, 0);
+        border-color: var(--ink-black);
     }
 
     .summary-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 18px;
-        margin-bottom: 28px;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+        margin-bottom: 26px;
     }
 
     .summary-card {
-        border: 2.5px solid var(--border-neo);
-        border-radius: 14px;
-        background: var(--glass-bg);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        padding: 20px 22px;
-        box-shadow: var(--shadow-neo);
-        position: relative;
-        transition: all 0.15s ease;
-    }
-
-    .summary-card:hover {
-        transform: translate(-1.5px, -1.5px);
-        box-shadow: var(--shadow-neo-lg);
+        border: 1.5px solid var(--paper-border);
+        background: #ffffff;
+        padding: 16px;
+        box-shadow: 2px 2px 0 var(--paper-border);
     }
 
     .summary-label {
         font-family: var(--font-mono);
-        font-size: 0.72rem;
-        font-weight: 800;
+        font-size: 0.68rem;
+        font-weight: 700;
         text-transform: uppercase;
         color: var(--ink-muted);
-        letter-spacing: 0.05em;
     }
 
     .summary-val {
-        font-family: var(--font-display);
-        font-size: 2.5rem;
-        font-weight: 800;
-        margin: 6px 0 2px;
-        line-height: 1.1;
-        letter-spacing: -0.02em;
+        font-family: var(--font-serif);
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--ink-black);
+        margin: 4px 0 2px;
     }
 
     .tables-split {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 26px;
+        gap: 24px;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 900px) {
         .tables-split {
             grid-template-columns: 1fr;
         }
@@ -116,7 +91,7 @@
 @section('content')
     <!-- ── Filter Periode Broadsheet ── -->
     <div class="periode-tabs">
-        <span style="font-family: var(--font-mono); font-size: 0.76rem; font-weight: 800; color: var(--ink-black); margin-right: 6px;">
+        <span style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; padding: 6px 10px; color: var(--ink-black); align-self: center;">
             PERIODE LAPORAN:
         </span>
         <a href="{{ route('dinsos.laporan.index', ['periode' => 'hari_ini']) }}" class="periode-pill {{ $periode === 'hari_ini' ? 'active' : '' }}">Hari Ini</a>
@@ -125,144 +100,128 @@
         <a href="{{ route('dinsos.laporan.index', ['periode' => 'tahun_ini']) }}" class="periode-pill {{ $periode === 'tahun_ini' ? 'active' : '' }}">Tahun Berjalan</a>
     </div>
 
-    <!-- ── Kartu Ringkasan Statistik Berwarna ── -->
+    <!-- ── Kartu Ringkasan Statistik ── -->
     <div class="summary-grid">
-        <div class="summary-card" style="border-top: 5px solid var(--dinsos-blue);">
-            <div class="summary-label" style="color: var(--dinsos-blue);">Total Permohonan Masuk</div>
-            <div class="summary-val" style="color: var(--dinsos-blue);">{{ $summary['total_permohonan'] }}</div>
-            <div style="font-size: 0.74rem; color: var(--ink-muted); font-weight: 600;">Seluruh berkas periode</div>
+        <div class="summary-card" style="border-top: 4px solid var(--editorial-navy);">
+            <div class="summary-label">Total Permohonan Masuk</div>
+            <div class="summary-val">{{ $summary['total_permohonan'] }}</div>
+            <div style="font-size: 0.72rem; color: var(--ink-muted);">Seluruh berkas periode</div>
         </div>
 
-        <div class="summary-card" style="border-top: 5px solid var(--dinsos-emerald); background: rgba(209, 250, 229, 0.4);">
-            <div class="summary-label" style="color: #065f46;">Rekomendasi Terbit</div>
-            <div class="summary-val" style="color: #065f46;">{{ $summary['total_rekomendasi'] }}</div>
-            <div style="font-size: 0.74rem; color: var(--ink-muted); font-weight: 600;">Jaminan disetujui sah</div>
+        <div class="summary-card" style="border-top: 4px solid var(--stamp-green);">
+            <div class="summary-label">Rekomendasi Terbit</div>
+            <div class="summary-val" style="color: var(--stamp-green);">{{ $summary['total_rekomendasi'] }}</div>
+            <div style="font-size: 0.72rem; color: var(--ink-muted);">Jaminan disetujui sah</div>
         </div>
 
-        <div class="summary-card" style="border-top: 5px solid var(--dinsos-rose); background: rgba(254, 226, 226, 0.4);">
-            <div class="summary-label" style="color: #991b1b;">Kasus Kedaruratan (Urgent)</div>
-            <div class="summary-val" style="color: #991b1b;">{{ $summary['total_urgent'] }}</div>
-            <div style="font-size: 0.74rem; color: var(--ink-muted); font-weight: 600;">Pasien kritis / ICU</div>
+        <div class="summary-card" style="border-top: 4px solid var(--masthead-red);">
+            <div class="summary-label">Kasus Kedaruratan (Urgent)</div>
+            <div class="summary-val" style="color: var(--masthead-red);">{{ $summary['total_urgent'] }}</div>
+            <div style="font-size: 0.72rem; color: var(--ink-muted);">Pasien kritis / rawat darurat</div>
         </div>
 
-        <div class="summary-card" style="border-top: 5px solid var(--dinsos-amber); background: rgba(254, 243, 199, 0.4);">
-            <div class="summary-label" style="color: #92400e;">Dalam Perbaikan Desa</div>
-            <div class="summary-val" style="color: #92400e;">{{ $summary['total_perbaikan'] }}</div>
-            <div style="font-size: 0.74rem; color: var(--ink-muted); font-weight: 600;">Dikembalikan ke desa</div>
+        <div class="summary-card" style="border-top: 4px solid var(--stamp-amber);">
+            <div class="summary-label">Dalam Perbaikan Desa</div>
+            <div class="summary-val" style="color: var(--stamp-amber);">{{ $summary['total_perbaikan'] }}</div>
+            <div style="font-size: 0.72rem; color: var(--ink-muted);">Dikembalikan ke desa</div>
+        </div>
+
+        <div class="summary-card" style="border-top: 4px solid #64748b;">
+            <div class="summary-label">Permohonan Ditolak</div>
+            <div class="summary-val">{{ $summary['total_ditolak'] }}</div>
+            <div style="font-size: 0.72rem; color: var(--ink-muted);">Tidak memenuhi syarat</div>
         </div>
     </div>
 
-    <!-- ── Tabel Dual Sebaran: Kecamatan & Faskes ── -->
+    <!-- ── Split Dua Tabel: Persebaran Kecamatan & Rumah Sakit ── -->
     <div class="tables-split">
-        <!-- Tabel Sebaran Kecamatan -->
+        <!-- Rekapitulasi Berdasarkan Kecamatan -->
         <div class="editorial-box">
-            <div class="editorial-box-header" style="border-top-color: var(--dinsos-blue);">
-                <div class="editorial-box-title" style="font-size: 1rem;">
-                    <span>SEBARAN PER KECAMATAN</span>
+            <div class="editorial-box-header">
+                <div class="editorial-box-title">
+                    <span>§ REKAPITULASI 40 KECAMATAN</span>
                 </div>
             </div>
 
             <div class="editorial-box-body" style="padding: 0;">
-                @if ($sebaranKecamatan->isEmpty())
-                    <div style="padding: 36px; text-align: center; color: var(--ink-muted); font-size: 0.88rem;">
-                        Belum ada data distribusi kecamatan pada periode ini.
+                @if ($rekapKecamatan->isEmpty())
+                    <div style="padding: 30px; text-align: center; color: var(--ink-muted); font-size: 0.85rem;">
+                        Belum ada permohonan pada periode ini.
                     </div>
                 @else
-                    <div style="overflow-x: auto;">
-                        <table class="table-editorial">
-                            <thead>
+                    <table class="table-editorial">
+                        <thead>
+                            <tr>
+                                <th>Kecamatan</th>
+                                <th style="text-align: center;">Total Berkas</th>
+                                <th style="text-align: right;">Rekomendasi Terbit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($rekapKecamatan as $rk)
                                 <tr>
-                                    <th>Nama Kecamatan</th>
-                                    <th>Total Berkas</th>
-                                    <th>Disetujui</th>
-                                    <th style="text-align: right;">Rasio</th>
+                                    <td>
+                                        <strong style="color: var(--ink-black); font-size: 0.88rem;">{{ $rk->kecamatan }}</strong>
+                                    </td>
+                                    <td style="text-align: center; font-family: var(--font-mono); font-weight: 700;">
+                                        {{ $rk->total }}
+                                    </td>
+                                    <td style="text-align: right;">
+                                        <span class="stamp-badge stamp-badge-green">
+                                            {{ $rk->terbit }} Rekom
+                                        </span>
+                                    </td>
                                 </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($sebaranKecamatan as $sk)
-                                    @php
-                                        $persen = $sk->total > 0 ? round(($sk->disetujui / $sk->total) * 100) : 0;
-                                    @endphp
-                                    <tr>
-                                        <td>
-                                            <strong style="color: var(--ink-black); font-size: 0.88rem;">
-                                                Kecamatan {{ $sk->kecamatan }}
-                                            </strong>
-                                        </td>
-                                        <td style="font-family: var(--font-mono); font-weight: 800;">
-                                            {{ $sk->total }}
-                                        </td>
-                                        <td style="font-family: var(--font-mono); color: var(--dinsos-emerald); font-weight: 800;">
-                                            {{ $sk->disetujui }}
-                                        </td>
-                                        <td style="text-align: right;">
-                                            <span class="stamp-badge {{ $persen >= 75 ? 'stamp-badge-green' : 'stamp-badge-mono' }}">
-                                                {{ $persen }}%
-                                            </span>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
+                            @endforeach
+                        </tbody>
+                    </table>
                 @endif
             </div>
         </div>
 
-        <!-- Tabel Sebaran Fasilitas Kesehatan (RS) -->
+        <!-- Rekapitulasi Berdasarkan Rumah Sakit -->
         <div class="editorial-box">
-            <div class="editorial-box-header" style="border-top-color: var(--dinsos-emerald);">
-                <div class="editorial-box-title" style="font-size: 1rem;">
-                    <span>SEBARAN RUMAH SAKIT RUJUKAN</span>
+            <div class="editorial-box-header">
+                <div class="editorial-box-title">
+                    <span>§ REKAPITULASI RUMAH SAKIT RUJUKAN</span>
                 </div>
             </div>
 
             <div class="editorial-box-body" style="padding: 0;">
-                @if ($sebaranRs->isEmpty())
-                    <div style="padding: 36px; text-align: center; color: var(--ink-muted); font-size: 0.88rem;">
-                        Belum ada data penyerapan rumah sakit pada periode ini.
+                @if ($rekapRs->isEmpty())
+                    <div style="padding: 30px; text-align: center; color: var(--ink-muted); font-size: 0.85rem;">
+                        Belum ada data rumah sakit pada periode ini.
                     </div>
                 @else
-                    <div style="overflow-x: auto;">
-                        <table class="table-editorial">
-                            <thead>
+                    <table class="table-editorial">
+                        <thead>
+                            <tr>
+                                <th>Rumah Sakit</th>
+                                <th style="text-align: center;">Total Pasien</th>
+                                <th style="text-align: right;">Rekomendasi Terbit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($rekapRs as $rs)
                                 <tr>
-                                    <th>Fasilitas Kesehatan</th>
-                                    <th>Total Pasien</th>
-                                    <th>Urgent / ICU</th>
-                                    <th style="text-align: right;">Status</th>
+                                    <td>
+                                        <strong style="color: var(--ink-black); font-size: 0.88rem;">{{ $rs->nama_rumah_sakit }}</strong>
+                                    </td>
+                                    <td style="text-align: center; font-family: var(--font-mono); font-weight: 700;">
+                                        {{ $rs->total }} Pasien
+                                    </td>
+                                    <td style="text-align: right;">
+                                        <span class="stamp-badge stamp-badge-green">
+                                            {{ $rs->terbit }} Terbit
+                                        </span>
+                                    </td>
                                 </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($sebaranRs as $sr)
-                                    <tr>
-                                        <td>
-                                            <strong style="color: var(--ink-black); font-size: 0.88rem;">
-                                                {{ $sr->nama_rumah_sakit }}
-                                            </strong>
-                                        </td>
-                                        <td style="font-family: var(--font-mono); font-weight: 800; color: var(--dinsos-blue);">
-                                            {{ $sr->total }} Pasien
-                                        </td>
-                                        <td>
-                                            @if ($sr->urgent > 0)
-                                                <span class="stamp-badge stamp-badge-red" style="font-size: 0.68rem;">
-                                                    {{ $sr->urgent }} Kritis
-                                                </span>
-                                            @else
-                                                <span style="font-size: 0.74rem; color: var(--ink-muted); font-weight: 600;">-</span>
-                                            @endif
-                                        </td>
-                                        <td style="text-align: right;">
-                                            <span class="stamp-badge stamp-badge-green" style="font-size: 0.68rem;">Rujukan Aktif</span>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
+                            @endforeach
+                        </tbody>
+                    </table>
                 @endif
             </div>
         </div>
     </div>
 @endsection
+
