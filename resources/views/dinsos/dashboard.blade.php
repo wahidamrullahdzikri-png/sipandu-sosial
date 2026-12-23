@@ -65,6 +65,10 @@
         gap: 26px;
     }
 
+    .broadsheet-layout > div {
+        min-width: 0;
+    }
+
     @media (max-width: 1024px) {
         .broadsheet-layout {
             grid-template-columns: 1fr;
