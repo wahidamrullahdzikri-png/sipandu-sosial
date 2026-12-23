@@ -8,15 +8,7 @@ use App\Http\Controllers\Dinsos\SuratRekomendasiController;
 use App\Http\Controllers\Dinsos\VerifikasiController;
 use Illuminate\Support\Facades\Route;
 
-// ── Akses Surat Rekomendasi Resmi JAMKESDA (Masyarakat, Puskesos, Dinsos, Superadmin) ──
-Route::middleware(['auth', 'role:masyarakat,puskesos,dinsos,superadmin'])->prefix('dinsos')->name('dinsos.')->group(function () {
-    Route::get('/rekomendasi/{id}/preview', [SuratRekomendasiController::class, 'preview'])->name('rekomendasi.preview');
-    Route::get('/rekomendasi/{id}/unduh-docx', [SuratRekomendasiController::class, 'downloadDocx'])->name('rekomendasi.download-docx');
-    Route::get('/rekomendasi/{id}/unduh-berkas', [SuratRekomendasiController::class, 'downloadBerkasFinal'])->name('rekomendasi.download-berkas');
-    Route::get('/rekomendasi/{id}/view-berkas', [SuratRekomendasiController::class, 'viewBerkasFinal'])->name('rekomendasi.view-berkas');
-});
-
-// ── Rute Otentikasi Khusus Admin Dinas Sosial ──────────────────────────────
+// ── Rute Otentikasi Admin Dinas Sosial ──────────────────────────────
 Route::middleware(['auth', 'role:dinsos'])->prefix('dinsos')->name('dinsos.')->group(function () {
 
     // Meja Redaksi (Dashboard)
@@ -25,13 +17,16 @@ Route::middleware(['auth', 'role:dinsos'])->prefix('dinsos')->name('dinsos.')->g
     // Meja Pemeriksaan Berkas Masuk
     Route::get('/pengajuan', [PengajuanController::class, 'index'])->name('pengajuan.index');
     Route::get('/pengajuan/{id}', [PengajuanController::class, 'show'])->name('pengajuan.show');
+    Route::get('/pengajuan/{id}/surat-desa/{jenis}/preview', [PengajuanController::class, 'previewSuratDesa'])->name('surat-desa.preview');
 
     // Sidang Putusan Verifikasi (Setuju / Perbaikan / Tolak)
     Route::post('/pengajuan/{id}/putusan', [VerifikasiController::class, 'putusan'])->name('pengajuan.putusan');
 
-    // Penerbitan Surat Rekomendasi Resmi JAMKESDA (Form Pembuatan)
+    // Penerbitan Surat Rekomendasi Resmi JAMKESDA
     Route::get('/pengajuan/{id}/rekomendasi', [SuratRekomendasiController::class, 'create'])->name('rekomendasi.create');
     Route::post('/pengajuan/{id}/rekomendasi', [SuratRekomendasiController::class, 'store'])->name('rekomendasi.store');
+    Route::get('/rekomendasi/{id}/preview', [SuratRekomendasiController::class, 'preview'])->name('rekomendasi.preview');
+    Route::get('/rekomendasi/{id}/unduh-docx', [SuratRekomendasiController::class, 'downloadDocx'])->name('rekomendasi.download-docx');
 
     // Rekapitulasi & Laporan Eksekutif
     Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');

@@ -20,10 +20,21 @@ class VerifikasiController extends Controller
         $user = Auth::user();
         $pengajuan = Pengajuan::findOrFail($id);
 
+        if ($pengajuan->status === 'selesai') {
+            return redirect()->route('dinsos.pengajuan.show', $pengajuan->id)
+                ->with('error', 'Pengajuan ini sudah berstatus selesai dan keputusan tidak dapat diubah kembali.');
+        }
+
         $request->validate([
             'putusan' => ['required', 'in:setuju,perbaikan,tolak'],
             'catatan_dinsos' => ['nullable', 'string'],
             'alasan_penolakan' => ['required_if:putusan,tolak', 'nullable', 'string', 'max:500'],
+        ], [
+            'putusan.required' => 'Pilihan putusan sidang wajib dipilih.',
+            'putusan.in' => 'Pilihan putusan sidang tidak valid.',
+            'catatan_dinsos.string' => 'Catatan telaah verifikator harus berupa teks.',
+            'alasan_penolakan.required_if' => 'Dasar hukum dan alasan penolakan wajib diisi apabila permohonan ditolak.',
+            'alasan_penolakan.max' => 'Alasan penolakan maksimal 500 karakter.',
         ]);
 
         DB::beginTransaction();
