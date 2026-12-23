@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Puskesos;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Puskesos\Concerns\ResolvesPuskesosContext;
 use App\Models\AktivitasLog;
 use App\Models\DokumenPengajuan;
 use App\Models\PemeriksaanDokumen;
@@ -14,16 +15,22 @@ use Illuminate\Support\Facades\DB;
 
 class PemeriksaanController extends Controller
 {
+    use ResolvesPuskesosContext;
+
     /**
      * Simpan hasil telaah & verifikasi dokumen berkas pengajuan
      */
     public function putusan(Request $request, $id)
     {
         $user = Auth::user();
-        $adminPuskesos = $user->adminPuskesos;
+        $adminPuskesos = $this->resolveAdminPuskesos();
         $desaId = $adminPuskesos->desa_kelurahan_id;
 
         $pengajuan = Pengajuan::where('desa_kelurahan_id', $desaId)->findOrFail($id);
+
+        if (! in_array($pengajuan->status, ['menunggu_verifikasi_desa', 'perbaikan_desa', 'proses_surat_desa'], true)) {
+            return back()->with('error', 'Berkas ini sudah berada di luar tahap verifikasi desa sehingga keputusan tidak dapat diubah.');
+        }
 
         $request->validate([
             'keputusan' => ['required', 'in:setujui,minta_perbaikan'],

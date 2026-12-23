@@ -3,29 +3,29 @@
 namespace App\Http\Controllers\Puskesos;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Puskesos\Concerns\ResolvesPuskesosContext;
 use App\Models\Pengajuan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
+    use ResolvesPuskesosContext;
+
     /**
      * Tampilkan halaman Dashboard Admin Puskesos Desa
      */
     public function index(Request $request)
     {
         $user = Auth::user();
-        $adminPuskesos = $user->adminPuskesos;
-
-        if (! $adminPuskesos || ! $adminPuskesos->desa_kelurahan_id) {
-            abort(403, 'Akun Admin Puskesos belum ditugaskan pada desa/kelurahan manapun.');
-        }
+        $adminPuskesos = $this->resolveAdminPuskesos();
 
         $desaId = $adminPuskesos->desa_kelurahan_id;
         $desa = $adminPuskesos->desaKelurahan;
 
-        // Metrik antrean desa
-        $baseQuery = Pengajuan::where('desa_kelurahan_id', $desaId);
+        // Metrik antrean desa (kecualikan draft warga)
+        $baseQuery = Pengajuan::where('desa_kelurahan_id', $desaId)
+            ->where('status', '!=', 'draft');
 
         $stats = [
             'menunggu_verifikasi' => (clone $baseQuery)->where('status', 'menunggu_verifikasi_desa')->count(),

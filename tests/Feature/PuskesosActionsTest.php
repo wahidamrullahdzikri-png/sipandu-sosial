@@ -5,25 +5,29 @@ namespace Tests\Feature;
 use App\Models\Pengajuan;
 use App\Models\User;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PuskesosActionsTest extends TestCase
 {
+    use DatabaseTransactions;
+
     protected User $puskesosUser;
 
     protected function setUp(): void
     {
         parent::setUp();
         $this->withoutMiddleware(ValidateCsrfToken::class);
-        $this->puskesosUser = User::where('role', 'puskesos')->first();
+        $this->puskesosUser = User::where('role', 'puskesos')->firstOrFail();
     }
 
     public function test_puskesos_can_approve_verification(): void
     {
         $desaId = $this->puskesosUser->adminPuskesos->desa_kelurahan_id;
-        $pengajuan = Pengajuan::where('desa_kelurahan_id', $desaId)->first();
+        $pengajuan = Pengajuan::where('desa_kelurahan_id', $desaId)->firstOrFail();
+        $pengajuan->update(['status' => 'menunggu_verifikasi_desa']);
 
         $response = $this->actingAs($this->puskesosUser)->post("/puskesos/pengajuan/{$pengajuan->id}/putusan-verifikasi", [
             'keputusan' => 'setujui',
@@ -40,7 +44,8 @@ class PuskesosActionsTest extends TestCase
     public function test_puskesos_can_request_revision(): void
     {
         $desaId = $this->puskesosUser->adminPuskesos->desa_kelurahan_id;
-        $pengajuan = Pengajuan::where('desa_kelurahan_id', $desaId)->first();
+        $pengajuan = Pengajuan::where('desa_kelurahan_id', $desaId)->firstOrFail();
+        $pengajuan->update(['status' => 'menunggu_verifikasi_desa']);
 
         $response = $this->actingAs($this->puskesosUser)->post("/puskesos/pengajuan/{$pengajuan->id}/putusan-verifikasi", [
             'keputusan' => 'minta_perbaikan',
@@ -57,7 +62,8 @@ class PuskesosActionsTest extends TestCase
     public function test_puskesos_can_save_surat_nomor(): void
     {
         $desaId = $this->puskesosUser->adminPuskesos->desa_kelurahan_id;
-        $pengajuan = Pengajuan::where('desa_kelurahan_id', $desaId)->first();
+        $pengajuan = Pengajuan::where('desa_kelurahan_id', $desaId)->firstOrFail();
+        $pengajuan->update(['status' => 'proses_surat_desa']);
 
         $response = $this->actingAs($this->puskesosUser)
             ->from("/puskesos/pengajuan/{$pengajuan->id}/surat")

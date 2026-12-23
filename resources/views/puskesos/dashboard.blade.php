@@ -6,16 +6,14 @@
 
 @push('styles')
 <style>
-    /* ── Header Banner Identitas Wilayah (Neo-Glass) ── */
+    /* ── Header Banner Identitas Desa ── */
     .desa-banner-card {
-        padding: 26px 32px;
-        margin-bottom: 28px;
-        background: var(--glass-surface);
-        backdrop-filter: var(--glass-blur);
-        -webkit-backdrop-filter: var(--glass-blur);
-        border: 2px solid var(--neo-border);
-        border-radius: var(--radius-card);
-        box-shadow: var(--neo-shadow);
+        padding: 24px 28px;
+        margin-bottom: 24px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 248, 255, 0.88) 100%);
+        border: 1.5px solid var(--glass-border);
+        border-radius: var(--radius-main);
+        box-shadow: var(--glass-shadow);
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -26,76 +24,66 @@
     .desa-banner-left {
         display: flex;
         align-items: center;
-        gap: 20px;
+        gap: 18px;
     }
 
     .desa-icon-badge {
-        width: 58px;
-        height: 58px;
-        background: var(--accent-cyan);
-        border: 2px solid var(--neo-border);
-        border-radius: 14px;
+        width: 54px;
+        height: 54px;
+        background: linear-gradient(135deg, #0284c7, #0369a1);
+        border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
         color: #ffffff;
-        box-shadow: var(--neo-shadow-sm);
+        box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
         flex-shrink: 0;
     }
 
     .desa-title {
         font-family: 'Space Grotesk', sans-serif;
         font-size: 1.45rem;
-        font-weight: 800;
-        color: var(--ink-navy);
+        font-weight: 700;
+        color: var(--navy-deep);
         line-height: 1.2;
-        letter-spacing: -0.4px;
     }
 
     .desa-meta-pills {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin-top: 8px;
+        margin-top: 6px;
     }
 
     .pill-info {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        font-size: 0.78rem;
-        font-weight: 700;
-        padding: 4px 12px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        padding: 3px 10px;
         background: #ffffff;
-        border: 1.5px solid var(--neo-border);
-        border-radius: var(--radius-pill);
-        box-shadow: var(--neo-shadow-sm);
-        color: var(--ink-charcoal);
+        border: 1px solid var(--glass-border-subtle);
+        border-radius: 20px;
+        color: var(--slate-charcoal);
     }
 
-    /* ── Metric Grid (Neo-Glass Cards) ── */
+    /* ── Metric Grid ── */
     .metric-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 20px;
-        margin-bottom: 30px;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 18px;
+        margin-bottom: 26px;
     }
 
     .stat-card {
-        padding: 22px 24px;
-        border-radius: var(--radius-card);
-        background: var(--glass-surface);
-        backdrop-filter: var(--glass-blur);
-        -webkit-backdrop-filter: var(--glass-blur);
-        border: 2px solid var(--neo-border);
-        box-shadow: var(--neo-shadow);
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        position: relative;
+        padding: 20px;
+        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
     }
 
     .stat-card:hover {
-        transform: translate(-2px, -2px);
-        box-shadow: var(--neo-shadow-lg);
+        transform: translateY(-2px);
+        box-shadow: var(--glass-shadow-lg);
     }
 
     .stat-card-header {
@@ -106,58 +94,53 @@
     }
 
     .stat-card-label {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.74rem;
+        font-size: 0.78rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        color: var(--ink-muted);
+        color: var(--slate-muted);
     }
 
     .stat-icon {
-        width: 42px;
-        height: 42px;
+        width: 38px;
+        height: 38px;
         border-radius: 10px;
-        border: 2px solid var(--neo-border);
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: var(--neo-shadow-sm);
     }
 
     .stat-card-value {
         font-family: 'Space Grotesk', sans-serif;
-        font-size: 2.3rem;
-        font-weight: 800;
-        color: var(--ink-navy);
+        font-size: 2.1rem;
+        font-weight: 700;
+        color: var(--navy-deep);
         line-height: 1;
-        letter-spacing: -0.5px;
     }
 
     .stat-card-footer {
-        margin-top: 10px;
-        font-size: 0.76rem;
-        font-weight: 600;
-        color: var(--ink-muted);
+        margin-top: 8px;
+        font-size: 0.74rem;
+        color: var(--slate-light);
         display: flex;
         align-items: center;
-        gap: 5px;
+        gap: 4px;
     }
 
-    /* ── Split Layout ── */
+    /* ── Content Split Section ── */
     .dashboard-split {
         display: grid;
-        grid-template-columns: 2.2fr 1fr;
-        gap: 26px;
+        grid-template-columns: 2fr 1fr;
+        gap: 22px;
     }
 
-    @media (max-width: 1080px) {
+    @media (max-width: 1024px) {
         .dashboard-split {
             grid-template-columns: 1fr;
         }
     }
 
-    /* ── Neo-Glass Table ── */
+    /* ── Table Styling ── */
     .table-responsive {
         overflow-x: auto;
     }
@@ -166,79 +149,66 @@
         width: 100%;
         border-collapse: separate;
         border-spacing: 0;
-        font-size: 0.86rem;
+        font-size: 0.85rem;
     }
 
     .glass-table th {
-        background: #f1f5f9;
-        padding: 14px 18px;
-        font-family: 'JetBrains Mono', monospace;
+        background: rgba(241, 245, 249, 0.7);
+        padding: 12px 16px;
         font-size: 0.72rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        color: var(--ink-navy);
+        color: var(--navy-deep);
         text-align: left;
-        border-bottom: 2px solid var(--neo-border);
-    }
-
-    .glass-table th:first-child {
-        border-top-left-radius: 10px;
-    }
-    .glass-table th:last-child {
-        border-top-right-radius: 10px;
+        border-bottom: 1.5px solid var(--glass-border-subtle);
     }
 
     .glass-table td {
-        padding: 16px 18px;
-        border-bottom: 1.5px solid rgba(15, 23, 42, 0.15);
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--glass-border-subtle);
         vertical-align: middle;
-        background: rgba(255, 255, 255, 0.55);
-        transition: background 0.15s ease;
+        background: rgba(255, 255, 255, 0.4);
     }
 
     .glass-table tr:hover td {
-        background: rgba(255, 255, 255, 0.95);
+        background: rgba(255, 255, 255, 0.85);
     }
 
     .table-patient-name {
-        font-weight: 800;
-        color: var(--ink-navy);
-        font-size: 0.94rem;
+        font-weight: 700;
+        color: var(--navy-deep);
+        font-size: 0.9rem;
         display: block;
     }
 
     .table-patient-sub {
-        font-size: 0.76rem;
-        font-weight: 600;
-        color: var(--ink-muted);
-        margin-top: 2px;
+        font-size: 0.75rem;
+        color: var(--slate-muted);
     }
 
     .badge-urgent-tag {
         display: inline-flex;
         align-items: center;
         gap: 4px;
-        background: var(--accent-rose);
-        color: #ffffff;
-        border: 1.5px solid var(--neo-border);
-        box-shadow: var(--neo-shadow-sm);
-        font-family: 'JetBrains Mono', monospace;
+        background: var(--accent-rose-light);
+        color: var(--accent-rose);
+        border: 1px solid var(--accent-rose-border);
         font-size: 0.68rem;
-        font-weight: 800;
-        padding: 2px 7px;
+        font-weight: 700;
+        padding: 2px 6px;
         border-radius: 4px;
-        margin-left: 8px;
+        margin-left: 6px;
     }
 </style>
 @endpush
 
 @section('content')
-    <!-- ── 1. Header Banner Identitas Wilayah ── -->
+    <!-- ── 1. Header Banner Identitas Desa ── -->
     <div class="desa-banner-card">
         <div class="desa-banner-left">
             <div class="desa-icon-badge">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
                     <polyline points="9 22 9 12 15 12 15 22"></polyline>
                 </svg>
@@ -247,15 +217,15 @@
                 <div class="desa-title">Wilayah Binaan: Desa {{ $desa->nama_desa ?? '-' }}</div>
                 <div class="desa-meta-pills">
                     <span class="pill-info">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
                         Kecamatan {{ $desa->kecamatan ?? '-' }}
                     </span>
                     <span class="pill-info">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                         {{ $desa->jabatan_pejabat ?? 'Kuwu' }}: <strong>{{ $desa->nama_kuwu_lurah ?? '-' }}</strong>
                     </span>
-                    <span class="pill-info" style="background: #d1fae5; color: #065f46;">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    <span class="pill-info" style="color: var(--accent-green); border-color: var(--accent-green-border); background: var(--accent-green-light);">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                         Akun Petugas Terverifikasi
                     </span>
                 </div>
@@ -264,7 +234,7 @@
 
         <div>
             <a href="{{ route('puskesos.bantuan.create') }}" class="btn-glass btn-glass-primary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                     <circle cx="8.5" cy="7" r="4"></circle>
                     <line x1="20" y1="8" x2="20" y2="14"></line>
@@ -275,14 +245,14 @@
         </div>
     </div>
 
-    <!-- ── 2. Metrik Antrean Wilayah (Neo-Glass Stats) ── -->
+    <!-- ── 2. Metrik Antrean Desa ── -->
     <div class="metric-grid">
         <!-- Antrean Baru Masuk -->
-        <div class="stat-card" style="border-top: 5px solid var(--accent-cyan);">
+        <div class="glass-card stat-card" style="border-top: 4px solid var(--accent-cyan);">
             <div class="stat-card-header">
                 <div class="stat-card-label">Menunggu Verifikasi</div>
                 <div class="stat-icon" style="background: var(--accent-cyan-light); color: var(--accent-cyan);">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="10"></circle>
                         <polyline points="12 6 12 12 16 14"></polyline>
                     </svg>
@@ -295,27 +265,27 @@
         </div>
 
         <!-- Kasus Gawat Darurat -->
-        <div class="stat-card" style="border-top: 5px solid var(--accent-rose); background: rgba(254, 226, 226, 0.4);">
+        <div class="glass-card stat-card" style="border-top: 4px solid var(--accent-rose);">
             <div class="stat-card-header">
-                <div class="stat-card-label" style="color: var(--accent-rose-dark);">KASUS DARURAT (URGENT)</div>
-                <div class="stat-icon" style="background: var(--accent-rose); color: #ffffff;">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <div class="stat-card-label">Kasus Mendesak / Darurat</div>
+                <div class="stat-icon" style="background: var(--accent-rose-light); color: var(--accent-rose);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                     </svg>
                 </div>
             </div>
-            <div class="stat-card-value" style="color: var(--accent-rose-dark);">{{ $stats['urgent_count'] }}</div>
+            <div class="stat-card-value" style="color: var(--accent-rose);">{{ $stats['urgent_count'] }}</div>
             <div class="stat-card-footer">
-                <span>Pasien ICU / Rawat Kritis</span>
+                <span>Perlu tindakan prioritas utama</span>
             </div>
         </div>
 
         <!-- Dalam Proses Surat Desa -->
-        <div class="stat-card" style="border-top: 5px solid var(--accent-amber);">
+        <div class="glass-card stat-card" style="border-top: 4px solid var(--accent-amber);">
             <div class="stat-card-header">
                 <div class="stat-card-label">Proses Surat Desa</div>
-                <div class="stat-icon" style="background: var(--accent-amber-light); color: var(--accent-amber-dark);">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <div class="stat-icon" style="background: var(--accent-amber-light); color: var(--accent-amber);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                         <polyline points="14 2 14 8 20 8"></polyline>
                     </svg>
@@ -323,16 +293,16 @@
             </div>
             <div class="stat-card-value">{{ $stats['proses_surat'] }}</div>
             <div class="stat-card-footer">
-                <span>Dokumen sah, cetak 3 surat</span>
+                <span>Dokumen valid, cetak 3 surat</span>
             </div>
         </div>
 
         <!-- Menunggu Revisi Warga -->
-        <div class="stat-card" style="border-top: 5px solid #64748b;">
+        <div class="glass-card stat-card" style="border-top: 4px solid #64748b;">
             <div class="stat-card-header">
-                <div class="stat-card-label">Revisi Warga</div>
-                <div class="stat-icon" style="background: #f1f5f9; color: var(--ink-charcoal);">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <div class="stat-card-label">Menunggu Revisi Warga</div>
+                <div class="stat-icon" style="background: #f1f5f9; color: var(--slate-charcoal);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
                         <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
                     </svg>
@@ -340,55 +310,55 @@
             </div>
             <div class="stat-card-value">{{ $stats['perbaikan_warga'] }}</div>
             <div class="stat-card-footer">
-                <span>Dokumen dikembalikan</span>
+                <span>Dokumen dikembalikan ke warga</span>
             </div>
         </div>
 
         <!-- Total Berkas Diteruskan / Selesai -->
-        <div class="stat-card" style="border-top: 5px solid var(--accent-green); background: rgba(209, 250, 229, 0.4);">
+        <div class="glass-card stat-card" style="border-top: 4px solid var(--accent-green);">
             <div class="stat-card-header">
-                <div class="stat-card-label" style="color: var(--accent-green-dark);">Di Dinsos / Selesai</div>
-                <div class="stat-icon" style="background: var(--accent-green); color: #ffffff;">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <div class="stat-card-label">Diteruskan ke Dinsos</div>
+                <div class="stat-icon" style="background: var(--accent-green-light); color: var(--accent-green);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                 </div>
             </div>
-            <div class="stat-card-value" style="color: var(--accent-green-dark);">{{ $stats['diteruskan'] }}</div>
+            <div class="stat-card-value">{{ $stats['diteruskan'] }}</div>
             <div class="stat-card-footer">
-                <span>Dari total {{ $stats['total_pengajuan'] }} berkas</span>
+                <span>Dari total {{ $stats['total_pengajuan'] }} berkas masuk</span>
             </div>
         </div>
     </div>
 
-    <!-- ── 3. Split Area: Antrean & Status Operasional ── -->
+    <!-- ── 3. Split Area: Antrean Cepat & Status Operasional ── -->
     <div class="dashboard-split">
-        <!-- Kolom Kiri: Antrean Verifikasi -->
-        <div class="glass-card" style="padding: 28px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px;">
+        <!-- Kolom Kiri: Antrean Verifikasi Cepat -->
+        <div class="glass-card" style="padding: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
                 <div>
-                    <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--ink-navy); letter-spacing: -0.3px;">
+                    <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--navy-deep);">
                         Antrean Verifikasi Berkas Warga
                     </h3>
-                    <p style="font-size: 0.82rem; color: var(--ink-muted); font-weight: 600; margin-top: 3px;">
-                        Permohonan warga Desa {{ $desa->nama_desa ?? '' }} yang memerlukan pemeriksaan dokumen
+                    <p style="font-size: 0.78rem; color: var(--slate-muted); margin-top: 2px;">
+                        Berkas warga Desa {{ $desa->nama_desa ?? '' }} yang memerlukan tindakan pemeriksaan
                     </p>
                 </div>
                 <a href="{{ route('puskesos.pengajuan.index') }}" class="btn-glass btn-glass-secondary btn-glass-sm">
                     <span>Lihat Seluruh Berkas</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </a>
             </div>
 
             @if ($antreanTerbaru->isEmpty())
-                <div style="text-align: center; padding: 56px 24px; background: rgba(255, 255, 255, 0.6); border-radius: 12px; border: 2px dashed var(--neo-border);">
-                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent-cyan); margin-bottom: 12px;">
+                <div style="text-align: center; padding: 48px 20px; background: rgba(255, 255, 255, 0.5); border-radius: 10px; border: 1px dashed var(--glass-border-subtle);">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--slate-light); margin-bottom: 10px;">
                         <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                         <polyline points="22 4 12 14.01 9 11.01"></polyline>
                     </svg>
-                    <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 800; color: var(--ink-navy); font-size: 1.05rem;">Tidak Ada Antrean Tertunda</div>
-                    <p style="font-size: 0.84rem; color: var(--ink-muted); font-weight: 600; max-width: 420px; margin: 6px auto 0; line-height: 1.5;">
-                        Seluruh permohonan warga saat ini sudah diperiksa dan diserahkan ke Dinas Sosial Kabupaten Cirebon.
+                    <div style="font-weight: 700; color: var(--navy-deep); font-size: 0.95rem;">Tidak Ada Antrean Tertunda</div>
+                    <p style="font-size: 0.8rem; color: var(--slate-muted); max-width: 400px; margin: 4px auto 0;">
+                        Seluruh permohonan warga saat ini sudah diproses dan diteruskan ke Dinas Sosial.
                     </p>
                 </div>
             @else
@@ -407,10 +377,10 @@
                             @foreach ($antreanTerbaru as $p)
                                 <tr>
                                     <td>
-                                        <strong style="color: var(--ink-navy); font-size: 0.86rem; font-family: 'JetBrains Mono', monospace; font-weight: 700;">
+                                        <strong style="color: var(--navy-deep); font-family: 'Space Mono', monospace; font-size: 0.82rem;">
                                             {{ $p->nomor_pengajuan }}
                                         </strong>
-                                        <div style="font-size: 0.74rem; color: var(--ink-muted); font-weight: 600; margin-top: 2px;">
+                                        <div style="font-size: 0.72rem; color: var(--slate-muted); margin-top: 2px;">
                                             {{ $p->created_at->translatedFormat('d M Y, H:i') }}
                                         </div>
                                     </td>
@@ -426,7 +396,7 @@
                                         </span>
                                     </td>
                                     <td>
-                                        <span style="font-size: 0.78rem; font-weight: 700; color: var(--ink-charcoal);">
+                                        <span style="font-size: 0.76rem; font-weight: 600; color: var(--slate-charcoal);">
                                             {{ $p->infoSosial?->desil_label ?? '-' }}
                                         </span>
                                     </td>
@@ -443,14 +413,14 @@
                                     </td>
                                     <td style="text-align: right;">
                                         @if ($p->status === 'proses_surat_desa')
-                                            <a href="{{ route('puskesos.surat.index', $p->id) }}" class="btn-glass btn-glass-warning btn-glass-sm">
+                                            <a href="{{ route('puskesos.surat.index', $p->id) }}" class="btn-glass btn-glass-warning btn-glass-sm" style="background: var(--accent-amber); color: #fff; border-color: var(--accent-amber);">
                                                 <span>Buat Surat</span>
-                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                                             </a>
                                         @else
                                             <a href="{{ route('puskesos.pengajuan.show', $p->id) }}" class="btn-glass btn-glass-primary btn-glass-sm">
                                                 <span>Periksa</span>
-                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                                             </a>
                                         @endif
                                     </td>
@@ -462,61 +432,65 @@
             @endif
         </div>
 
-        <!-- Kolom Kanan: Alur & Berkas Terkirim -->
-        <div style="display: flex; flex-direction: column; gap: 24px;">
-            <!-- Panduan Alur -->
-            <div class="glass-card" style="padding: 26px;">
-                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
-                    <div style="width: 36px; height: 36px; border-radius: 10px; background: var(--accent-cyan-light); border: 1.5px solid var(--neo-border); color: #0284c7; display: flex; align-items: center; justify-content: center; box-shadow: var(--neo-shadow-sm);">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <!-- Kolom Kanan: Panduan Operasional & Berkas Terkirim -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+            <!-- Panduan SLA Verifikasi -->
+            <div class="glass-card" style="padding: 22px;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                    <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(2, 132, 199, 0.1); color: var(--accent-cyan); display: flex; align-items: center; justify-content: center;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <circle cx="12" cy="12" r="10"></circle>
                             <line x1="12" y1="16" x2="12" y2="12"></line>
                             <line x1="12" y1="8" x2="12.01" y2="8"></line>
                         </svg>
                     </div>
-                    <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--ink-navy);">
+                    <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--navy-deep);">
                         Alur Verifikasi Desa
                     </h4>
                 </div>
 
-                <div style="font-size: 0.84rem; color: var(--ink-charcoal); line-height: 1.65;">
-                    <div style="margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1.5px dashed rgba(15, 23, 42, 0.2);">
-                        <strong style="color: var(--ink-navy); display: block;">1. Periksa Dokumen Warga</strong>
-                        Validasi KTP, KK, Surat Rawat Inap RS, Foto Pasien & Rumah, serta status DTSEN.
-                    </div>
-                    <div style="margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1.5px dashed rgba(15, 23, 42, 0.2);">
-                        <strong style="color: var(--ink-navy); display: block;">2. Terbitkan 3 Surat Desa</strong>
-                        Cetak Surat Permohonan Kuwu/Lurah, SKTM Desa, dan SPTJM Kuwu/Lurah.
-                    </div>
-                    <div>
-                        <strong style="color: var(--ink-navy); display: block;">3. Teruskan ke Dinsos</strong>
-                        Serahkan berkas lengkap ke Dinas Sosial Kab. Cirebon untuk penerbitan rekomendasi.
-                    </div>
+                <div style="font-size: 0.8rem; color: var(--slate-charcoal); line-height: 1.6;">
+                    <p style="margin-bottom: 8px;">
+                        1. <strong>Periksa Dokumen Warga:</strong> Validasi KTP, KK, Surat Rawat Inap RS, Foto Pasien & Rumah, serta DTSEN.
+                    </p>
+                    <p style="margin-bottom: 8px;">
+                        2. <strong>Terbitkan 3 Surat Desa:</strong> Buat Surat Permohonan Kuwu/Lurah, SKTM Desa, dan SPTJM Kuwu/Lurah.
+                    </p>
+                    <p>
+                        3. <strong>Teruskan ke Dinsos:</strong> Serahkan berkas lengkap ke Dinas Sosial Kab. Cirebon untuk penerbitan rekomendasi.
+                    </p>
                 </div>
             </div>
 
-            <!-- Berkas Terakhir Diserahkan -->
-            <div class="glass-card" style="padding: 26px;">
-                <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--ink-navy); margin-bottom: 16px;">
+            <!-- Berkas Terakhir Diteruskan -->
+            <div class="glass-card" style="padding: 22px;">
+                <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--navy-deep); margin-bottom: 14px;">
                     Berkas Terakhir Diserahkan
                 </h4>
 
                 @if ($berkasDiteruskan->isEmpty())
-                    <p style="font-size: 0.82rem; color: var(--ink-muted); font-weight: 600;">Belum ada berkas yang diserahkan ke Dinsos.</p>
+                    <p style="font-size: 0.78rem; color: var(--slate-muted);">Belum ada berkas yang diserahkan ke Dinsos.</p>
                 @else
                     <div style="display: flex; flex-direction: column; gap: 10px;">
                         @foreach ($berkasDiteruskan as $bd)
-                            <div style="padding: 12px 14px; background: rgba(255, 255, 255, 0.8); border: 1.5px solid var(--neo-border); border-radius: 10px; box-shadow: var(--neo-shadow-sm); display: flex; justify-content: space-between; align-items: center;">
+                            <div style="padding: 10px 12px; background: rgba(255, 255, 255, 0.6); border: 1px solid var(--glass-border-subtle); border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
                                 <div>
-                                    <strong style="font-size: 0.86rem; color: var(--ink-navy); display: block;">
+                                    <strong style="font-size: 0.82rem; color: var(--navy-deep); display: block;">
                                         {{ $bd->dataPasien->nama_pasien ?? 'Pasien' }}
                                     </strong>
-                                    <span style="font-size: 0.74rem; color: var(--ink-muted); font-family: 'JetBrains Mono', monospace; font-weight: 700;">
+                                    <span style="font-size: 0.72rem; color: var(--slate-muted); font-family: 'Space Mono', monospace;">
                                         {{ $bd->nomor_pengajuan }}
                                     </span>
                                 </div>
-                                <span class="badge-glass {{ $bd->status === 'selesai' ? 'badge-green' : 'badge-cyan' }}">
-                                    {{ $bd->status === 'selesai' ? 'Rekom Terbit' : 'Di Dinsos' }}
+                                @php
+                                    $bdBadge = match ($bd->status) {
+                                        'selesai' => ['class' => 'badge-green', 'label' => 'Rekomendasi Terbit'],
+                                        'disetujui' => ['class' => 'badge-green', 'label' => 'Disetujui Dinsos'],
+                                        default => ['class' => 'badge-purple', 'label' => 'Di Dinsos'],
+                                    };
+                                @endphp
+                                <span class="badge-glass {{ $bdBadge['class'] }}">
+                                    {{ $bdBadge['label'] }}
                                 </span>
                             </div>
                         @endforeach

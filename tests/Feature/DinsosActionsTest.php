@@ -6,10 +6,13 @@ use App\Models\Pengajuan;
 use App\Models\SuratRekomendasi;
 use App\Models\User;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
 
 class DinsosActionsTest extends TestCase
 {
+    use DatabaseTransactions;
+
     protected User $dinsosUser;
 
     protected function setUp(): void
@@ -40,7 +43,9 @@ class DinsosActionsTest extends TestCase
 
     public function test_dinsos_can_reject_putusan(): void
     {
-        $pengajuan = Pengajuan::latest()->first();
+        $pengajuan = Pengajuan::whereIn('status', ['diteruskan_ke_dinsos', 'menunggu_verifikasi_dinsos'])
+            ->latest('id')
+            ->firstOrFail();
 
         $response = $this->actingAs($this->dinsosUser)->post("/dinsos/pengajuan/{$pengajuan->id}/putusan", [
             'putusan' => 'tolak',

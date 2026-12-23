@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Puskesos;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Puskesos\Concerns\ResolvesPuskesosContext;
 use App\Models\AktivitasLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -10,14 +11,16 @@ use Illuminate\Support\Facades\Hash;
 
 class ProfilController extends Controller
 {
+    use ResolvesPuskesosContext;
+
     /**
      * Tampilkan halaman profil petugas Puskesos dan informasi Desa
      */
     public function index()
     {
         $user = Auth::user();
-        $adminPuskesos = $user->adminPuskesos;
-        $desa = $adminPuskesos?->desaKelurahan;
+        $adminPuskesos = $this->resolveAdminPuskesos();
+        $desa = $adminPuskesos->desaKelurahan;
 
         return view('puskesos.profil.index', compact('user', 'adminPuskesos', 'desa'));
     }
@@ -28,19 +31,21 @@ class ProfilController extends Controller
     public function update(Request $request)
     {
         $user = Auth::user();
-        $adminPuskesos = $user->adminPuskesos;
+        $adminPuskesos = $this->resolveAdminPuskesos();
 
         $request->validate([
             'nama_lengkap' => ['required', 'string', 'max:150'],
             'nomor_hp' => ['required', 'string', 'max:20'],
             'email' => ['required', 'email', 'max:150', 'unique:users,email,'.$user->id],
-            'password_lama' => ['nullable', 'string'],
+            'password_lama' => ['required_with:password_baru', 'nullable', 'string'],
             'password_baru' => ['nullable', 'string', 'min:6', 'confirmed'],
+        ], [
+            'password_lama.required_with' => 'Kata sandi lama wajib diisi untuk mengubah kata sandi.',
         ]);
 
         if ($request->filled('password_baru')) {
-            if (! Hash::check($request->password_lama, $user->password)) {
-                return back()->with('error', 'Kata sandi lama yang Anda masukkan tidak sesuai.');
+            if (! Hash::check((string) $request->password_lama, $user->password)) {
+                return back()->withErrors(['password_lama' => 'Kata sandi lama yang Anda masukkan tidak sesuai.'])->with('error', 'Kata sandi lama yang Anda masukkan tidak sesuai.');
             }
             $user->password = Hash::make($request->password_baru);
         }

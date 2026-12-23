@@ -5,12 +5,15 @@ namespace Tests\Feature;
 use App\Models\DesaKelurahan;
 use App\Models\User;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class MasyarakatModuleTest extends TestCase
 {
+    use DatabaseTransactions;
+
     protected User $wargaUser;
 
     protected function setUp(): void

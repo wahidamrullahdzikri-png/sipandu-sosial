@@ -576,6 +576,28 @@
             .masthead-officer-stamp {
                 text-align: center;
             }
+            .editorial-masthead-ribbon {
+                flex-wrap: wrap;
+                gap: 6px 14px;
+                padding: 8px 16px;
+            }
+            .masthead-meta-left,
+            .masthead-meta-right {
+                flex-wrap: wrap;
+                gap: 6px 12px;
+            }
+            .editorial-masthead-banner {
+                padding: 14px 16px;
+            }
+            .editorial-box-header {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .editorial-main,
+            .editorial-content {
+                max-width: 100%;
+                overflow-x: hidden;
+            }
         }
 
         /* ── Shared Editorial Table, Stamps & Pagination (All Dinsos Pages) ── */

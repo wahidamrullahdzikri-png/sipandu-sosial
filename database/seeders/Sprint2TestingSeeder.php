@@ -30,9 +30,9 @@ class Sprint2TestingSeeder extends Seeder
     {
         $dbName = (string) config('database.connections.'.config('database.default').'.database');
 
-        if (! str_contains(strtolower($dbName), 'testing')) {
+        if (! app()->environment('testing') && ! str_contains(strtolower($dbName), 'test')) {
             throw new RuntimeException(
-                "Pengaman aktif: Sprint2TestingSeeder hanya boleh dijalankan pada database pengujian (*testing*), bukan '{$dbName}'."
+                "Pengaman aktif: Sprint2TestingSeeder hanya boleh dijalankan pada database pengujian (*test*), bukan '{$dbName}'."
             );
         }
 

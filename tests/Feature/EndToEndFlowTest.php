@@ -7,12 +7,15 @@ use App\Models\Pengajuan;
 use App\Models\SuratRekomendasi;
 use App\Models\User;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class EndToEndFlowTest extends TestCase
 {
+    use DatabaseTransactions;
+
     protected User $wargaUser;
 
     protected User $puskesosUser;
@@ -123,6 +126,19 @@ class EndToEndFlowTest extends TestCase
                 'jenis_surat' => $jenis,
                 'nomor_surat' => $nomor,
             ]);
+
+            $uploadSuratResponse = $this->actingAs($this->puskesosUser)
+                ->from("/puskesos/pengajuan/{$pengajuan->id}/surat")
+                ->post("/puskesos/pengajuan/{$pengajuan->id}/surat/upload/{$jenis}", [
+                    'file_surat' => UploadedFile::fake()->create("{$jenis}.pdf", 100, 'application/pdf'),
+                ]);
+
+            $uploadSuratResponse->assertSessionHas('success');
+            $this->assertDatabaseHas('surat_administrasis', [
+                'pengajuan_id' => $pengajuan->id,
+                'jenis_surat' => $jenis,
+                'status' => 'final',
+            ]);
         }
 
         // ─────────────────────────────────────────────────────────────
@@ -187,7 +203,7 @@ class EndToEndFlowTest extends TestCase
         $previewResponse->assertSee($nikPasien);
         $previewResponse->assertSee('Drs. HAFIDZ ISWAHYUDI, M.Si.');
         $previewResponse->assertSee('19711017 199101 1 003');
-        $previewResponse->assertSee('Balai Sertifikasi Elektronik (BsrE)');
+        $previewResponse->assertSee('Balai Sertifikasi Elektronik (BSrE)');
 
         // ─────────────────────────────────────────────────────────────
         // 8. UNDUH WORD (.DOCX) TERISI LENGKAP
@@ -208,6 +224,8 @@ class EndToEndFlowTest extends TestCase
         $publicVerifyResponse->assertSee('DOKUMEN RESMI TERDAFTAR & SAH', false);
         $publicVerifyResponse->assertSee($nomorRekomendasi);
         $publicVerifyResponse->assertSee($namaPasien);
-        $publicVerifyResponse->assertSee($nikPasien);
+        $maskedNik = substr($nikPasien, 0, 4).str_repeat('*', strlen($nikPasien) - 8).substr($nikPasien, -4);
+        $publicVerifyResponse->assertSee($maskedNik);
+        $publicVerifyResponse->assertDontSee($nikPasien);
     }
 }
