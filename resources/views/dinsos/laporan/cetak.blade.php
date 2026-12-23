@@ -100,11 +100,23 @@
 
     <div class="sheet-broadsheet">
         <div class="broadsheet-header">
-            <h3 style="margin: 0; text-transform: uppercase; font-size: 16px;">PEMERINTAH KABUPATEN CIREBON</h3>
-            <h2 style="margin: 4px 0; text-transform: uppercase; font-size: 20px;">DINAS SOSIAL — BIDANG LINJAMSOS</h2>
-            <p style="margin: 0; font-size: 12px;">Jl. Sunan Drajat No. 1 Sumber &bull; Telp: (0231) 321053</p>
-            <div style="margin-top: 10px; border-top: 1px solid #121316; padding-top: 8px; font-weight: bold; text-transform: uppercase; font-size: 14px;">
-                LEMBARAN REKAPITULASI PELAYANAN JAMKESDA TAHUN 2026
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 8px;">
+                <tr>
+                    <td style="width: 78px; vertical-align: middle; text-align: left;">
+                        <img src="{{ asset('images/surat/logo_cirebon.png') }}" alt="Logo Kab. Cirebon" style="width: 68px; height: auto;">
+                    </td>
+                    <td style="text-align: center; vertical-align: middle;">
+                        <h3 style="margin: 0; text-transform: uppercase; font-size: 16px; letter-spacing: 1px;">PEMERINTAH KABUPATEN CIREBON</h3>
+                        <h2 style="margin: 3px 0; text-transform: uppercase; font-size: 21px; letter-spacing: 3px;">DINAS SOSIAL</h2>
+                        <div style="font-size: 11px; font-weight: bold; margin-bottom: 2px;">BIDANG PERLINDUNGAN DAN JAMINAN SOSIAL (LINJAMSOS)</div>
+                        <p style="margin: 0; font-size: 11.5px;">Jln. Sunan Drajat No. 16 Telp./Fax. (0231) 321728 SUMBER</p>
+                        <p style="margin: 0; font-size: 11px;">E-mail: dinsos.kabcirebon@yahoo.co.id &bull; Kode Pos 45611</p>
+                    </td>
+                    <td style="width: 78px;"></td>
+                </tr>
+            </table>
+            <div style="margin-top: 8px; border-top: 1px solid #121316; padding-top: 8px; font-weight: bold; text-transform: uppercase; font-size: 14px;">
+                LEMBARAN REKAPITULASI PELAYANAN JAMKESDA TAHUN {{ $dateRange['start']->format('Y') }}
             </div>
             <div style="font-size: 11px; margin-top: 2px;">
                 Periode: {{ $dateRange['start']->format('d/m/Y') }} s.d. {{ $dateRange['end']->format('d/m/Y') }}

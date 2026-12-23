@@ -138,7 +138,7 @@
                 </tr>
                 <tr>
                     <th>NIK Pasien</th>
-                    <td style="font-family: 'Space Mono', monospace;">{{ $surat->pengajuan->dataPasien->nik_pasien ?? '-' }}</td>
+                    <td style="font-family: 'Space Mono', monospace;">{{ $nikTersamarkan }}</td>
                 </tr>
                 <tr>
                     <th>Domisili Pasien</th>

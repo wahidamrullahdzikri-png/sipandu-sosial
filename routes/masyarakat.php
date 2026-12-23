@@ -20,14 +20,6 @@ Route::middleware(['auth', 'role:masyarakat'])->prefix('masyarakat')->name('masy
     Route::get('/pengajuan/{id}/edit', [PengajuanController::class, 'edit'])->name('pengajuan.edit');
     Route::put('/pengajuan/{id}', [PengajuanController::class, 'update'])->name('pengajuan.update');
 
-    // Akses Dokumen Aman (Semua Role Terverifikasi: Masyarakat, Puskesos, Dinsos, Superadmin)
-    Route::withoutMiddleware(['role:masyarakat'])
-        ->middleware(['role:masyarakat,puskesos,dinsos,superadmin'])
-        ->group(function () {
-            Route::get('/dokumen/{id}/view', [DokumenController::class, 'show'])->name('dokumen.show');
-            Route::get('/dokumen/{id}/download', [DokumenController::class, 'download'])->name('dokumen.download');
-        });
-
     // Profil Pengguna
     Route::get('/profil', [ProfilController::class, 'index'])->name('profil.index');
     Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
@@ -35,3 +27,12 @@ Route::middleware(['auth', 'role:masyarakat'])->prefix('masyarakat')->name('masy
     // Pusat Bantuan & FAQ
     Route::get('/bantuan', [BantuanController::class, 'index'])->name('bantuan.index');
 });
+
+// ── Akses Dokumen Aman (Otorisasi Ketat per Role, Kepemilikan & Wilayah di Controller) ──
+Route::middleware(['auth', 'role:masyarakat,puskesos,dinsos,superadmin'])
+    ->prefix('masyarakat')
+    ->name('masyarakat.')
+    ->group(function () {
+        Route::get('/dokumen/{id}/view', [DokumenController::class, 'show'])->name('dokumen.show');
+        Route::get('/dokumen/{id}/download', [DokumenController::class, 'download'])->name('dokumen.download');
+    });

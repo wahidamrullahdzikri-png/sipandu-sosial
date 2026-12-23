@@ -13,7 +13,11 @@ class RiwayatController extends Controller
      */
     public function index(Request $request)
     {
-        $query = StatusHistory::with(['pengajuan.dataPasien', 'pengajuan.desaKelurahan', 'user']);
+        $query = StatusHistory::with(['pengajuan.dataPasien', 'pengajuan.desaKelurahan', 'user'])
+            ->where('status_baru', '!=', 'draft')
+            ->whereHas('pengajuan', function ($qp) {
+                $qp->where('status', '!=', 'draft');
+            });
 
         if ($request->filled('q')) {
             $search = $request->q;

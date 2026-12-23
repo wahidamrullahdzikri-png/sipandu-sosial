@@ -5,8 +5,11 @@ namespace App\Http\Controllers\Dinsos;
 use App\Http\Controllers\Controller;
 use App\Models\DesaKelurahan;
 use App\Models\Pengajuan;
+use App\Models\TemplateSurat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\Response;
 
 class PengajuanController extends Controller
 {
@@ -18,88 +21,8 @@ class PengajuanController extends Controller
         $user = Auth::user();
 
         $query = Pengajuan::with(['dataPasien', 'dataPemohon', 'desaKelurahan', 'infoSosial', 'suratAdministrasis'])
-            ->whereNotIn('status', ['draft']); // Hanya berkas yang sudah diajukan
-
-        // Filter Wilayah: Kecamatan
-        if ($request->filled('kecamatan')) {
-            $kecamatan = $request->kecamatan;
-            $query->whereHas('desaKelurahan', function ($q) use ($kecamatan) {
-                $q->where('kecamatan', $kecamatan);
-            });
-        }
-
-        // Filter Wilayah: Desa
-        if ($request->filled('desa_id')) {
-            $query->where('desa_kelurahan_id', $request->desa_id);
-        }
-
-        // Filter Fasilitas Kesehatan / RS
-        if ($request->filled('rumah_sakit')) {
-            $rs = $request->rumah_sakit;
-            $query->whereHas('dataPasien', function ($qp) use ($rs) {
-                $qp->where('nama_rumah_sakit', 'like', "%{$rs}%");
-            });
-        }
-
-        // Filter Desil DTSEN
-        if ($request->filled('desil')) {
-            $desil = $request->desil;
-            if ($desil === 'prioritas_1_5') {
-                $query->whereHas('infoSosial', function ($qi) {
-                    $qi->whereIn('status_dtsen', ['desil_1', 'desil_2', 'desil_3', 'desil_4', 'desil_5']);
-                });
-            } elseif ($desil === 'desil_6_10') {
-                $query->whereHas('infoSosial', function ($qi) {
-                    $qi->whereIn('status_dtsen', ['desil_6', 'desil_7', 'desil_8', 'desil_9', 'desil_10']);
-                });
-            } else {
-                $query->whereHas('infoSosial', function ($qi) use ($desil) {
-                    $qi->where('status_dtsen', $desil);
-                });
-            }
-        }
-
-        // Filter Status Berkas
-        if ($request->filled('status') && $request->status !== 'semua') {
-            $status = $request->status;
-            if ($status === 'menunggu_verifikasi') {
-                $query->whereIn('status', ['diteruskan_ke_dinsos', 'menunggu_verifikasi_dinsos']);
-            } elseif ($status === 'rekomendasi_terbit') {
-                $query->whereIn('status', ['disetujui', 'selesai']);
-            } else {
-                $query->where('status', $status);
-            }
-        }
-
-        // Filter Kasus Kedaruratan (Urgent Only)
-        if ($request->boolean('urgent_only')) {
-            $query->where('is_urgent', true);
-        }
-
-        // Filter Rentang Tanggal
-        if ($request->filled('tanggal_mulai')) {
-            $query->whereDate('created_at', '>=', $request->tanggal_mulai);
-        }
-        if ($request->filled('tanggal_akhir')) {
-            $query->whereDate('created_at', '<=', $request->tanggal_akhir);
-        }
-
-        // Pencarian Kata Kunci
-        if ($request->filled('q')) {
-            $search = $request->q;
-            $query->where(function ($q) use ($search) {
-                $q->where('nomor_pengajuan', 'like', "%{$search}%")
-                    ->orWhereHas('dataPasien', function ($qp) use ($search) {
-                        $qp->where('nama_pasien', 'like', "%{$search}%")
-                            ->orWhere('nik_pasien', 'like', "%{$search}%")
-                            ->orWhere('nama_rumah_sakit', 'like', "%{$search}%");
-                    })
-                    ->orWhereHas('desaKelurahan', function ($qd) use ($search) {
-                        $qd->where('nama_desa', 'like', "%{$search}%")
-                            ->orWhere('kecamatan', 'like', "%{$search}%");
-                    });
-            });
-        }
+            ->whereNotIn('status', ['draft']) // Hanya berkas yang sudah diajukan
+            ->filterDinsos($request);
 
         // Opsi Dropdown Filter
         $daftarKecamatan = DesaKelurahan::where('is_active', true)
@@ -138,5 +61,74 @@ class PengajuanController extends Controller
         $suratDesa = $pengajuan->suratAdministrasis->keyBy('jenis_surat');
 
         return view('dinsos.pengajuan.show', compact('pengajuan', 'suratDesa'));
+    }
+
+    /**
+     * Tampilkan pratinjau lembaran 3 surat legalitas desa khusus untuk verifikator Dinsos.
+     */
+    public function previewSuratDesa(int $id, string $jenis): View
+    {
+        $allowedJenis = ['surat_permohonan', 'sktm', 'sptjm'];
+
+        if (! in_array($jenis, $allowedJenis, true)) {
+            abort(Response::HTTP_NOT_FOUND, 'Jenis surat desa tidak valid.');
+        }
+
+        $pengajuan = Pengajuan::with([
+            'dataPasien',
+            'dataPemohon',
+            'infoSosial',
+            'desaKelurahan',
+            'suratAdministrasis',
+        ])->findOrFail($id);
+
+        if ($pengajuan->status === 'draft') {
+            abort(Response::HTTP_FORBIDDEN, 'Dinas Sosial tidak memiliki kewenangan mengakses surat dari pengajuan berstatus draft.');
+        }
+
+        $desa = $pengajuan->desaKelurahan;
+        $surat = $pengajuan->suratAdministrasis->where('jenis_surat', $jenis)->first();
+
+        if (! $desa || ! $surat) {
+            abort(Response::HTTP_NOT_FOUND, 'Surat legalitas desa belum terdaftar untuk pengajuan ini.');
+        }
+
+        $template = TemplateSurat::where('jenis_surat', $jenis)
+            ->where(function ($q) use ($desa) {
+                $q->where('desa_kelurahan_id', $desa->id)->orWhereNull('desa_kelurahan_id');
+            })
+            ->orderByRaw('desa_kelurahan_id IS NULL ASC')
+            ->first();
+
+        $nomorSurat = (string) ($surat->nomor_surat ?? '-');
+        $tanggalSurat = $surat->tanggal_surat ? $surat->tanggal_surat->translatedFormat('d F Y') : '-';
+
+        $replacements = [
+            '{{nomor_surat}}' => e($nomorSurat),
+            '{{tanggal_surat}}' => e($tanggalSurat),
+            '{{desa}}' => e($desa->nama_desa),
+            '{{kecamatan}}' => e($desa->kecamatan),
+            '{{alamat_kantor}}' => e($desa->alamat_kantor ?? "Jl. Raya {$desa->nama_desa} No. 1"),
+            '{{telepon_kantor}}' => e($desa->telepon_kantor ?? '(0231) 123456'),
+            '{{nama_kuwu}}' => e($desa->nama_kuwu_lurah ?? 'Kuwu / Kepala Desa'),
+            '{{jabatan_pejabat}}' => e($desa->jabatan_pejabat ?? 'Kuwu'),
+            '{{nip_pejabat}}' => e($desa->nip_pejabat ? 'NIP. '.$desa->nip_pejabat : ''),
+            '{{nama_pasien}}' => e($pengajuan->dataPasien?->nama_pasien ?? '-'),
+            '{{nik_pasien}}' => e($pengajuan->dataPasien?->nik_pasien ?? '-'),
+            '{{tempat_lahir}}' => e($pengajuan->dataPasien?->tempat_lahir ?? '-'),
+            '{{tanggal_lahir}}' => e($pengajuan->dataPasien?->tanggal_lahir?->translatedFormat('d F Y') ?? '-'),
+            '{{jenis_kelamin}}' => e($pengajuan->dataPasien?->jenis_kelamin_label ?? '-'),
+            '{{alamat_pasien}}' => e($pengajuan->dataPasien?->alamat_pasien ?? '-'),
+            '{{rt_pasien}}' => e($pengajuan->dataPasien?->rt ?? '-'),
+            '{{rw_pasien}}' => e($pengajuan->dataPasien?->rw ?? '-'),
+            '{{nama_rumah_sakit}}' => e($pengajuan->dataPasien?->nama_rumah_sakit ?? '-'),
+            '{{tanggal_rawat_inap}}' => e($pengajuan->dataPasien?->tanggal_rawat_inap?->translatedFormat('d/m/Y') ?? '-'),
+            '{{status_dtsen}}' => e($pengajuan->infoSosial?->desil_label ?? 'Desil Terdaftar'),
+        ];
+
+        $kontenTemplate = $template?->konten_template ?? '<p>Template belum dikonfigurasi.</p>';
+        $renderedHtml = str_replace(array_keys($replacements), array_values($replacements), $kontenTemplate);
+
+        return view('puskesos.surat.preview', compact('pengajuan', 'desa', 'surat', 'jenis', 'renderedHtml', 'nomorSurat', 'tanggalSurat'));
     }
 }

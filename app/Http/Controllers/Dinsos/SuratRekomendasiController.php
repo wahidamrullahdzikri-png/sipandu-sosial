@@ -8,15 +8,12 @@ use App\Models\Pengajuan;
 use App\Models\StatusHistory;
 use App\Models\SuratRekomendasi;
 use App\Models\TemplateSurat;
-use App\Services\QrCodeService;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
-use Symfony\Component\HttpFoundation\Response;
 
 class SuratRekomendasiController extends Controller
 {
@@ -34,6 +31,11 @@ class SuratRekomendasiController extends Controller
             'suratRekomendasi',
         ])->findOrFail($id);
 
+        if ($pengajuan->status === 'selesai') {
+            return redirect()->route('dinsos.pengajuan.show', $pengajuan->id)
+                ->with('error', 'Pengajuan ini sudah berstatus selesai dan surat rekomendasi tidak dapat diterbitkan ulang.');
+        }
+
         $nomorOtomatis = $this->generateNomorRekomendasi();
         $suratDesa = $pengajuan->suratAdministrasis->where('jenis_surat', 'surat_permohonan')->first();
 
@@ -48,6 +50,11 @@ class SuratRekomendasiController extends Controller
         $user = Auth::user();
         $pengajuan = Pengajuan::with('suratAdministrasis')->findOrFail($id);
 
+        if ($pengajuan->status === 'selesai') {
+            return redirect()->route('dinsos.pengajuan.show', $pengajuan->id)
+                ->with('error', 'Pengajuan ini sudah berstatus selesai dan surat rekomendasi tidak dapat diterbitkan ulang.');
+        }
+
         $request->validate([
             'nomor_surat' => ['required', 'string', 'max:100'],
             'tanggal_surat' => ['required', 'date'],
@@ -55,27 +62,20 @@ class SuratRekomendasiController extends Controller
             'pejabat_nip' => ['nullable', 'string', 'max:50'],
             'pejabat_pangkat' => ['nullable', 'string', 'max:100'],
             'catatan' => ['nullable', 'string'],
-            'dokumen_final' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
         ]);
 
         DB::beginTransaction();
 
         try {
-            $dataSurat = [
-                'nomor_surat' => $request->nomor_surat,
-                'tanggal_surat' => $request->tanggal_surat,
-                'status' => 'terbit',
-                'dibuat_oleh' => $user->id,
-                'catatan' => $request->catatan,
-            ];
-
-            if ($request->hasFile('dokumen_final')) {
-                $dataSurat['path_dokumen'] = $request->file('dokumen_final')->store('surat_rekomendasi', 'local');
-            }
-
             $surat = SuratRekomendasi::updateOrCreate(
                 ['pengajuan_id' => $pengajuan->id],
-                $dataSurat
+                [
+                    'nomor_surat' => $request->nomor_surat,
+                    'tanggal_surat' => $request->tanggal_surat,
+                    'status' => 'terbit',
+                    'dibuat_oleh' => $user->id,
+                    'catatan' => $request->catatan,
+                ]
             );
 
             // Update status pengajuan menjadi selesai (Rekomendasi Terbit)
@@ -113,43 +113,6 @@ class SuratRekomendasiController extends Controller
     }
 
     /**
-     * Otorisasi Hak Akses Sah ke Surat Rekomendasi (Keamanan Pemilik & Kewilayahan)
-     */
-    protected function authorizeSuratAccess(SuratRekomendasi $surat): void
-    {
-        $user = Auth::user();
-        if (! $user) {
-            abort(403, 'Silakan login terlebih dahulu.');
-        }
-
-        // Dinsos dan Superadmin memiliki akses administratif menyeluruh
-        if (in_array($user->role, ['dinsos', 'superadmin'])) {
-            return;
-        }
-
-        $pengajuan = $surat->pengajuan;
-
-        // Pemohon (Masyarakat) hanya berhak mengakses permohonan miliknya sendiri
-        if ($user->role === 'masyarakat') {
-            if ($pengajuan->user_id !== $user->id) {
-                abort(403, 'Anda tidak memiliki hak akses untuk melihat surat rekomendasi permohonan ini.');
-            }
-            return;
-        }
-
-        // Puskesos hanya berhak mengakses permohonan di wilayah desanya
-        if ($user->role === 'puskesos') {
-            $desaId = $user->adminPuskesos?->desa_kelurahan_id;
-            if (! $desaId || $pengajuan->desa_kelurahan_id !== $desaId) {
-                abort(403, 'Surat rekomendasi ini di luar wilayah kewenangan desa Anda.');
-            }
-            return;
-        }
-
-        abort(403, 'Anda tidak memiliki otorisasi untuk melihat surat rekomendasi ini.');
-    }
-
-    /**
      * Preview Surat Rekomendasi Berformat Lembaran Resmi Linjamsos Dinsos A4
      */
     public function preview($id)
@@ -162,18 +125,18 @@ class SuratRekomendasiController extends Controller
             'pengajuan.infoSosial',
         ])->findOrFail($id);
 
-        $this->authorizeSuratAccess($surat);
-
         $pengajuan = $surat->pengajuan;
         $template = TemplateSurat::where('jenis_surat', 'surat_rekomendasi')->first();
 
-        $qrCodeUrl = route('rekomendasi.verifikasi-publik', urlencode($surat->nomor_surat));
-        $qrCodeSvg = QrCodeService::svg($qrCodeUrl, 82, '#000000');
-
-        $replacements = $this->getTemplateReplacements($surat, $qrCodeSvg);
+        $replacements = $this->getTemplateReplacements($surat, 'html');
 
         $kontenTemplate = $template?->konten_template ?? '<p>Format rekomendasi belum disiapkan.</p>';
         $renderedHtml = str_replace(array_keys($replacements), array_values($replacements), $kontenTemplate);
+
+        $tujuanLokasi = e($this->resolveTujuanLokasi($pengajuan->dataPasien?->nama_rumah_sakit));
+        $renderedHtml = str_replace('<strong>S U M B E R</strong>', "<strong>{$tujuanLokasi}</strong>", $renderedHtml);
+
+        $qrCodeUrl = route('rekomendasi.verifikasi-publik', $surat->nomor_surat);
 
         return view('dinsos.surat.preview', compact('surat', 'pengajuan', 'renderedHtml', 'qrCodeUrl', 'replacements'));
     }
@@ -192,14 +155,12 @@ class SuratRekomendasiController extends Controller
             'pengajuan.infoSosial',
         ])->findOrFail($id);
 
-        $this->authorizeSuratAccess($surat);
-
         $templatePath = base_path('templates/jamkesda.docx');
         if (! file_exists($templatePath)) {
             return back()->with('error', 'File template templates/jamkesda.docx tidak ditemukan di server.');
         }
 
-        $replacements = $this->getTemplateReplacements($surat);
+        $replacements = $this->getTemplateReplacements($surat, 'xml');
 
         $tempFile = tempnam(sys_get_temp_dir(), 'jamkesda_').'.docx';
         copy($templatePath, $tempFile);
@@ -221,45 +182,6 @@ class SuratRekomendasiController extends Controller
     }
 
     /**
-     * Unduh file scan / berkas fisik final Surat Rekomendasi jika diunggah
-     */
-    public function downloadBerkasFinal($id)
-    {
-        $surat = SuratRekomendasi::with('pengajuan')->findOrFail($id);
-        $this->authorizeSuratAccess($surat);
-
-        if (! $surat->path_dokumen || ! Storage::disk('local')->exists($surat->path_dokumen)) {
-            return back()->with('error', 'Dokumen scan fisik final belum diunggah atau tidak ditemukan.');
-        }
-
-        $ext = pathinfo($surat->path_dokumen, PATHINFO_EXTENSION) ?: 'pdf';
-        $safeNumber = preg_replace('/[^a-zA-Z0-9_\-]/', '_', $surat->nomor_surat);
-        $filename = "Surat_Rekomendasi_JAMKESDA_Final_{$safeNumber}.{$ext}";
-
-        return Storage::disk('local')->download($surat->path_dokumen, $filename);
-    }
-
-    /**
-     * Tampilkan file scan / berkas fisik final secara inline di browser
-     */
-    public function viewBerkasFinal($id)
-    {
-        $surat = SuratRekomendasi::with('pengajuan')->findOrFail($id);
-        $this->authorizeSuratAccess($surat);
-
-        if (! $surat->path_dokumen || ! Storage::disk('local')->exists($surat->path_dokumen)) {
-            abort(404, 'Dokumen scan fisik final belum diunggah.');
-        }
-
-        $mime = Storage::disk('local')->mimeType($surat->path_dokumen) ?? 'application/pdf';
-
-        return response(Storage::disk('local')->get($surat->path_dokumen), 200, [
-            'Content-Type' => $mime,
-            'Content-Disposition' => 'inline; filename="Surat_Rekomendasi_Final.pdf"',
-        ]);
-    }
-
-    /**
      * Verifikasi Publik Surat Rekomendasi (Untuk Rumah Sakit / Publik Scan QR Code)
      */
     public function verifikasiPublik($nomor)
@@ -267,14 +189,39 @@ class SuratRekomendasiController extends Controller
         $nomorDecoded = urldecode($nomor);
         $surat = SuratRekomendasi::with([
             'pengajuan.dataPasien',
-            'pengajuan.dataPemohon',
             'pengajuan.desaKelurahan',
-            'pengajuan.infoSosial',
         ])
             ->where('nomor_surat', $nomorDecoded)
+            ->where('status', 'terbit')
             ->first();
 
-        return view('dinsos.surat.verifikasi-publik', compact('surat', 'nomorDecoded'));
+        $nikTersamarkan = $this->maskNik($surat?->pengajuan?->dataPasien?->nik_pasien);
+
+        return view('dinsos.surat.verifikasi-publik', compact('surat', 'nomorDecoded', 'nikTersamarkan'));
+    }
+
+    /**
+     * Samarkan NIK untuk tampilan publik agar tidak mengekspos 16 digit utuh.
+     */
+    private function maskNik(?string $nik): string
+    {
+        $cleaned = trim((string) $nik);
+
+        if ($cleaned === '') {
+            return '-';
+        }
+
+        $length = strlen($cleaned);
+
+        if ($length <= 4) {
+            return str_repeat('*', $length);
+        }
+
+        if ($length < 8) {
+            return substr($cleaned, 0, 2).str_repeat('*', $length - 4).substr($cleaned, -2);
+        }
+
+        return substr($cleaned, 0, 4).str_repeat('*', $length - 8).substr($cleaned, -4);
     }
 
     /**
@@ -291,9 +238,44 @@ class SuratRekomendasiController extends Controller
     }
 
     /**
-     * Pemetaan placeholder dokumen resmi LINJAMSOS templates/jamkesda.docx & template web
+     * Tentukan kota/lokasi tujuan surat berdasarkan nama rumah sakit rujukan.
      */
-    private function getTemplateReplacements(SuratRekomendasi $surat, ?string $qrCodeSvg = null): array
+    private function resolveTujuanLokasi(?string $namaRumahSakit): string
+    {
+        $rs = strtolower((string) $namaRumahSakit);
+
+        if (str_contains($rs, 'waled')) {
+            return 'W A L E D';
+        }
+        if (str_contains($rs, 'arjawinangun')) {
+            return 'A R J A W I N A N G U N';
+        }
+        if (str_contains($rs, 'plumbon')) {
+            return 'P L U M B O N';
+        }
+        if (str_contains($rs, 'gunung jati') || str_contains($rs, 'ciremai') || str_contains($rs, 'kota cirebon')) {
+            return 'C I R E B O N';
+        }
+
+        return 'S U M B E R';
+    }
+
+    /**
+     * Escape nilai placeholder sesuai konteks output (HTML preview atau XML Word).
+     */
+    private function escapeReplacement(string $value, string $mode): string
+    {
+        return match ($mode) {
+            'html' => e($value),
+            'xml' => htmlspecialchars($value, ENT_XML1 | ENT_QUOTES, 'UTF-8'),
+            default => $value,
+        };
+    }
+
+    /**
+     * Pemetaan placeholder dokumen resmi LINJAMSOS templates/jamkesda.docx
+     */
+    private function getTemplateReplacements(SuratRekomendasi $surat, string $escapeMode = 'none'): array
     {
         $pengajuan = $surat->pengajuan;
         $desa = $pengajuan->desaKelurahan;
@@ -303,21 +285,11 @@ class SuratRekomendasiController extends Controller
         $suratDesa = $pengajuan->suratAdministrasis->where('jenis_surat', 'surat_permohonan')->first();
 
         // Desil parsing
-        $desil = '6-10';
-        $statusDesilText = 'DTSEN Desil 6-10';
+        $desil = '1';
         if ($infoSosial && $infoSosial->status_dtsen) {
             $cleaned = str_replace('desil_', '', $infoSosial->status_dtsen);
             if (is_numeric($cleaned)) {
-                $num = (int) $cleaned;
-                if ($num >= 6) {
-                    $desil = '6-10';
-                    $statusDesilText = 'DTSEN Desil 6-10';
-                } elseif ($num >= 1) {
-                    $desil = (string) $num;
-                    $statusDesilText = "DTSEN Desil {$num}";
-                }
-            } elseif ($infoSosial->status_dtsen === 'belum_tahu') {
-                $statusDesilText = 'DTSEN Desil 6-10';
+                $desil = $cleaned;
             }
         }
 
@@ -325,12 +297,14 @@ class SuratRekomendasiController extends Controller
             ? Carbon::parse($surat->tanggal_surat)->translatedFormat('d F Y')
             : Carbon::now()->translatedFormat('d F Y');
 
-        $namaRs = $pasien?->nama_rumah_sakit ?? 'RSUD Arjawinangun Kabupaten Cirebon';
-        $tujuan = 'Kepala Dinas Kesehatan';
+        $namaRs = $pasien?->nama_rumah_sakit ?? 'RSUD Gunung Jati Cirebon';
+        $tujuan = str_starts_with(strtolower($namaRs), 'direktur')
+            ? $namaRs
+            : 'Direktur '.$namaRs;
 
-        $asalJenis = 'Desa';
-        $asalNama = $desa?->nama_desa ?? ($pasien?->kelurahan_pasien ?? 'Guwa Kidul');
-        $asalKecamatan = $desa?->kecamatan ?? ($pasien?->kecamatan_pasien ?? 'Kaliwedi');
+        $asalJenis = 'Pemerintah Desa';
+        $asalNama = $desa?->nama_desa ?? ($pasien?->kelurahan_pasien ?? 'Suranenggala Kidul');
+        $asalKecamatan = $desa?->kecamatan ?? ($pasien?->kecamatan_pasien ?? 'Suranenggala');
         $asalKabupaten = $desa?->kabupaten ?? 'Cirebon';
 
         $bulanRomawi = [1 => 'I', 2 => 'II', 3 => 'III', 4 => 'IV', 5 => 'V', 6 => 'VI', 7 => 'VII', 8 => 'VIII', 9 => 'IX', 10 => 'X', 11 => 'XI', 12 => 'XII'][date('n')];
@@ -338,56 +312,46 @@ class SuratRekomendasiController extends Controller
 
         $asalNomor = $suratDesa?->nomor_surat
             ?? $pengajuan->nomor_surat_desa
-            ?? ('005/'.str_pad((string) $pengajuan->id, 3, '0', STR_PAD_LEFT).'-Desa/'.$bulanRomawi.'/'.date('Y'));
+            ?? ('440/'.str_pad((string) $pengajuan->id, 3, '0', STR_PAD_LEFT).'/DS-'.$slugDesa.'/'.$bulanRomawi.'/'.date('Y'));
 
         $asalTanggal = $suratDesa?->tanggal_surat
             ? $suratDesa->tanggal_surat->translatedFormat('d F Y')
             : ($pengajuan->tanggal_pengajuan ? $pengajuan->tanggal_pengajuan->translatedFormat('d F Y') : Carbon::now()->translatedFormat('d F Y'));
 
-        $pasienNama = strtoupper($pasien?->nama_pasien ?? $pemohon?->nama_pemohon ?? '-');
+        $pasienNama = $pasien?->nama_pasien ?? $pemohon?->nama_pemohon ?? '-';
         $pasienNik = $pasien?->nik_pasien ?? $pemohon?->nik_pemohon ?? '-';
+        $pasienTtl = ($pasien?->tempat_lahir ?? 'Cirebon').', '.($pasien?->tanggal_lahir ? $pasien->tanggal_lahir->translatedFormat('d F Y') : '15 Februari 1990');
+        $pasienJk = $pasien?->jenis_kelamin_label ?? ($pasien?->jenis_kelamin === 'L' || $pasien?->jenis_kelamin === 'laki_laki' ? 'Laki-laki' : 'Perempuan');
+        $pasienPekerjaan = $pasien?->pekerjaan ?? 'Belum/Tidak Bekerja';
 
-        $tglLahir = $pasien?->tanggal_lahir ? $pasien->tanggal_lahir->format('d-m-Y') : '22-01-1980';
-        $tempatLahir = $pasien?->tempat_lahir ?? 'Cirebon';
-        $pasienTtl = "{$tempatLahir}, {$tglLahir}";
+        $rtRw = 'RT '.str_pad((string) ($pasien?->rt ?? '001'), 3, '0', STR_PAD_LEFT).' / RW '.str_pad((string) ($pasien?->rw ?? '001'), 3, '0', STR_PAD_LEFT);
+        $alamatJalan = trim((string) ($pasien?->alamat_pasien ?? 'Blok Pon'));
+        $hasRtRw = preg_match('/\bRT\s*\d+/i', $alamatJalan) === 1;
+        $hasDesa = str_contains(strtolower($alamatJalan), 'desa ');
+        $alamatParts = [$alamatJalan];
+        if (! $hasRtRw) {
+            $alamatParts[] = $rtRw;
+        }
+        if (! $hasDesa) {
+            $alamatParts[] = "Desa {$asalNama} Kec. {$asalKecamatan}";
+        }
+        $pasienAlamat = trim(implode(' ', $alamatParts));
 
-        $jkRaw = strtolower($pasien?->jenis_kelamin ?? '');
-        $pasienJk = ($jkRaw === 'l' || str_contains($jkRaw, 'laki') || str_contains($jkRaw, 'lelaki')) ? 'Lelaki' : 'Perempuan';
-
-        $pasienPekerjaan = $pasien?->pekerjaan ?? 'Wiraswasta';
-
-        // Format alamat rapih tanpa dobel
-        $alamatFormatted = $this->formatAlamatDinsos(
-            $pasien?->alamat_pasien,
-            $pasien?->rt,
-            $pasien?->rw,
-            $asalNama,
-            $asalKecamatan
-        );
-        $pasienAlamat = $alamatFormatted['html'];
-        $pasienAlamatPlain = $alamatFormatted['plain'];
-
-        $kkNama = strtoupper($pemohon?->nama_pemohon ?? $pasienNama);
+        $kkNama = $pemohon?->nama_pemohon ?? $pasienNama;
         $kkNik = $pemohon?->nik_pemohon ?? $pasienNik;
-        $kkPekerjaan = $pemohon?->pekerjaan ?? $pasienPekerjaan;
+        $kkPekerjaan = $pemohon?->pekerjaan ?? 'Buruh Harian Lepas';
 
         $pejabatJabatan = 'KEPALA DINAS SOSIAL';
         $pejabatNama = 'Drs. HAFIDZ ISWAHYUDI, M.Si.';
-        $pejabatPangkat = 'Pembina Utama Muda';
         $pejabatNip = '19711017 199101 1 003';
 
-        if (! $qrCodeSvg) {
-            $qrUrl = route('rekomendasi.verifikasi-publik', urlencode($surat->nomor_surat));
-            $qrCodeSvg = QrCodeService::svg($qrUrl, 82, '#000000');
-        }
-
-        return [
-            // Exact placeholders dari template surat rekomendasi LINJAMSOS
+        $rawMap = [
+            // Exact placeholders dari templates/jamkesda.docx
             '{{TANGGAL_SURAT}}' => $tanggalSuratFormatted,
             '{{NOMOR}}' => $surat->nomor_surat,
-            '{{LAMPIRAN}}' => '1 (satu) berkas',
+            '{{LAMPIRAN}}' => '-',
             '{{TUJUAN}}' => $tujuan,
-            '{{HAL}}' => 'Permohonan Pembiayaan Rumah Sakit',
+            '{{HAL}}' => 'Permohonan Bantuan Keringanan Biaya Pelayanan Kesehatan (JAMKESDA)',
             '{{ASAL_JENIS}}' => $asalJenis,
             '{{ASAL_NAMA}}' => $asalNama,
             '{{ASAL_KECAMATAN}}' => $asalKecamatan,
@@ -400,20 +364,16 @@ class SuratRekomendasiController extends Controller
             '{{PASIEN_JK}}' => $pasienJk,
             '{{PASIEN_PEKERJAAN}}' => $pasienPekerjaan,
             '{{PASIEN_ALAMAT}}' => $pasienAlamat,
-            '{{PASIEN_ALAMAT_PLAIN}}' => $pasienAlamatPlain,
             '{{KK_NAMA}}' => $kkNama,
             '{{KK_NIK}}' => $kkNik,
             '{{KK_PEKERJAAN}}' => $kkPekerjaan,
             '{{RUMAH_SAKIT}}' => $namaRs,
-            '{{STATUS_DESIL}}' => $statusDesilText,
             '{{DESIL}}' => $desil,
             '{{PEJABAT_JABATAN}}' => $pejabatJabatan,
             '{{PEJABAT_NAMA}}' => $pejabatNama,
-            '{{PEJABAT_PANGKAT}}' => $pejabatPangkat,
             '{{PEJABAT_NIP}}' => $pejabatNip,
-            '{{QR_CODE_SVG}}' => $qrCodeSvg,
 
-            // Support tag lowercase legacy
+            // Support tag legacy bila ada
             '{{nomor_surat}}' => $surat->nomor_surat,
             '{{tanggal_surat}}' => $tanggalSuratFormatted,
             '{{nama_rumah_sakit}}' => $namaRs,
@@ -423,53 +383,14 @@ class SuratRekomendasiController extends Controller
             '{{tanggal_surat_desa}}' => $asalTanggal,
             '{{nama_pasien}}' => $pasienNama,
             '{{nik_pasien}}' => $pasienNik,
-            '{{tempat_lahir}}' => $tempatLahir,
-            '{{tanggal_lahir}}' => $tglLahir,
+            '{{tempat_lahir}}' => $pasien?->tempat_lahir ?? 'Cirebon',
+            '{{tanggal_lahir}}' => $pasien?->tanggal_lahir?->translatedFormat('d F Y') ?? '-',
             '{{jenis_kelamin}}' => $pasienJk,
             '{{alamat_pasien}}' => $pasienAlamat,
             '{{rt_pasien}}' => $pasien?->rt ?? '001',
             '{{rw_pasien}}' => $pasien?->rw ?? '001',
         ];
-    }
 
-    /**
-     * Membangun alamat yang rapi tanpa duplikasi RT/RW/Desa/Kecamatan/Kabupaten
-     */
-    private function formatAlamatDinsos(?string $rawAlamat, ?string $rt, ?string $rw, ?string $namaDesa, ?string $kecamatan): array
-    {
-        $raw = trim($rawAlamat ?? '');
-        $rtFormatted = str_pad(trim($rt ?? '1'), 3, '0', STR_PAD_LEFT);
-        $rwFormatted = str_pad(trim($rw ?? '1'), 3, '0', STR_PAD_LEFT);
-        $desa = trim($namaDesa ?? 'Guwa Kidul');
-        $kec = trim($kecamatan ?? 'Kaliwedi');
-
-        // Jika alamat yang diinput sudah lengkap memuat kata 'Kecamatan'
-        if (preg_match('/\bkecamatan\b/i', $raw)) {
-            $parts = preg_split('/\s*,?\s*\bkecamatan\b\s*:?\s*/i', $raw);
-            $line1 = rtrim(trim($parts[0]), ',');
-            $line2 = "Kecamatan {$kec} Kabupaten Cirebon.";
-
-            return [
-                'html' => "{$line1}<br>{$line2}",
-                'plain' => "{$line1} {$line2}",
-            ];
-        }
-
-        // Bersihkan penyebutan RT/RW/Desa dari raw alamat agar tidak ganda
-        $cleanJalan = preg_replace('/\b(rt|rw)\s*[\/:\.]?\s*\d+\b/i', '', $raw);
-        $cleanJalan = preg_replace('/\b(desa|kelurahan)\s+[a-z0-9\s]+/i', '', $cleanJalan);
-        $cleanJalan = preg_replace('/[\/,\.\s]+$/', '', trim($cleanJalan));
-
-        if (empty($cleanJalan)) {
-            $cleanJalan = 'Dusun / Blok Desa';
-        }
-
-        $line1 = "{$cleanJalan} RT {$rtFormatted} RW {$rwFormatted} Desa {$desa}";
-        $line2 = "Kecamatan {$kec} Kabupaten Cirebon.";
-
-        return [
-            'html' => "{$line1}<br>{$line2}",
-            'plain' => "{$line1} {$line2}",
-        ];
+        return array_map(fn (string $value): string => $this->escapeReplacement((string) $value, $escapeMode), $rawMap);
     }
 }
