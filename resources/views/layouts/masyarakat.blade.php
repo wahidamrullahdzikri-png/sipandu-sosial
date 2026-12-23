@@ -607,6 +607,7 @@
         /* ── FORM STYLING ── */
         .neo-form-group {
             margin-bottom: 18px;
+            min-width: 0;
         }
 
         .neo-label {
@@ -624,6 +625,8 @@
 
         .neo-input, .neo-select, .neo-textarea {
             width: 100%;
+            max-width: 100%;
+            min-width: 0;
             padding: 11px 14px;
             font-family: inherit;
             font-size: 0.9rem;
@@ -634,6 +637,20 @@
             border-radius: 4px;
             box-shadow: var(--shadow-hard-sm);
             transition: all 0.15s ease;
+        }
+
+        input.neo-input:not([type="file"]),
+        select.neo-select {
+            height: 44px;
+            line-height: 1.3;
+        }
+
+        input[type="date"].neo-input {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            height: 44px;
         }
 
         .neo-input:focus, .neo-select:focus, .neo-textarea:focus {

@@ -96,11 +96,13 @@
             <div class="form-grid-2">
                 <div class="neo-form-group">
                     <label class="neo-label">Nama Lengkap <span class="req">*</span></label>
-                    <input type="text" name="name" value="{{ old('name', $user->name) }}" required class="neo-input">
+                    <input type="text" id="profil_name" name="name" value="{{ old('name', $user->name) }}" required class="neo-input" placeholder="Nama lengkap sesuai KTP">
+                    <div class="neo-hint">Hanya huruf dan spasi (tidak boleh mengandung angka).</div>
                 </div>
                 <div class="neo-form-group">
                     <label class="neo-label">Nomor Telepon / WhatsApp <span class="req">*</span></label>
-                    <input type="text" name="nomor_telepon" value="{{ old('nomor_telepon', $user->nomor_telepon) }}" required class="neo-input">
+                    <input type="tel" id="profil_telepon" name="nomor_telepon" value="{{ old('nomor_telepon', $user->nomor_telepon) }}" inputmode="numeric" pattern="[0-9]*" maxlength="15" required class="neo-input" placeholder="Contoh: 081234567890">
+                    <div class="neo-hint">Hanya angka (10-15 digit).</div>
                 </div>
             </div>
 
@@ -117,19 +119,19 @@
             <div class="form-grid-4">
                 <div class="neo-form-group">
                     <label class="neo-label">RT</label>
-                    <input type="text" name="rt" value="{{ old('rt', $profil->rt ?? '') }}" maxlength="5" placeholder="001" class="neo-input">
+                    <input type="text" id="profil_rt" name="rt" value="{{ old('rt', $profil->rt ?? '') }}" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="001" class="neo-input">
                 </div>
                 <div class="neo-form-group">
                     <label class="neo-label">RW</label>
-                    <input type="text" name="rw" value="{{ old('rw', $profil->rw ?? '') }}" maxlength="5" placeholder="002" class="neo-input">
+                    <input type="text" id="profil_rw" name="rw" value="{{ old('rw', $profil->rw ?? '') }}" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="002" class="neo-input">
                 </div>
                 <div class="neo-form-group">
                     <label class="neo-label">Desa / Kelurahan</label>
-                    <input type="text" name="kelurahan" value="{{ old('kelurahan', $profil->kelurahan ?? '') }}" placeholder="Nama Desa" class="neo-input">
+                    <input type="text" id="profil_kelurahan" name="kelurahan" value="{{ old('kelurahan', $profil->kelurahan ?? '') }}" placeholder="Nama Desa" class="neo-input">
                 </div>
                 <div class="neo-form-group">
                     <label class="neo-label">Kecamatan</label>
-                    <input type="text" name="kecamatan" value="{{ old('kecamatan', $profil->kecamatan ?? '') }}" placeholder="Nama Kecamatan" class="neo-input">
+                    <input type="text" id="profil_kecamatan" name="kecamatan" value="{{ old('kecamatan', $profil->kecamatan ?? '') }}" placeholder="Nama Kecamatan" class="neo-input">
                 </div>
             </div>
 
@@ -164,4 +166,62 @@
     </div>
 
 </div>
+@endsection
+
+@section('scripts')
+<script>
+    function attachNumericOnly(el) {
+        if (!el) return;
+        el.addEventListener('keydown', function(e) {
+            const allowed = ['Backspace', 'Tab', 'Enter', 'ArrowLeft', 'ArrowRight', 'Delete', 'Home', 'End'];
+            if (allowed.includes(e.key) || e.ctrlKey || e.metaKey) return;
+            if (e.key < '0' || e.key > '9') e.preventDefault();
+        });
+        el.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+    }
+
+    function attachNoDigits(el) {
+        if (!el) return;
+        el.addEventListener('keydown', function(e) {
+            if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key >= '0' && e.key <= '9') {
+                e.preventDefault();
+            }
+        });
+        el.addEventListener('input', function() {
+            this.value = this.value.replace(/[0-9]/g, '');
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        attachNoDigits(document.getElementById('profil_name'));
+        attachNoDigits(document.getElementById('profil_kelurahan'));
+        attachNoDigits(document.getElementById('profil_kecamatan'));
+
+        attachNumericOnly(document.getElementById('profil_telepon'));
+        attachNumericOnly(document.getElementById('profil_rt'));
+        attachNumericOnly(document.getElementById('profil_rw'));
+
+        const form = document.querySelector('form[action*="profil"]');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const nameVal = document.getElementById('profil_name').value.trim();
+                const telVal = document.getElementById('profil_telepon').value.trim();
+
+                if (!nameVal || /[0-9]/.test(nameVal)) {
+                    e.preventDefault();
+                    alert('Nama lengkap wajib diisi dan tidak boleh mengandung angka.');
+                    document.getElementById('profil_name').focus();
+                    return;
+                }
+                if (!/^[0-9]{10,15}$/.test(telVal)) {
+                    e.preventDefault();
+                    alert('Nomor telepon / WhatsApp wajib berupa 10 hingga 15 digit angka.');
+                    document.getElementById('profil_telepon').focus();
+                }
+            });
+        }
+    });
+</script>
 @endsection

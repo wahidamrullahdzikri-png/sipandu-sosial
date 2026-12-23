@@ -102,12 +102,12 @@
             <div class="form-grid-2">
                 <div class="neo-form-group">
                     <label class="neo-label">NIK Pemohon <span class="req">*</span></label>
-                    <input type="text" name="nik_pemohon" class="neo-input" maxlength="16" required
+                    <input type="text" id="edit_nik_pemohon" name="nik_pemohon" class="neo-input" maxlength="16" inputmode="numeric" pattern="[0-9]{16}" required
                            value="{{ old('nik_pemohon', $pengajuan->dataPemohon->nik_pemohon) }}">
                 </div>
                 <div class="neo-form-group">
                     <label class="neo-label">Nama Pemohon <span class="req">*</span></label>
-                    <input type="text" name="nama_pemohon" class="neo-input" required
+                    <input type="text" id="edit_nama_pemohon" name="nama_pemohon" class="neo-input" required
                            value="{{ old('nama_pemohon', $pengajuan->dataPemohon->nama_pemohon) }}">
                 </div>
             </div>
@@ -123,7 +123,7 @@
                 </div>
                 <div class="neo-form-group">
                     <label class="neo-label">No. Telepon / WhatsApp <span class="req">*</span></label>
-                    <input type="text" name="nomor_telepon" class="neo-input" required
+                    <input type="tel" id="edit_nomor_telepon" name="nomor_telepon" class="neo-input" inputmode="numeric" pattern="[0-9]*" maxlength="15" required
                            value="{{ old('nomor_telepon', $pengajuan->dataPemohon->nomor_telepon) }}">
                 </div>
             </div>
@@ -158,12 +158,12 @@
             <div class="form-grid-2">
                 <div class="neo-form-group">
                     <label class="neo-label">RT</label>
-                    <input type="text" name="rt_pemohon" class="neo-input" maxlength="5"
+                    <input type="text" id="edit_rt_pemohon" name="rt_pemohon" class="neo-input" inputmode="numeric" pattern="[0-9]*" maxlength="5"
                            value="{{ old('rt_pemohon', $pengajuan->dataPemohon->rt) }}">
                 </div>
                 <div class="neo-form-group">
                     <label class="neo-label">RW</label>
-                    <input type="text" name="rw_pemohon" class="neo-input" maxlength="5"
+                    <input type="text" id="edit_rw_pemohon" name="rw_pemohon" class="neo-input" inputmode="numeric" pattern="[0-9]*" maxlength="5"
                            value="{{ old('rw_pemohon', $pengajuan->dataPemohon->rw) }}">
                 </div>
             </div>
@@ -181,12 +181,12 @@
             <div class="form-grid-2">
                 <div class="neo-form-group">
                     <label class="neo-label">NIK Pasien <span class="req">*</span></label>
-                    <input type="text" name="nik_pasien" class="neo-input" maxlength="16" required
+                    <input type="text" id="edit_nik_pasien" name="nik_pasien" class="neo-input" maxlength="16" inputmode="numeric" pattern="[0-9]{16}" required
                            value="{{ old('nik_pasien', $pengajuan->dataPasien->nik_pasien) }}">
                 </div>
                 <div class="neo-form-group">
                     <label class="neo-label">Nama Pasien <span class="req">*</span></label>
-                    <input type="text" name="nama_pasien" class="neo-input" required
+                    <input type="text" id="edit_nama_pasien" name="nama_pasien" class="neo-input" required
                            value="{{ old('nama_pasien', $pengajuan->dataPasien->nama_pasien) }}">
                 </div>
             </div>
@@ -201,7 +201,7 @@
                 </div>
                 <div class="neo-form-group">
                     <label class="neo-label">Tempat Lahir <span class="req">*</span></label>
-                    <input type="text" name="tempat_lahir" class="neo-input" required
+                    <input type="text" id="edit_tempat_lahir" name="tempat_lahir" class="neo-input" required
                            value="{{ old('tempat_lahir', $pengajuan->dataPasien->tempat_lahir) }}">
                 </div>
                 <div class="neo-form-group">
@@ -375,6 +375,30 @@
         });
     }
 
+    function attachNumericOnly(el) {
+        if (!el) return;
+        el.addEventListener('keydown', function(e) {
+            const allowed = ['Backspace', 'Tab', 'Enter', 'ArrowLeft', 'ArrowRight', 'Delete', 'Home', 'End'];
+            if (allowed.includes(e.key) || e.ctrlKey || e.metaKey) return;
+            if (e.key < '0' || e.key > '9') e.preventDefault();
+        });
+        el.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+    }
+
+    function attachNoDigits(el) {
+        if (!el) return;
+        el.addEventListener('keydown', function(e) {
+            if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key >= '0' && e.key <= '9') {
+                e.preventDefault();
+            }
+        });
+        el.addEventListener('input', function() {
+            this.value = this.value.replace(/[0-9]/g, '');
+        });
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
         const preselectedDesaId = "{{ old('desa_kelurahan_id', $pengajuan->desa_kelurahan_id) }}";
         if (preselectedDesaId) {
@@ -385,6 +409,16 @@
                 filterDesaByKecamatan(found.kecamatan, found.id);
             }
         }
+
+        attachNumericOnly(document.getElementById('edit_nik_pemohon'));
+        attachNumericOnly(document.getElementById('edit_nik_pasien'));
+        attachNumericOnly(document.getElementById('edit_nomor_telepon'));
+        attachNumericOnly(document.getElementById('edit_rt_pemohon'));
+        attachNumericOnly(document.getElementById('edit_rw_pemohon'));
+
+        attachNoDigits(document.getElementById('edit_nama_pemohon'));
+        attachNoDigits(document.getElementById('edit_nama_pasien'));
+        attachNoDigits(document.getElementById('edit_tempat_lahir'));
     });
 </script>
 @endsection

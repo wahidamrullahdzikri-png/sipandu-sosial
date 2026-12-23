@@ -181,6 +181,11 @@
         gap: 16px;
     }
 
+    .form-grid-2 > *,
+    .form-grid-3 > * {
+        min-width: 0;
+    }
+
     @media (min-width: 640px) {
         .form-grid-3 {
             grid-template-columns: 1fr 1fr 1fr;
@@ -379,9 +384,9 @@
                 <div class="form-grid-2">
                     <div class="neo-form-group">
                         <label class="neo-label">NIK Pemohon <span class="req">*</span></label>
-                        <input type="text" name="nik_pemohon" id="nik_pemohon" class="neo-input" maxlength="16" required
+                        <input type="text" name="nik_pemohon" id="nik_pemohon" class="neo-input" maxlength="16" inputmode="numeric" pattern="[0-9]{16}" required
                                value="{{ old('nik_pemohon', $profil->nik ?? $user->nik) }}" placeholder="16 digit NIK sesuai KTP">
-                        <div class="neo-hint">NIK pemohon sesuai KTP elektronik</div>
+                        <div class="neo-hint">NIK pemohon sesuai KTP elektronik (16 digit angka)</div>
                         @error('nik_pemohon') <div class="neo-error">{{ $message }}</div> @enderror
                     </div>
 
@@ -389,6 +394,7 @@
                         <label class="neo-label">Nama Lengkap Pemohon <span class="req">*</span></label>
                         <input type="text" name="nama_pemohon" id="nama_pemohon" class="neo-input" required
                                value="{{ old('nama_pemohon', $profil->nama_lengkap ?? $user->name) }}" placeholder="Nama lengkap sesuai KTP">
+                        <div class="neo-hint">Hanya huruf dan spasi (tanpa angka)</div>
                         @error('nama_pemohon') <div class="neo-error">{{ $message }}</div> @enderror
                     </div>
                 </div>
@@ -408,9 +414,9 @@
 
                     <div class="neo-form-group">
                         <label class="neo-label">Nomor WhatsApp / Telepon Aktif <span class="req">*</span></label>
-                        <input type="text" name="nomor_telepon" id="nomor_telepon" class="neo-input" required
-                               value="{{ old('nomor_telepon', $profil->nomor_telepon ?? $user->nomor_telepon) }}" placeholder="Contoh: 08123456789">
-                        <div class="neo-hint">Untuk menerima notifikasi status verifikasi</div>
+                        <input type="tel" name="nomor_telepon" id="nomor_telepon" class="neo-input" inputmode="numeric" pattern="[0-9]*" maxlength="15" required
+                               value="{{ old('nomor_telepon', $profil->nomor_telepon ?? $user->nomor_telepon) }}" placeholder="Contoh: 081234567890">
+                        <div class="neo-hint">Hanya angka (10-15 digit) untuk notifikasi status verifikasi</div>
                     </div>
                 </div>
 
@@ -445,12 +451,12 @@
                 <div class="form-grid-2">
                     <div class="neo-form-group">
                         <label class="neo-label">RT</label>
-                        <input type="text" name="rt_pemohon" id="rt_pemohon" class="neo-input" maxlength="5"
+                        <input type="text" name="rt_pemohon" id="rt_pemohon" class="neo-input" inputmode="numeric" pattern="[0-9]*" maxlength="5"
                                value="{{ old('rt_pemohon', $profil->rt ?? '') }}" placeholder="Contoh: 002">
                     </div>
                     <div class="neo-form-group">
                         <label class="neo-label">RW</label>
-                        <input type="text" name="rw_pemohon" id="rw_pemohon" class="neo-input" maxlength="5"
+                        <input type="text" name="rw_pemohon" id="rw_pemohon" class="neo-input" inputmode="numeric" pattern="[0-9]*" maxlength="5"
                                value="{{ old('rw_pemohon', $profil->rw ?? '') }}" placeholder="Contoh: 005">
                     </div>
                 </div>
@@ -485,7 +491,7 @@
                 <div class="form-grid-2">
                     <div class="neo-form-group">
                         <label class="neo-label">NIK Pasien <span class="req">*</span></label>
-                        <input type="text" name="nik_pasien" id="nik_pasien" class="neo-input" maxlength="16" required
+                        <input type="text" name="nik_pasien" id="nik_pasien" class="neo-input" maxlength="16" inputmode="numeric" pattern="[0-9]{16}" required
                                value="{{ old('nik_pasien') }}" placeholder="16 digit NIK Pasien">
                     </div>
                     <div class="neo-form-group">
@@ -524,17 +530,17 @@
                 <div class="form-grid-3">
                     <div class="neo-form-group">
                         <label class="neo-label">RT Pasien</label>
-                        <input type="text" name="rt_pasien" id="rt_pasien" class="neo-input" maxlength="5"
+                        <input type="text" name="rt_pasien" id="rt_pasien" class="neo-input" inputmode="numeric" pattern="[0-9]*" maxlength="5"
                                value="{{ old('rt_pasien') }}" placeholder="Contoh: 001">
                     </div>
                     <div class="neo-form-group">
                         <label class="neo-label">RW Pasien</label>
-                        <input type="text" name="rw_pasien" id="rw_pasien" class="neo-input" maxlength="5"
+                        <input type="text" name="rw_pasien" id="rw_pasien" class="neo-input" inputmode="numeric" pattern="[0-9]*" maxlength="5"
                                value="{{ old('rw_pasien') }}" placeholder="Contoh: 002">
                     </div>
                     <div class="neo-form-group">
                         <label class="neo-label">No. Telepon Pasien (opsional)</label>
-                        <input type="text" name="nomor_telepon_pasien" id="nomor_telepon_pasien" class="neo-input"
+                        <input type="tel" name="nomor_telepon_pasien" id="nomor_telepon_pasien" class="neo-input" inputmode="numeric" pattern="[0-9]*" maxlength="15"
                                value="{{ old('nomor_telepon_pasien') }}" placeholder="08xxxxxxxxxx">
                     </div>
                 </div>
@@ -875,6 +881,14 @@
         if (step < currentStep) {
             goToStep(step);
         } else if (step > currentStep) {
+            for (let s = currentStep; s < step; s++) {
+                if (!validateStep(s)) {
+                    if (s !== currentStep) {
+                        goToStep(s);
+                    }
+                    return;
+                }
+            }
             goToStep(step);
         }
     }
@@ -888,18 +902,18 @@
             const desa = document.getElementById('desa_kelurahan_id').value;
             const alamat = document.getElementById('alamat_pemohon').value.trim();
 
-            if (!nik || nik.length !== 16 || isNaN(nik)) {
-                alert('NIK Pemohon wajib 16 digit angka.');
+            if (!/^[0-9]{16}$/.test(nik)) {
+                alert('NIK Pemohon wajib terdiri dari tepat 16 digit angka.');
                 document.getElementById('nik_pemohon').focus();
                 return false;
             }
-            if (!nama) {
-                alert('Nama lengkap pemohon wajib diisi.');
+            if (!nama || /[0-9]/.test(nama)) {
+                alert('Nama lengkap pemohon wajib diisi dan tidak boleh mengandung angka.');
                 document.getElementById('nama_pemohon').focus();
                 return false;
             }
-            if (!nohp) {
-                alert('Nomor telepon / WhatsApp aktif wajib diisi.');
+            if (!/^[0-9]{10,15}$/.test(nohp)) {
+                alert('Nomor telepon / WhatsApp aktif wajib berupa 10 hingga 15 digit angka.');
                 document.getElementById('nomor_telepon').focus();
                 return false;
             }
@@ -921,17 +935,41 @@
         } else if (step === 2) {
             const nikPasien = document.getElementById('nik_pasien').value.trim();
             const namaPasien = document.getElementById('nama_pasien').value.trim();
+            const tempatLahir = document.getElementById('tempat_lahir').value.trim();
+            const tglLahir = document.getElementById('tanggal_lahir').value;
+            const alamatPasien = document.getElementById('alamat_pasien').value.trim();
+            const nohpPasien = document.getElementById('nomor_telepon_pasien').value.trim();
             const rs = document.getElementById('nama_rumah_sakit').value.trim();
             const tglRawat = document.getElementById('tanggal_rawat_inap').value;
 
-            if (!nikPasien || nikPasien.length !== 16 || isNaN(nikPasien)) {
-                alert('NIK Pasien wajib 16 digit angka.');
+            if (!/^[0-9]{16}$/.test(nikPasien)) {
+                alert('NIK Pasien wajib terdiri dari tepat 16 digit angka.');
                 document.getElementById('nik_pasien').focus();
                 return false;
             }
-            if (!namaPasien) {
-                alert('Nama lengkap pasien wajib diisi.');
+            if (!namaPasien || /[0-9]/.test(namaPasien)) {
+                alert('Nama lengkap pasien wajib diisi dan tidak boleh mengandung angka.');
                 document.getElementById('nama_pasien').focus();
+                return false;
+            }
+            if (!tempatLahir || /[0-9]/.test(tempatLahir)) {
+                alert('Tempat lahir pasien wajib diisi dan tidak boleh mengandung angka.');
+                document.getElementById('tempat_lahir').focus();
+                return false;
+            }
+            if (!tglLahir) {
+                alert('Tanggal lahir pasien wajib diisi.');
+                document.getElementById('tanggal_lahir').focus();
+                return false;
+            }
+            if (!alamatPasien) {
+                alert('Alamat lengkap pasien wajib diisi.');
+                document.getElementById('alamat_pasien').focus();
+                return false;
+            }
+            if (nohpPasien && !/^[0-9]{10,15}$/.test(nohpPasien)) {
+                alert('Nomor telepon pasien harus berupa 10 hingga 15 digit angka.');
+                document.getElementById('nomor_telepon_pasien').focus();
                 return false;
             }
             if (!rs) {
@@ -942,6 +980,45 @@
             if (!tglRawat) {
                 alert('Tanggal mulai rawat inap wajib diisi.');
                 document.getElementById('tanggal_rawat_inap').focus();
+                return false;
+            }
+        } else if (step === 4) {
+            const dtsen = document.getElementById('status_dtsen').value;
+            const needSptm = ['desil_6', 'desil_7', 'desil_8', 'desil_9', 'desil_10', 'belum_tahu'].includes(dtsen);
+            const requiredDocs = [
+                { key: 'ktp_pasien', label: 'KTP Pasien / Pemohon' },
+                { key: 'kartu_keluarga', label: 'Kartu Keluarga (KK)' },
+                { key: 'surat_rawat_inap', label: 'Surat Keterangan Rawat Inap' },
+                { key: 'foto_kondisi_pasien', label: 'Foto Kondisi Pasien' },
+                { key: 'foto_rumah_pasien', label: 'Foto Rumah Pasien' },
+                { key: 'bukti_dtsen', label: 'Bukti Cek DTSEN / DTKS' },
+                { key: 'bukti_bukan_bpjs', label: 'Bukti Tidak Memiliki BPJS Aktif' },
+            ];
+            if (needSptm) {
+                requiredDocs.push({ key: 'sptm_pribadi', label: 'Surat Pernyataan Tidak Mampu (SPTM) Pribadi' });
+            }
+
+            const missing = [];
+            let firstMissingEl = null;
+
+            requiredDocs.forEach(doc => {
+                const input = document.getElementById('file_' + doc.key);
+                const card = document.getElementById('card_' + doc.key);
+                if (!input || !input.files || input.files.length === 0) {
+                    missing.push(doc.label);
+                    if (card) card.style.borderColor = 'var(--gov-red)';
+                    if (!firstMissingEl && input) firstMissingEl = input;
+                } else if (card) {
+                    card.style.borderColor = '';
+                }
+            });
+
+            if (missing.length > 0) {
+                alert('Silakan unggah semua dokumen wajib terlebih dahulu sebelum melanjutkan ke Langkah 5.\n\nDokumen yang belum dipilih:\n- ' + missing.join('\n- '));
+                if (firstMissingEl) {
+                    firstMissingEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstMissingEl.focus();
+                }
                 return false;
             }
         }
@@ -984,14 +1061,17 @@
 
     function handleFileSelected(key, input) {
         const preview = document.getElementById('preview_' + key);
+        const card = document.getElementById('card_' + key);
         if (input.files && input.files[0]) {
             const file = input.files[0];
             const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
             preview.className = 'upload-file-status selected';
             preview.innerHTML = `✓ ${file.name} (${sizeMb} MB)`;
+            if (card) card.style.borderColor = 'var(--gov-green)';
         } else {
             preview.className = 'upload-file-status';
             preview.innerHTML = 'Belum dipilih';
+            if (card) card.style.borderColor = '';
         }
     }
 
@@ -1013,8 +1093,45 @@
         document.getElementById('rev_dtsen').textContent = desilSelect.options[desilSelect.selectedIndex]?.text || '-';
     }
 
+    function attachNumericOnly(el) {
+        if (!el) return;
+        el.addEventListener('keydown', function(e) {
+            const allowed = ['Backspace', 'Tab', 'Enter', 'ArrowLeft', 'ArrowRight', 'Delete', 'Home', 'End'];
+            if (allowed.includes(e.key) || e.ctrlKey || e.metaKey) return;
+            if (e.key < '0' || e.key > '9') e.preventDefault();
+        });
+        el.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+    }
+
+    function attachNoDigits(el) {
+        if (!el) return;
+        el.addEventListener('keydown', function(e) {
+            if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key >= '0' && e.key <= '9') {
+                e.preventDefault();
+            }
+        });
+        el.addEventListener('input', function() {
+            this.value = this.value.replace(/[0-9]/g, '');
+        });
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
         handleDesilChange(document.getElementById('status_dtsen').value);
+
+        attachNumericOnly(document.getElementById('nik_pemohon'));
+        attachNumericOnly(document.getElementById('nik_pasien'));
+        attachNumericOnly(document.getElementById('nomor_telepon'));
+        attachNumericOnly(document.getElementById('nomor_telepon_pasien'));
+        attachNumericOnly(document.getElementById('rt_pemohon'));
+        attachNumericOnly(document.getElementById('rw_pemohon'));
+        attachNumericOnly(document.getElementById('rt_pasien'));
+        attachNumericOnly(document.getElementById('rw_pasien'));
+
+        attachNoDigits(document.getElementById('nama_pemohon'));
+        attachNoDigits(document.getElementById('nama_pasien'));
+        attachNoDigits(document.getElementById('tempat_lahir'));
 
         // Auto restore Kecamatan & Desa dari data tersimpan / old input
         const preselectedDesaId = "{{ old('desa_kelurahan_id', $profil->desa_kelurahan_id ?? '') }}";
