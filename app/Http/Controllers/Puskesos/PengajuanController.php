@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Puskesos;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Puskesos\Concerns\ResolvesPuskesosContext;
 use App\Models\AktivitasLog;
 use App\Models\DataPasien;
 use App\Models\DataPemohon;
@@ -15,22 +16,25 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class PengajuanController extends Controller
 {
+    use ResolvesPuskesosContext;
+
     /**
      * Daftar seluruh pengajuan warga pada desa tugas
      */
     public function index(Request $request)
     {
-        $user = Auth::user();
-        $adminPuskesos = $user->adminPuskesos;
+        $adminPuskesos = $this->resolveAdminPuskesos();
         $desaId = $adminPuskesos->desa_kelurahan_id;
         $desa = $adminPuskesos->desaKelurahan;
 
-        $query = Pengajuan::with(['dataPasien', 'dataPemohon', 'infoSosial', 'dokumenPengajuans', 'suratRekomendasi'])
-            ->where('desa_kelurahan_id', $desaId);
+        $query = Pengajuan::with(['dataPasien', 'dataPemohon', 'infoSosial', 'dokumenPengajuans'])
+            ->where('desa_kelurahan_id', $desaId)
+            ->where('status', '!=', 'draft');
 
         // Filter Tab Status
         $activeTab = $request->query('status', 'semua');
@@ -66,9 +70,9 @@ class PengajuanController extends Controller
             });
         }
 
-        // Hitung badge counter per status tab
+        // Hitung badge counter per status tab (kecualikan draft warga)
         $counts = [
-            'semua' => Pengajuan::where('desa_kelurahan_id', $desaId)->count(),
+            'semua' => Pengajuan::where('desa_kelurahan_id', $desaId)->where('status', '!=', 'draft')->count(),
             'menunggu_verifikasi_desa' => Pengajuan::where('desa_kelurahan_id', $desaId)->where('status', 'menunggu_verifikasi_desa')->count(),
             'proses_surat_desa' => Pengajuan::where('desa_kelurahan_id', $desaId)->where('status', 'proses_surat_desa')->count(),
             'perbaikan_desa' => Pengajuan::where('desa_kelurahan_id', $desaId)->where('status', 'perbaikan_desa')->count(),
@@ -89,8 +93,7 @@ class PengajuanController extends Controller
      */
     public function show($id)
     {
-        $user = Auth::user();
-        $adminPuskesos = $user->adminPuskesos;
+        $adminPuskesos = $this->resolveAdminPuskesos();
         $desaId = $adminPuskesos->desa_kelurahan_id;
 
         $pengajuan = Pengajuan::with([
@@ -116,8 +119,7 @@ class PengajuanController extends Controller
      */
     public function createBantuan()
     {
-        $user = Auth::user();
-        $adminPuskesos = $user->adminPuskesos;
+        $adminPuskesos = $this->resolveAdminPuskesos();
         $desa = $adminPuskesos->desaKelurahan;
         $jenisDokumen = DokumenPengajuan::getJenisDokumenMasyarakat();
 
@@ -130,15 +132,19 @@ class PengajuanController extends Controller
     public function storeBantuan(Request $request)
     {
         $user = Auth::user();
-        $adminPuskesos = $user->adminPuskesos;
+        $adminPuskesos = $this->resolveAdminPuskesos();
         $desaId = $adminPuskesos->desa_kelurahan_id;
         $desa = $adminPuskesos->desaKelurahan;
+
+        $isHighDesil = in_array($request->status_dtsen, [
+            'desil_6', 'desil_7', 'desil_8', 'desil_9', 'desil_10', 'belum_tahu',
+        ], true);
 
         $request->validate([
             // Pemohon
             'nik_pemohon' => ['required', 'digits:16'],
             'nama_pemohon' => ['required', 'string', 'max:150'],
-            'hubungan_pasien' => ['required', 'string'],
+            'hubungan_pasien' => ['required', 'in:diri_sendiri,orang_tua,anak,pasangan,saudara,keluarga_lainnya'],
             'nomor_telepon' => ['required', 'string', 'max:20'],
             'alamat_pemohon' => ['required', 'string', 'max:500'],
             'rt_pemohon' => ['nullable', 'string', 'max:5'],
@@ -158,8 +164,8 @@ class PengajuanController extends Controller
             'ruang_kelas' => ['nullable', 'string', 'max:100'],
 
             // Status Sosial
-            'status_dtsen' => ['required', 'string'],
-            'keterangan_ekonomi' => ['nullable', 'string'],
+            'status_dtsen' => ['required', 'in:desil_1,desil_2,desil_3,desil_4,desil_5,desil_6,desil_7,desil_8,desil_9,desil_10,belum_tahu'],
+            'keterangan_ekonomi' => [$isHighDesil ? 'required' : 'nullable', 'string', 'max:2000'],
 
             // Dokumen Wajib
             'dokumen.ktp_pasien' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'],
@@ -169,7 +175,13 @@ class PengajuanController extends Controller
             'dokumen.foto_rumah_pasien' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'],
             'dokumen.bukti_dtsen' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'],
             'dokumen.bukti_bukan_bpjs' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'],
+            'dokumen.sptm_pribadi' => [$isHighDesil ? 'required' : 'nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'],
+        ], [
+            'keterangan_ekonomi.required' => 'Keterangan kondisi ekonomi wajib diisi untuk pendaftar Desil 6–10 atau belum mengetahui DTSEN.',
+            'dokumen.sptm_pribadi.required' => 'Dokumen SPTM Pribadi wajib diunggah untuk pendaftar Desil 6–10 atau belum mengetahui DTSEN.',
         ]);
+
+        $uploadedPaths = [];
 
         DB::beginTransaction();
 
@@ -186,7 +198,7 @@ class PengajuanController extends Controller
                     'username' => $username,
                     'name' => $request->nama_pemohon,
                     'email' => $email,
-                    'password' => Hash::make('warga12345'),
+                    'password' => Hash::make(Str::password(16)),
                     'nomor_telepon' => $request->nomor_telepon,
                     'role' => 'masyarakat',
                     'is_active' => true,
@@ -252,6 +264,7 @@ class PengajuanController extends Controller
                         $extension = $file->getClientOriginalExtension();
                         $savedName = $jenis.'_'.time().'_'.Str::random(8).'.'.$extension;
                         $path = $file->storeAs('dokumen_pengajuan/'.$pengajuan->id, $savedName, 'local');
+                        $uploadedPaths[] = $path;
 
                         DokumenPengajuan::create([
                             'pengajuan_id' => $pengajuan->id,
@@ -289,8 +302,12 @@ class PengajuanController extends Controller
 
             return redirect()->route('puskesos.pengajuan.show', $pengajuan->id)
                 ->with('success', "Pendaftaran bantuan atas nama {$request->nama_pasien} berhasil dibuat dengan nomor {$pengajuan->nomor_pengajuan}. Silakan lakukan verifikasi berkas.");
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             DB::rollBack();
+
+            foreach ($uploadedPaths as $uploadedPath) {
+                Storage::disk('local')->delete($uploadedPath);
+            }
 
             return back()->withInput()->with('error', 'Gagal menyimpan pendaftaran: '.$e->getMessage());
         }

@@ -3,32 +3,62 @@
 namespace App\Http\Controllers\Puskesos;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Puskesos\Concerns\ResolvesPuskesosContext;
 use App\Models\AktivitasLog;
 use App\Models\Pengajuan;
 use App\Models\StatusHistory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class PenerusanController extends Controller
 {
+    use ResolvesPuskesosContext;
+
     /**
      * Teruskan berkas pengajuan lengkap dengan 3 surat desa ke Dinas Sosial
      */
     public function teruskan(Request $request, $id)
     {
         $user = Auth::user();
-        $adminPuskesos = $user->adminPuskesos;
+        $adminPuskesos = $this->resolveAdminPuskesos();
         $desaId = $adminPuskesos->desa_kelurahan_id;
 
         $pengajuan = Pengajuan::with('suratAdministrasis')
             ->where('desa_kelurahan_id', $desaId)
             ->findOrFail($id);
 
-        // Periksa kelengkapan 3 surat desa
-        $suratCount = $pengajuan->suratAdministrasis()->count();
-        if ($suratCount < 3) {
-            return back()->with('error', 'Berkas belum dapat diteruskan ke Dinas Sosial. Seluruh 3 Dokumen Administrasi Desa (Surat Permohonan Kuwu, SKTM, dan SPTJM) wajib dilengkapi terlebih dahulu.');
+        if ($pengajuan->status !== 'proses_surat_desa') {
+            return back()->with('error', 'Berkas hanya dapat diteruskan ke Dinas Sosial apabila berstatus Pembuatan Surat Desa.');
+        }
+
+        // Periksa kelengkapan 3 surat desa yang wajib berstatus final dan memiliki file scan valid
+        $requiredJenis = [
+            'surat_permohonan' => 'Surat Permohonan Rekomendasi',
+            'sktm' => 'SKTM Desa',
+            'sptjm' => 'SPTJM Kuwu/Lurah',
+        ];
+        $suratByJenis = $pengajuan->suratAdministrasis->keyBy('jenis_surat');
+        $belumLengkap = [];
+
+        foreach ($requiredJenis as $jenisKey => $label) {
+            $surat = $suratByJenis->get($jenisKey);
+            $hasValidFile = $surat
+                && $surat->status === 'final'
+                && ! empty($surat->path_final)
+                && Storage::disk('local')->exists($surat->path_final);
+
+            if (! $hasValidFile) {
+                $belumLengkap[] = $label;
+            }
+        }
+
+        if ($belumLengkap !== []) {
+            return back()->with(
+                'error',
+                'Berkas belum dapat diteruskan ke Dinas Sosial. Dokumen berikut wajib berstatus final dan memiliki file scan bertanda tangan yang valid: '.implode(', ', $belumLengkap).'.'
+            );
         }
 
         DB::beginTransaction();

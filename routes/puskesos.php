@@ -24,13 +24,10 @@ Route::middleware(['auth', 'role:puskesos'])->prefix('puskesos')->name('puskesos
     // Surat Administrasi Desa (3 Surat: Permohonan, SKTM, SPTJM)
     Route::get('/pengajuan/{id}/surat', [SuratController::class, 'index'])->name('surat.index');
     Route::post('/pengajuan/{id}/surat/simpan-nomor', [SuratController::class, 'simpanNomor'])->name('surat.simpan-nomor');
-    Route::get('/pengajuan/{id}/surat/preview/{jenis}', [SuratController::class, 'preview'])
-        ->withoutMiddleware(['role:puskesos'])
-        ->middleware(['role:puskesos,dinsos,superadmin'])
-        ->name('surat.preview');
-    Route::post('/pengajuan/{id}/surat/simpan-konten/{jenis}', [SuratController::class, 'simpanKonten'])->name('surat.simpan-konten');
-    Route::post('/pengajuan/{id}/surat/reset-konten/{jenis}', [SuratController::class, 'resetKonten'])->name('surat.reset-konten');
+    Route::get('/pengajuan/{id}/surat/preview/{jenis}', [SuratController::class, 'preview'])->name('surat.preview');
     Route::post('/pengajuan/{id}/surat/upload/{jenis}', [SuratController::class, 'upload'])->name('surat.upload');
+    Route::get('/pengajuan/{id}/surat/scan/{jenis}', [SuratController::class, 'viewScan'])->name('surat.scan');
+    Route::get('/pengajuan/{id}/surat/download/{jenis}', [SuratController::class, 'downloadScan'])->name('surat.download');
 
     // Teruskan Berkas ke Dinas Sosial
     Route::post('/pengajuan/{id}/teruskan', [PenerusanController::class, 'teruskan'])->name('pengajuan.teruskan');
