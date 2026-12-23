@@ -343,27 +343,43 @@
         <!-- Desktop Stepper (>= 768px) -->
         <div class="desktop-tracker">
             <div class="track-node {{ $level >= 1 ? 'done' : ($level == 0 ? 'current' : '') }}">
-                <div class="track-circle">📝</div>
+                <div class="track-circle" aria-hidden="true">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                </div>
                 <div class="track-node-label">1. Diajukan</div>
             </div>
             <div class="track-node {{ $level > 1 ? 'done' : ($level == 1 ? 'current' : '') }}">
-                <div class="track-circle">🔍</div>
+                <div class="track-circle" aria-hidden="true">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
                 <div class="track-node-label">2. Verif. Desa</div>
             </div>
             <div class="track-node {{ $level > 2 ? 'done' : ($level == 2 ? 'current' : '') }}">
-                <div class="track-circle">📄</div>
+                <div class="track-circle" aria-hidden="true">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
                 <div class="track-node-label">3. Surat Kuwu</div>
             </div>
             <div class="track-node {{ $level > 3 ? 'done' : ($level == 3 ? 'current' : '') }}">
-                <div class="track-circle">📤</div>
+                <div class="track-circle" aria-hidden="true">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                </div>
                 <div class="track-node-label">4. Ke Dinsos</div>
             </div>
             <div class="track-node {{ $level > 4 ? 'done' : ($level == 4 ? 'current' : '') }}">
-                <div class="track-circle">🏛️</div>
+                <div class="track-circle" aria-hidden="true">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
                 <div class="track-node-label">5. Verif. Dinsos</div>
             </div>
             <div class="track-node {{ $level == 6 ? 'done' : ($status == 'ditolak' ? 'rejected' : ($level == 5 ? 'current' : '')) }}">
-                <div class="track-circle">{{ $status == 'ditolak' ? '✕' : '✓' }}</div>
+                <div class="track-circle" aria-hidden="true">
+                    @if ($status == 'ditolak')
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    @else
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    @endif
+                </div>
                 <div class="track-node-label">{{ $status == 'ditolak' ? 'Ditolak' : '6. Terbit' }}</div>
             </div>
         </div>
@@ -371,27 +387,43 @@
         <!-- Mobile Stepper (< 768px) -->
         <div class="mobile-tracker">
             <div class="mobile-track-step {{ $level >= 1 ? 'done' : ($level == 0 ? 'current' : '') }}">
-                <span>📝</span>
+                <span style="display: inline-flex; color: var(--gov-navy); flex-shrink: 0;" aria-hidden="true">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                </span>
                 <span style="font-weight: 700; font-size: 0.85rem;">1. Permohonan Dikirim ke Desa</span>
             </div>
             <div class="mobile-track-step {{ $level > 1 ? 'done' : ($level == 1 ? 'current' : '') }}">
-                <span>🔍</span>
+                <span style="display: inline-flex; color: var(--gov-navy); flex-shrink: 0;" aria-hidden="true">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </span>
                 <span style="font-weight: 700; font-size: 0.85rem;">2. Pemeriksaan Berkas Puskesos Desa</span>
             </div>
             <div class="mobile-track-step {{ $level > 2 ? 'done' : ($level == 2 ? 'current' : '') }}">
-                <span>📄</span>
+                <span style="display: inline-flex; color: var(--gov-navy); flex-shrink: 0;" aria-hidden="true">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </span>
                 <span style="font-weight: 700; font-size: 0.85rem;">3. Penerbitan Surat Permohonan & SPTJM Kuwu</span>
             </div>
             <div class="mobile-track-step {{ $level > 3 ? 'done' : ($level == 3 ? 'current' : '') }}">
-                <span>📤</span>
+                <span style="display: inline-flex; color: var(--gov-navy); flex-shrink: 0;" aria-hidden="true">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                </span>
                 <span style="font-weight: 700; font-size: 0.85rem;">4. Berkas Diteruskan ke Dinas Sosial</span>
             </div>
             <div class="mobile-track-step {{ $level > 4 ? 'done' : ($level == 4 ? 'current' : '') }}">
-                <span>🏛️</span>
+                <span style="display: inline-flex; color: var(--gov-navy); flex-shrink: 0;" aria-hidden="true">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </span>
                 <span style="font-weight: 700; font-size: 0.85rem;">5. Verifikasi DTSEN oleh Dinas Sosial</span>
             </div>
             <div class="mobile-track-step {{ $level == 6 ? 'done' : ($status == 'ditolak' ? 'rejected' : ($level == 5 ? 'current' : '')) }}">
-                <span>{{ $status == 'ditolak' ? '✕' : '✓' }}</span>
+                <span style="display: inline-flex; color: {{ $status == 'ditolak' ? 'var(--gov-red)' : 'var(--gov-navy)' }}; flex-shrink: 0;" aria-hidden="true">
+                    @if ($status == 'ditolak')
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    @else
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    @endif
+                </span>
                 <span style="font-weight: 700; font-size: 0.85rem;">
                     {{ $status == 'ditolak' ? 'Permohonan Ditolak' : '6. Rekomendasi JAMKESDA Terbit' }}
                 </span>
@@ -405,7 +437,8 @@
         <div class="neo-card" style="margin-bottom: 0;">
             <div class="neo-card-header">
                 <h3 class="neo-card-title" style="font-size: 0.95rem;">
-                    <span>🏥 Data Pasien & Perawatan</span>
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                    <span>Data Pasien & Perawatan</span>
                 </h3>
             </div>
             <table class="info-table">
@@ -447,7 +480,8 @@
         <div class="neo-card" style="margin-bottom: 0;">
             <div class="neo-card-header">
                 <h3 class="neo-card-title" style="font-size: 0.95rem;">
-                    <span>👤 Data Pemohon & Wilayah</span>
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    <span>Data Pemohon & Wilayah</span>
                 </h3>
             </div>
             <table class="info-table">
@@ -602,7 +636,9 @@
             <div style="display: flex; flex-direction: column; gap: 12px;">
                 @foreach ($pengajuan->statusHistories as $history)
                     <div style="display: flex; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0;">
-                        <div style="font-size: 1.1rem; line-height: 1;">⏱️</div>
+                        <div style="display: inline-flex; color: var(--gov-navy); padding-top: 2px;" aria-hidden="true">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
                         <div style="flex: 1;">
                             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
                                 <strong style="font-size: 0.85rem; color: var(--gov-navy);">

@@ -1648,15 +1648,35 @@
                 <!-- 3 Quick Guarantee Badges -->
                 <div class="hero-features-bar">
                     <div class="hero-feature-item">
-                        <span class="hero-feature-icon">✓</span>
+                        <span class="hero-feature-icon" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                        </span>
                         <span class="hero-feature-text">Gratis & Tanpa Biaya Apapun</span>
                     </div>
                     <div class="hero-feature-item">
-                        <span class="hero-feature-icon">⚡</span>
+                        <span class="hero-feature-icon" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 21h18"></path>
+                                <path d="M5 21V7l8-4v18"></path>
+                                <path d="M19 21V11l-6-4"></path>
+                                <path d="M9 9v.01"></path>
+                                <path d="M9 12v.01"></path>
+                                <path d="M9 15v.01"></path>
+                                <path d="M9 18v.01"></path>
+                            </svg>
+                        </span>
                         <span class="hero-feature-text">Puskesos Desa Terintegrasi</span>
                     </div>
                     <div class="hero-feature-item">
-                        <span class="hero-feature-icon">🔍</span>
+                        <span class="hero-feature-icon" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </span>
                         <span class="hero-feature-text">Pantau Berkas Real-Time</span>
                     </div>
                 </div>
