@@ -180,11 +180,58 @@
         }
 
         @media (max-width: 640px) {
+            .gov-topbar {
+                padding: 6px 12px;
+                font-size: 0.68rem;
+            }
+            .gov-topbar-sub {
+                display: none;
+            }
+            .auth-wrapper {
+                padding: 16px 12px 28px;
+                align-items: flex-start;
+            }
+            .neo-card {
+                border-width: 2px;
+                box-shadow: 3px 3px 0px var(--border-dark);
+            }
             .neo-card-header {
-                padding: 20px 18px 16px;
+                padding: 16px 14px 14px;
             }
             .neo-card-body {
-                padding: 20px 18px;
+                padding: 16px 14px;
+            }
+            .auth-brand-badge {
+                font-size: 0.66rem;
+                padding: 3px 9px;
+                margin-bottom: 8px;
+            }
+            .auth-title {
+                font-size: 1.2rem;
+                margin-bottom: 4px;
+            }
+            .auth-subtitle {
+                font-size: 0.78rem;
+            }
+            .form-group {
+                margin-bottom: 14px;
+            }
+            .form-label {
+                font-size: 0.8rem;
+            }
+            .form-control {
+                height: 42px;
+                font-size: 0.875rem;
+                padding: 8px 12px;
+            }
+            .btn-neo {
+                height: 44px;
+                font-size: 0.875rem;
+            }
+            .gov-notice {
+                padding: 10px 12px;
+                font-size: 0.775rem;
+                margin-bottom: 14px;
             }
         }
 
@@ -468,7 +515,7 @@
                 <img src="{{ asset('assets/img/logo-dinsos.jpg') }}" alt="Logo Kab Cirebon" style="width: 20px; height: 20px; object-fit: contain; background: #fff; padding: 1px; border-radius: 2px;">
                 <span>PEMERINTAH KABUPATEN CIREBON — DINAS SOSIAL</span>
             </div>
-            <div style="font-size: 0.75rem; color: #cbd5e1;">
+            <div class="gov-topbar-sub" style="font-size: 0.75rem; color: #cbd5e1;">
                 Sistem Pelayanan & Pendataan Sosial Terpadu (SIPANDU)
             </div>
         </div>

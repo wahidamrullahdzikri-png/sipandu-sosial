@@ -278,6 +278,56 @@
             transform: translate(-1px, -1px);
         }
 
+        @media (max-width: 640px) {
+            .gov-top-ribbon {
+                padding: 5px 10px;
+                font-size: 0.65rem;
+            }
+            .portal-header-inner {
+                padding: 8px 10px;
+                gap: 8px;
+            }
+            .brand-link {
+                gap: 8px;
+                min-width: 0;
+            }
+            .brand-logo-img {
+                width: 34px;
+                height: 34px;
+                flex-shrink: 0;
+            }
+            .brand-text h1 {
+                font-size: 0.92rem;
+                white-space: nowrap;
+            }
+            .brand-text p {
+                font-size: 0.62rem;
+                white-space: nowrap;
+            }
+            .user-action-area {
+                gap: 6px;
+                flex-shrink: 0;
+            }
+            .user-chip {
+                padding: 3px 6px;
+                gap: 5px;
+            }
+            .user-avatar-circle {
+                width: 24px;
+                height: 24px;
+                font-size: 0.72rem;
+            }
+            .user-name-text {
+                display: none;
+            }
+            .btn-logout {
+                padding: 5px 8px;
+                font-size: 0.72rem;
+                gap: 4px;
+                white-space: nowrap;
+            }
+        }
+
         /* ── MOBILE BOTTOM NAVIGATION BAR ── */
         .mobile-bottom-nav {
             position: fixed;
@@ -557,6 +607,7 @@
         /* ── FORM STYLING ── */
         .neo-form-group {
             margin-bottom: 18px;
+            min-width: 0;
         }
 
         .neo-label {
@@ -574,6 +625,8 @@
 
         .neo-input, .neo-select, .neo-textarea {
             width: 100%;
+            max-width: 100%;
+            min-width: 0;
             padding: 11px 14px;
             font-family: inherit;
             font-size: 0.9rem;
@@ -584,6 +637,20 @@
             border-radius: 4px;
             box-shadow: var(--shadow-hard-sm);
             transition: all 0.15s ease;
+        }
+
+        input.neo-input:not([type="file"]),
+        select.neo-select {
+            height: 44px;
+            line-height: 1.3;
+        }
+
+        input[type="date"].neo-input {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            height: 44px;
         }
 
         .neo-input:focus, .neo-select:focus, .neo-textarea:focus {
