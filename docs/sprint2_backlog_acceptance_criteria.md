@@ -1,8 +1,8 @@
 # Sprint 2 Product Backlog & Acceptance Criteria — SIPANDU SOSIAL (JAMKESDA Kab. Cirebon)
 
 **Peran:** Product Owner (Dede Cantika — Kelompok 5)  
-**Periode Sprint 2:** 15 Desember 2026 – 28 Desember 2026  
-**Kapasitas Tim:** 68 jam efektif (28 Story Points)
+**Periode Sprint 2:** 18 Desember 2026 – 24 Desember 2026  
+**Kapasitas Tim:** 50 jam efektif (28 Story Points)
 
 ## Sprint 2 Goal
 Menyelesaikan integrasi alur verifikasi berjenjang pengajuan JAMKESDA (Portal Masyarakat -> Admin Puskesos Desa -> Admin Dinas Sosial), mengotomatisasi penerbitan 3 surat administrasi desa serta Surat Rekomendasi Resmi JAMKESDA dilengkapi verifikasi publik QR Code, dan memvalidasi kesesuaian seluruh fitur terhadap PRD serta panduan resmi Dinas Sosial Kabupaten Cirebon.
